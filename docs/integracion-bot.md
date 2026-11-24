@@ -45,6 +45,24 @@ la cotización.
 - App nueva `integrations`: `ApiKey` y las vistas de la API. Va en app propia
   para no cruzarse con las migraciones de `tenants` que mueve "Proyecto mesa".
 
+### De dónde salen precio, costo y margen
+
+Aviso de "Proyecto mesa" tras US47 y US48 (fusionadas el 24-nov, posteriores a
+la revisión de arriba; hay que traer `main` a la rama antes de escribir código):
+
+- **Precio que lee el bot:** siempre el precio de cotización, `Package.
+  price_per_guest` y `MenuItem.price`. Nunca `Product.sale_price`, que es el
+  precio del POS y ahora se refresca con cada carga de ventas.
+- **Costo (solo dentro de Mesa, nunca en la API):** `MenuItem.unit_cost`, que
+  ya lee `Product.effective_cost` (la receta completa si existe; si no, el
+  costo de Soft). `Product.cost_price` a secas ya no es el costo real.
+- **Sin costo es desconocido, no cero ni 100 %:** `effective_cost`,
+  `unit_cost` y ahora también `Product.margin_pct` pueden ser `None`. Una
+  cotización del bot sin líneas costeadas se muestra en Mesa con margen
+  "desconocido" y no entra en el conteo de cotizaciones bajo el mínimo. El
+  código de la API no hace aritmética con un costo sin comprobar antes que
+  existe.
+
 Sobre los datos del bot hay dos cosas que Mesa no puede resolver sola y quedan
 como preguntas (sección 7): los precios vigentes (el Apps Script en disco dice
 140.000 / 220.000; lo vigente según el estado del bot es 130.000 / 210.000 /
