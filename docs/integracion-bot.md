@@ -63,6 +63,23 @@ la revisión de arriba; hay que traer `main` a la rama antes de escribir código
   código de la API no hace aritmética con un costo sin comprobar antes que
   existe.
 
+### Eventos en el restaurante: en suspenso
+
+Aviso de "ChatBot Whatsapp 345" (26-nov): el bot cotizaba eventos con una copia
+del armador por presupuesto (equivalente a `compose()` en Mesa) y esa copia
+tiene defectos medidos; las cotizaciones automáticas de eventos están en pausa
+y hay una propuesta a Miguel, sin decidir, de reemplazar el armador por dos o
+tres menús fijos con precio fijo. Los defectos no están verificados contra el
+`compose()` de Mesa y este contrato no lo toca. Lo que sí queda fijado aquí:
+
+- El contrato B **no expone `compose()`** ni ningún armado por presupuesto, y
+  no depende de él.
+- `Package` lleva `venue`, así que un menú fijo de evento es un paquete más
+  (`venue = in_house`) y sale por el mismo `GET /api/v1/catalogo`, con
+  `"tipo": "evento"` junto a los de asado (`"tipo": "asado"`). No hace falta
+  otro endpoint ni otro modelo si Miguel decide ir por menús fijos.
+- Servir la carta completa de eventos por la API queda fuera hasta esa decisión.
+
 Sobre los datos del bot hay dos cosas que Mesa no puede resolver sola y quedan
 como preguntas (sección 7): los precios vigentes (el Apps Script en disco dice
 140.000 / 220.000; lo vigente según el estado del bot es 130.000 / 210.000 /
@@ -115,6 +132,7 @@ If-None-Match: "c41f9e"
   "paquetes": [
     {
       "codigo": "clasico",
+      "tipo": "asado",
       "nombre": "Clásico",
       "precio_por_persona": 130000,
       "incluye": "Una entrada, un corte, acompañamientos, parrillero.",
@@ -215,8 +233,10 @@ Reglas:
 - Una línea con `codigo` desconocido se acepta si trae `nombre` (queda como
   línea escrita a mano, sin costo) y aparece en `diferencias`.
 - `tipo: "evento"` (evento en el restaurante, armado por presupuesto) usa el
-  mismo endpoint: `precio_por_persona`, `personas`, y `menu` como lista de
-  textos en lugar de `paquete` y `lineas`. Queda con `venue = in_house`.
+  mismo endpoint y queda con `venue = in_house`. Si sale de un menú fijo, manda
+  `paquete` igual que un asado; mientras no existan, manda `precio_por_persona`,
+  `personas` y `menu` como lista de textos (así también se registra lo que el
+  equipo cotice a mano por el bot).
 - `prueba: true` valida y calcula, responde igual, y **no guarda nada** (mismo
   sentido que el modo prueba del Apps Script).
 - `telefono` en formato internacional. Es dato personal: solo lo ve el
@@ -286,8 +306,9 @@ sin visto bueno.
    estable.
 6. *Después:* pantalla de seguimiento (enviada, confirmada, perdida);
    composición de cada paquete para que una cotización del bot tenga costo y
-   margen; carta de eventos servida por Mesa en lugar de la copia de 180 ítems
-   que el bot lleva en `apps-script-eventos.gs`.
+   margen. *En suspenso hasta que Miguel decida:* cómo cotiza eventos el bot
+   (menús fijos cargados como paquetes, que este contrato ya admite, o un
+   armador corregido).
 
 Las historias 2 y 3 tocan `quotes/models.py` (una migración cada una). Para no
 pisarse con "Proyecto mesa", conviene avisarle antes de abrir cada PR y
@@ -306,5 +327,7 @@ fusionarlos rápido.
 4. **PDF:** en esta versión lo sigue generando el Apps Script (Drive) y Mesa
    guarda el enlace. ¿De acuerdo, dejando para después que lo genere Mesa?
 5. **Total que no coincide:** ¿registrar y marcar (recomendado) o rechazar?
-6. **Ensayo:** ¿restaurante "345 Pruebas" aparte en producción para la clave de
+6. **Eventos:** ¿menús fijos con precio fijo, cargados en Mesa como paquetes?
+   No bloquea las historias 1 a 5, que son de asados.
+7. **Ensayo:** ¿restaurante "345 Pruebas" aparte en producción para la clave de
    prueba?
