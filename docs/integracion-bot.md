@@ -156,13 +156,25 @@ If-None-Match: "c41f9e"
   "barra": [
     {"codigo": "club-colombia", "nombre": "Club Colombia", "precio": 8000},
     {"codigo": "stella", "nombre": "Stella Artois", "precio": 9000},
-    {"codigo": "mojito", "nombre": "Mojito", "precio": 25000}
+    {"codigo": "mojito", "nombre": "Mojito", "precio": 25000},
+    {"codigo": "coca-cola", "nombre": "Coca-Cola", "precio": 6000,
+     "con_alcohol": false},
+    {"codigo": "san-pellegrino", "nombre": "San Pellegrino", "precio": null,
+     "solo_a_pedido": true, "con_alcohol": false}
   ]
 }
 ```
 
 `304 Not Modified` cuando el `ETag` coincide. `precio_editable` marca lo que
 el equipo puede cotizar a otro valor (el flete fuera de la zona).
+
+La barra es una lista abierta: sale todo `MenuItem` de bebidas que tenga
+código, así que crece al agregar ítems en Mesa, sin tocar el contrato ni el
+bot. `con_alcohol` sale del curso del ítem (`alcohol` o `soft`). Un producto
+**solo a pedido** se publica con `precio: null` y `solo_a_pedido: true`: el bot
+puede nombrarlo, no cotizarlo, y consulta al equipo. En Mesa es una marca nueva
+en el ítem (`MenuItem.on_request`), no un precio en cero, porque un cero se
+cotizaría como gratis.
 
 Los valores del ejemplo son los que el bot tiene hoy como vigentes; los reales
 serán los que Miguel cargue en Mesa.
@@ -276,6 +288,17 @@ precio por persona que aprobó el equipo y el menú con cantidades:
   precio aprobado por el equipo. Solo comprueba `total = precio_por_persona x
   personas` y que el precio no baje del mínimo publicado; lo que no cuadre va a
   `diferencias` y la cotización se registra igual.
+- Campos opcionales que el bot ya maneja y Mesa guarda tal cual: `menu_fijo`
+  (el menú lo dictó Miguel, no el armador) y `bebidas_pp` (bebidas por
+  persona). Su tipo y sentido exactos se toman del inventario del bot cuando lo
+  entregue; el contrato solo se compromete a aceptarlos y conservarlos.
+- Admite `lineas`, igual que un asado, para cargos por encima del precio por
+  persona: es donde va el **costo adicional de un evento en lunes**, con el
+  valor que defina el equipo (`{"nombre": "Apertura en lunes", "cantidad": 1,
+  "precio_unitario": ...}`). El total a comprobar pasa a ser precio por
+  personas más esas líneas.
+- Los platos salen hoy de la copia del catálogo que lleva el bot (del 11-nov),
+  no de Mesa: por eso el enlace de abajo es por nombre y puede fallar.
 - Cada renglón se enlaza por nombre con un `MenuItem` de Mesa cuando coincide,
   y de ahí toma su costo. Si no coincide queda como línea escrita a mano, sin
   costo, y el margen de esa cotización es "desconocido" (nunca 100 %). Los
@@ -354,23 +377,27 @@ fusionarlos rápido.
 
 ## 7. Decisiones que necesita Miguel
 
-1. **Numeración:** ¿opción A en dos pasos?
-2. **Paquetes en Mesa:** ¿se crean como modelo propio (`Package`) y Mesa pasa a
-   ser donde se cambia el precio? ¿Los precios de arranque son 130.000 /
-   210.000 / 300.000, mínimo 12, niños 30.000 menos, flete 550.000, mesero
-   300.000?
-3. **Regla de meseros:** el prompt del bot se contradice (uno por cada 15
-   invitados; bartender por cada 50). ¿Cuál publica Mesa, o se deja la cantidad
-   a criterio del bot como hoy?
-4. **PDF:** en esta versión lo sigue generando el Apps Script (Drive) y Mesa
-   guarda el enlace. ¿De acuerdo, dejando para después que lo genere Mesa?
-5. **Total que no coincide:** ¿registrar y marcar (recomendado) o rechazar?
-6. **Dos armadores de eventos** (nueva, sin urgencia; no bloquea las historias
-   1 a 5). El del bot quedó corregido el 26-nov; el `compose()` de Mesa sigue
-   con la lógica anterior, así que hoy los dos pueden armar menús distintos
-   para el mismo presupuesto. Opciones: (a) llevar las correcciones a
-   `compose()`, trabajo de "Proyecto mesa", que es dueña de `quotes`; (b) que
-   más adelante Mesa sea el único armador y el bot lo consulte por la API; (c)
-   dejarlos separados. Los menús fijos de evento quedaron descartados.
-7. **Ensayo:** ¿restaurante "345 Pruebas" aparte en producción para la clave de
-   prueba?
+Para conectar el bot con Mesa falta: estas decisiones, construir la puerta de
+entrada (historias 1 a 4) y conectar el bot sobre una copia. Las cinco primeras
+son las que destraban la construcción.
+
+1. **Numeración:** ¿una sola secuencia emitida por Mesa, en dos pasos?
+   (recomendado; sección 5)
+2. **Precios en Mesa:** ¿los paquetes, el flete, el mesero y la barra pasan a
+   cambiarse solo en Mesa, cargados con los valores que el bot usa hoy?
+3. **Total que no coincide con el de Mesa:** ¿registrar y marcar
+   (recomendado) o rechazar?
+4. **PDF:** ¿lo sigue generando el bot por ahora y Mesa guarda el enlace?
+   (recomendado)
+5. **Ensayo:** ¿un restaurante "345 Pruebas" aparte en producción para la clave
+   de prueba? (recomendado)
+
+Sin urgencia, no bloquean:
+
+6. **Regla de meseros:** el prompt del bot dice uno por cada 15 invitados en un
+   sitio y un bartender por cada 50 en otro. ¿Cuál publica Mesa, o queda a
+   criterio del bot como hoy?
+7. **Dos armadores de eventos:** el del bot quedó corregido; el de Mesa
+   (`compose()`) sigue con la lógica anterior. ¿Llevar las correcciones a Mesa
+   (trabajo de "Proyecto mesa"), que Mesa sea más adelante el único armador, o
+   dejarlos separados?
