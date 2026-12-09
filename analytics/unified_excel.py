@@ -46,6 +46,35 @@ _DT_VENTA_BAR = 14      # N
 _DT_COSTO_BAR = 15      # O
 _DT_VENTA_COCINA = 19   # S
 _DT_COSTO_COCINA = 20   # T
+def update_datos_personas(path, covers) -> dict:
+    """Write people (F) and bills (G) per day into a copy of ``path`` (US58).
+
+    ``covers`` is what :func:`sales.importers.tickets.read_daily_covers` reads
+    from the bill-level export. Days are matched by the date in column B, the
+    way the sales footers are; a day with no row is listed in ``missing``
+    rather than appended, because its sales would be blank beside it.
+    """
+    path = Path(path)
+    if not path.exists():
+        raise UnifiedUpdateError(f"File not found: {path}")
+    workbook = load_workbook(path)
+    ws = _find_datos_sheet(workbook)
+    warnings = _detect_warnings(path, workbook)
+    existing = _index_dates(ws)
+    filled, missing = 0, []
+    for day in sorted(covers, key=lambda d: d.date):
+        row = existing.get(day.date)
+        if row is None:
+            missing.append(day.date.isoformat())
+            continue
+        ws.cell(row=row, column=6, value=day.guests)    # F: Nro Personas
+        ws.cell(row=row, column=7, value=day.accounts)  # G: Nro Cuentas
+        filled += 1
+    copy = path.with_name(f"{path.stem} (Mesa Personas){path.suffix}")
+    workbook.save(copy)
+    return {"copy": copy, "filled": filled, "missing": missing, "warnings": warnings}
+
+
 # --- "Estados de Resultados" sheet (US43) ---
 ER_SHEET = "Estados de Resultados"
 

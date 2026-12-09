@@ -159,3 +159,50 @@ def test_a_day_with_no_turnout_stays_unknown():
         days = read_covers_from_workbook(path)
 
     assert [d.date for d in days] == [datetime.date(2022, 1, 8)]
+
+
+# -- US58 ----------------------------------------------------------------------
+
+
+@pytest.mark.django_db
+def test_people_from_the_bill_export_keep_the_days_sales(tmp_path, restaurant):
+    from decimal import Decimal
+
+    DailySummary.objects.create(
+        restaurant=restaurant, date=datetime.date(2026, 1, 2), guests=3, accounts=1,
+        bar_sales=Decimal("500000"), bar_cost=Decimal("150000"),
+        kitchen_sales=Decimal("900000"), kitchen_cost=Decimal("270000"),
+    )
+    path = _export(tmp_path / "ventas.xlsx", [("2/01/2026 8:00:00 p. m.", 4)])
+
+    call_command("import_covers", "--file", str(path),
+                 "--restaurant", restaurant.slug, stdout=StringIO())
+
+    day = DailySummary.objects.get(restaurant=restaurant, date=datetime.date(2026, 1, 2))
+    assert (day.guests, day.accounts) == (4, 1)
+    assert (day.bar_sales, day.kitchen_cost) == (Decimal("500000.00"), Decimal("270000.00"))
+
+
+def test_people_and_bills_are_written_into_datos_totales(tmp_path):
+    from openpyxl import load_workbook
+
+    from analytics.unified_excel import update_datos_personas
+
+    master = Workbook()
+    ws = master.active
+    ws.title = "Datos totales "
+    ws.cell(row=1, column=2, value="Fecha")
+    ws.cell(row=2, column=2, value=datetime.datetime(2026, 1, 2))
+    ws.cell(row=2, column=14, value=500000)
+    master.save(tmp_path / "master.xlsx")
+    export = _export(tmp_path / "ventas.xlsx", [
+        ("2/01/2026 8:00:00 p. m.", 4), ("2/01/2026 9:00:00 p. m.", 2),
+        ("3/01/2026 8:00:00 p. m.", 5),
+    ])
+
+    summary = update_datos_personas(tmp_path / "master.xlsx", read_daily_covers(export))
+
+    copy = load_workbook(summary["copy"])["Datos totales "]
+    assert (copy.cell(row=2, column=6).value, copy.cell(row=2, column=7).value) == (6, 2)
+    assert copy.cell(row=2, column=14).value == 500000  # the sales are untouched
+    assert summary["missing"] == ["2026-01-03"]

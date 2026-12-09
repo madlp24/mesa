@@ -67,7 +67,8 @@ US50 menu engineering (#176/PR177), US51 days and holidays (#178/PR179),
 US52 remaining pages redesigned (#180/PR181),
 US53 menu engineering decisions (#183/PR184), US54 profitability alerts (#185/PR186),
 US55 menu engineering by target food cost % (#187/PR188),
-US56 suggested target per family (#189/PR190), US57 meat in kilos (#191).
+US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
+US58 people from the bill export (#193).
 IN REVIEW: US33 event quotes with cost and margin (#78).
 Epics catalog, ingestion, dashboard and analysis are COMPLETE.
 
@@ -123,6 +124,15 @@ via LOCAL commands (not on the web; the master file lives on the owner's Mac). C
   `sales/importers/pdf_daily.py::parse_daily_totals` (BEBIDAS/ALIMENTOS block). Matches by
   date and fills in place; missing dates are appended with per-row formulas replicated.
   See [[productos-vendidos-update-process]] for the full monthly workflow.
+
+US58 people (#193): `import_covers` no longer clears a day's bar/kitchen
+money when the source (the bill export) has none -- it used to wipe them.
+`update_datos_personas --file <master> --covers <VENTAS ... .XLS>` writes
+F (Nro Personas) / G (Nro Cuentas) into "Datos totales" by date (copy).
+Monthly routine for 345: PDFs -> import_month (Mesa) + update_unified /
+update_datos_totales (workbook); bill export -> import_covers (Mesa) +
+update_datos_personas (workbook); then `import_covers --workbook` to bring
+the day's money into Mesa's DailySummary; then prune_closed_days.
 
 US57 meat in kilos (#191): `analytics/meat.py`, tab in Sales (`/meat/`, this
 year by default, month/week grain). Cuts = categories matching the first two
