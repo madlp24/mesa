@@ -42,17 +42,17 @@ class Command(BaseCommand):
 
         created = updated = 0
         for day in days:
+            # The bill export carries people only: a figure the source does not
+            # have must not erase the one already stored (US58).
+            defaults = {"guests": day.guests, "accounts": day.accounts}
+            for name in ("bar_sales", "bar_cost", "kitchen_sales", "kitchen_cost"):
+                value = getattr(day, name)
+                if value is not None:
+                    defaults[name] = value
             _, was_created = DailySummary.objects.update_or_create(
                 restaurant=restaurant,
                 date=day.date,
-                defaults={
-                    "guests": day.guests,
-                    "accounts": day.accounts,
-                    "bar_sales": day.bar_sales,
-                    "bar_cost": day.bar_cost,
-                    "kitchen_sales": day.kitchen_sales,
-                    "kitchen_cost": day.kitchen_cost,
-                },
+                defaults=defaults,
             )
             created += was_created
             updated += not was_created
