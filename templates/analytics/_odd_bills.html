@@ -1,0 +1,25 @@
+{% load i18n mesa %}
+{% comment %}Bills whose number of people does not fit what they spent (US60). Needs `odd`.{% endcomment %}
+<div class="table-responsive">
+<table class="table align-middle mb-0">
+    <thead><tr>
+        <th scope="col">{% trans "Bill" %}</th>
+        <th scope="col">{% trans "Day" %}</th>
+        <th scope="col" class="num">{% trans "People typed" %}</th>
+        <th scope="col" class="num">{% trans "Subtotal" %}</th>
+        <th scope="col" class="num">{% trans "What it spent suggests" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for b in odd %}
+    <tr>
+        <th scope="row" class="fw-semibold">{{ b.folio|default:"&ndash;" }}</th>
+        <td>{{ b.date|date:"D j M" }} &middot; {{ b.time }}</td>
+        <td class="num">{{ b.people|num }}</td>
+        <td class="num">{{ b.subtotal|cop }}</td>
+        <td class="num {% if b.kind == 'under' %}down{% else %}flat{% endif %}">{% blocktrans trimmed count n=b.suggested %}about {{ n }} person{% plural %}about {{ n }} people{% endblocktrans %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="text-muted small mt-2 mb-0">{% trans "Measured against what one person spends at the tables of two or more: one person spending what three or more spend, or a large party spending what a quarter of one does. An event or a take-away billed to one person also shows up here." %}</p>

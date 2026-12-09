@@ -218,3 +218,11 @@ def test_the_export_keeps_the_hour_and_the_party_size(tmp_path):
 
     assert day.by_hour == {"14": [6, 2], "1": [2, 1]}
     assert day.by_party_size == {"2": [2, 0], "4": [1, 0]}  # no SUBTOTAL column here
+
+
+def test_the_export_keeps_every_bill(tmp_path):
+    path = _export(tmp_path / "ventas.xlsx", [("2/01/2026 9:15:00 p. m.", 3)])
+
+    (day,) = read_daily_covers(path)
+
+    assert day.bills == [["FV6", "21:15", 3, 0, None]]

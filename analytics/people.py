@@ -322,6 +322,66 @@ def _series(days, days_before, start, end) -> dict:
     }
 
 
+# A bill whose people do not fit what it spent, measured against what one
+# person spends at the tables of two or more in the same period (US60).
+_UNDER_FACTOR = 3   # one person (or none) spending what three or more spend
+_OVER_FACTOR = 4    # three or more people spending what a quarter of one does
+UNDER, OVER = "under", "over"
+
+
+@dataclass(frozen=True)
+class OddBill:
+    date: datetime.date
+    folio: str
+    time: str
+    people: int
+    subtotal: int
+    kind: str      # UNDER: more people than typed; OVER: fewer
+    suggested: int  # the people what it spent suggests
+
+    @property
+    def gap(self) -> int:
+        return abs(self.suggested - self.people)
+
+
+def spend_per_person(days) -> Decimal | None:
+    """What one person usually spends: the median over the tables of two or more.
+
+    The median, because the bills being judged must not move the yardstick.
+    """
+    values = sorted(
+        Decimal(b[3]) / b[2]
+        for day in days for b in (day.bills or [])
+        if b[2] >= 2 and b[3] > 0
+    )
+    if not values:
+        return None
+    middle = len(values) // 2
+    return values[middle] if len(values) % 2 else (values[middle - 1] + values[middle]) / 2
+
+
+def odd_bills(days, per_person: Decimal | None = None) -> list[OddBill]:
+    """Bills whose number of people looks wrong, biggest gap first.
+
+    The POS keeps the number of people a waiter types; the money says how many
+    actually ate. Items are no help: cuts sold by the gram count every gram.
+    """
+    bills = [(day.date, b) for day in days for b in (day.bills or [])]
+    if per_person is None:
+        per_person = spend_per_person(days)
+    if not per_person:
+        return []
+    odd = []
+    for date, (folio, time, people, subtotal, *_rest) in bills:
+        suggested = max(1, round(Decimal(subtotal) / per_person))
+        if people <= 1 and subtotal and subtotal >= per_person * _UNDER_FACTOR:
+            odd.append(OddBill(date, folio, time, people, subtotal, UNDER, suggested))
+        elif people >= 3 and subtotal / people <= per_person / _OVER_FACTOR:
+            odd.append(OddBill(date, folio, time, people, subtotal, OVER, suggested))
+    odd.sort(key=lambda b: (b.gap, b.subtotal), reverse=True)
+    return odd
+
+
 @dataclass
 class PeopleReport:
     start: datetime.date
@@ -334,6 +394,7 @@ class PeopleReport:
     series: dict = field(default_factory=dict)
     detail_days: int = 0  # days carrying hour/party detail
     recording: Recording = field(default_factory=Recording)
+    odd: list[OddBill] = field(default_factory=list)
 
     @property
     def peak_hour(self) -> Row | None:
@@ -364,4 +425,5 @@ def people_report(restaurant, start: datetime.date, end: datetime.date) -> Peopl
         series=_series(days, days_before, start, end),
         detail_days=len(detailed),
         recording=recording(detailed),
+        odd=odd_bills(detailed),
     )

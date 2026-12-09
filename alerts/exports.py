@@ -73,12 +73,18 @@ def _rows(report: Report):
         if t.recording.suspect:
             turnout.append((_("People, counted by what they spent"), period, "",
                             num(t.recording.estimated), ""))
+    odd = [
+        (b.folio, f"{_day(b.date)} {b.time}", num(b.people), cop(b.subtotal), num(b.suggested))
+        for b in (report.turnout.odd if report.turnout else [])
+    ]
     return [
         (_("People against a year earlier"),
          (_("Figure"), _("Period"), _("A year earlier"), _("Now"), _("Change")), turnout),
         (_("Products that lost profitability"),
          (_("Product"), _("Why"), _("Cost per portion"), _("Price per portion"), _("Margin"),
           _("Lost a month"), _("Cause")), products),
+        (_("People that look wrong"),
+         (_("Bill"), _("Day"), _("People typed"), _("Subtotal"), _("What it spent suggests")), odd),
         (_("Abrupt changes"),
          (_("Item"), _("What"), _("Day"), _("Before"), _("After"), _("Change"), _("Supplier and invoice")),
          jumps),
