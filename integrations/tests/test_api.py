@@ -324,6 +324,37 @@ class TestRegisterGrill:
         line = Quote.objects.get(number="CA-1048").lines.get(name="Vajilla")
         assert line.unit_cost is None
 
+    def test_the_bot_can_send_what_it_could_not_break_down(self, client, auth, offer):
+        # The PDF's total is the truth; what the bot cannot itemise rides as
+        # one named line, and it may well be negative.
+        lines = [{"nombre": "Diferencia sin desglosar", "cantidad": 1,
+                  "precio_unitario": -50000}]
+        body = grill(ninos=0, lineas=lines, total=15 * 130000 - 50000)
+        data = put(client, "CA-1055", body, auth).json()
+        assert (data["coincide"], data["avisos"]) == (True, [])
+        assert Quote.objects.get(number="CA-1055").total == Decimal(1900000)
+
+    def test_a_client_with_no_visible_phone_is_still_somebody(self, client, auth, offer):
+        who = {"nombre": "Sin número", "telefono": None,
+               "identificador_whatsapp": "CO.123456789"}
+        body = grill(cliente=who, notas="Pidió menaje", conversacion_chatwoot=812)
+        assert put(client, "CA-1056", body, auth).status_code == 201
+        quote = Quote.objects.get(number="CA-1056")
+        assert quote.bot.client_ref == "CO.123456789"
+        assert quote.bot.client_phone == ""
+        assert quote.notes == "Pidió menaje"
+        assert quote.bot.payload["conversacion_chatwoot"] == 812
+
+    def test_children_come_off_a_special_price_too(self, client, auth, offer):
+        body = grill(personas=40, ninos=5, precio_por_persona=100000, precio_especial=True,
+                     lineas=[], total=40 * 100000 - 5 * 30000)
+        assert put(client, "CA-1057", body, auth).json()["coincide"] is True
+
+    def test_the_trial_folio_can_be_saved_and_saved_again(self, client, auth, offer):
+        assert put(client, "CA-PRUEBA", grill(), auth).status_code == 201
+        assert put(client, "CA-PRUEBA", grill(), auth).status_code == 200
+        assert Quote.objects.filter(number="CA-PRUEBA").count() == 1
+
     def test_an_unknown_line_with_no_name_is_refused(self, client, auth, offer):
         body = grill(lineas=[{"codigo": "vajilla", "cantidad": 1}])
         response = put(client, "CA-1049", body, auth)
@@ -490,6 +521,18 @@ class TestRegisterEvent:
 
         assert data["coincide"] is True
         assert Quote.objects.get(number="CA-1064").total == Decimal(4400000)
+
+    def test_a_price_the_team_approved_is_not_held_to_the_minimum(self, client, auth, ribeye):
+        body = self.event(precio_por_persona=120000, total=2400000,
+                          precio_aprobado_equipo=True)
+        assert put(client, "CA-1066", body, auth).json()["coincide"] is True
+
+    def test_the_menu_arrives_without_prices(self, client, auth, ribeye):
+        menu = [{"seccion": "Fuertes", "nombre": "Ribeye", "cantidad": 20,
+                 "precio_unitario": None}]
+        assert put(client, "CA-1067", self.event(menu=menu), auth).status_code == 201
+        line = Quote.objects.get(number="CA-1067").lines.get()
+        assert line.unit_price == Decimal(98000)
 
     def test_an_event_needs_its_price(self, client, auth, ribeye):
         body = self.event()

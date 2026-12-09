@@ -331,7 +331,11 @@ def _plan_event(reader: _Reader, restaurant, plan: Plan, guests: int):
     rules = QuoteRules.objects.filter(restaurant=restaurant).first()
     minimum = rules.event_minimum_per_guest if rules else None
     # A menu the team dictated, or a price it approved, is not held to the floor.
-    approved = reader.flag("precio_especial") or bool(reader.data.get("menu_fijo"))
+    approved = (
+        reader.flag("precio_especial")
+        or reader.flag("precio_aprobado_equipo")
+        or bool(reader.data.get("menu_fijo"))
+    )
     if minimum is not None and price < minimum and not approved:
         plan.differences.append(_difference("precio_por_persona (minimo)", price, minimum))
 
@@ -403,11 +407,13 @@ def plan(restaurant, folio: str, data) -> Plan:
             "event_date": reader.day("fecha_evento"),
             "guests": guests,
             "payment_terms": reader.text("forma_pago"),
-            "notes": reader.text("nota", limit=2000),
+            "notes": reader.text("notas", limit=2000) or reader.text("nota", limit=2000),
         },
         record={
             "kind": kind,
-            "client_ref": reader.text("identificador", client, limit=80),
+            # The bot's own name for it is the long one; both mean the same.
+            "client_ref": reader.text("identificador_whatsapp", client, limit=80)
+            or reader.text("identificador", client, limit=80),
             "client_phone": reader.text("telefono", client, limit=40),
             "place": reader.text("lugar"),
             "children": children,
