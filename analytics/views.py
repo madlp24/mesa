@@ -30,6 +30,7 @@ from .menu_engineering import (
     with_movement,
 )
 from .overview import overview
+from .people import latest_turnout_day, people_report
 from .periods import PRESETS, latest_sale_day, window_for
 from .unified_excel import UnifiedUpdateError, update_productos_vendidos
 from .services import (
@@ -532,4 +533,22 @@ def meat_view(request: HttpRequest) -> HttpResponse:
             "report": report,
             "chart": report.series(),
         },
+    )
+
+
+@login_required
+def people_view(request: HttpRequest) -> HttpResponse:
+    """Who came, against the same weekdays a year earlier (US59).
+
+    The period ends on the newest day with turnout: the bill export usually
+    runs ahead of the sales reports.
+    """
+    restaurant = request.restaurant
+    latest = latest_turnout_day(restaurant)
+    window = window_for(restaurant, request.GET, latest=latest)
+    report = people_report(restaurant, window.start, window.end) if latest else None
+    return render(
+        request,
+        "analytics/people.html",
+        {"window": window, "presets": PRESETS, "report": report, "latest": latest},
     )

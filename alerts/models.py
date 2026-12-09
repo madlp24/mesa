@@ -35,6 +35,11 @@ class AlertSettings(models.Model):
     )
     #: Products selling less than this a week are left out of the noise.
     min_weekly_sales = models.PositiveIntegerField(default=300000)
+    #: People or bills falling this much (%) against the same weekdays a
+    #: year earlier (US59).
+    people_drop = models.DecimalField(
+        max_digits=5, decimal_places=1, default=Decimal("15")
+    )
 
     def __str__(self):
         return f"Alerts for {self.restaurant}"

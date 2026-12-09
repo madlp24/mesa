@@ -68,7 +68,7 @@ US52 remaining pages redesigned (#180/PR181),
 US53 menu engineering decisions (#183/PR184), US54 profitability alerts (#185/PR186),
 US55 menu engineering by target food cost % (#187/PR188),
 US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
-US58 people from the bill export (#193).
+US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195).
 IN REVIEW: US33 event quotes with cost and margin (#78).
 Epics catalog, ingestion, dashboard and analysis are COMPLETE.
 
@@ -124,6 +124,21 @@ via LOCAL commands (not on the web; the master file lives on the owner's Mac). C
   `sales/importers/pdf_daily.py::parse_daily_totals` (BEBIDAS/ALIMENTOS block). Matches by
   date and fills in place; missing dates are appended with per-row formulas replicated.
   See [[productos-vendidos-update-process]] for the full monthly workflow.
+
+US59 people (#195): `/people/` (Ventas -> Personas, `analytics/people.py`):
+people, bills, people per bill, spend per person against the SAME WEEKDAYS a
+year earlier (364 days back); per-day/week chart; when bills close; table
+sizes; weekday averages; 12-month table (calendar month vs same month last
+year). Period ends on the newest day with turnout (`window_for(latest=)`),
+which runs ahead of the sales reports. `DailySummary.by_hour` /
+`by_party_size` ({"2": [bills, subtotal]}) come only from the bill export.
+`Recording` check: bills "for one" that spend >= 1.5x what a person spends
+at typed-in tables, and >= 20% of bills -> people under-counted (waiters
+leave the POS default of 1); estimate recounts them by spend. Real 345: 1-
+person bills went 13% (Sep) -> 24% (Oct) -> 46% (Nov 2026); bills are the
+safer figure. Alerts: `AlertSettings.people_drop` (15%) and
+`Report.turnout` (own span ending on the newest turnout day, always vs a
+year earlier); on the page and in Excel/PDF.
 
 US58 people (#193): `import_covers` no longer clears a day's bar/kitchen
 money when the source (the bill export) has none -- it used to wipe them.

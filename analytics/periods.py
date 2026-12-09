@@ -88,6 +88,7 @@ def window_for(
     *,
     today: datetime.date | None = None,
     default: str = DEFAULT_PRESET,
+    latest: datetime.date | None = None,
 ) -> Window:
     """Resolve ``?period=`` or ``?start=&end=`` into a :class:`Window`.
 
@@ -95,7 +96,8 @@ def window_for(
     on the latest day with sales (or today, when that is earlier).
     """
     today = today or timezone.localdate()
-    latest = latest_sale_day(restaurant)
+    # A page whose data ends on another day (turnout, US59) passes it.
+    latest = latest or latest_sale_day(restaurant)
     anchor = min(today, latest) if latest else today
 
     start = parse_date(params.get("start", "") or "")

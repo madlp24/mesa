@@ -60,6 +60,27 @@
     {% endif %}
 </section>
 
+{% if r.turnout %}{% with t=r.turnout c=r.turnout.compared %}
+<section class="panel mb-4" aria-labelledby="turnout-title">
+    <div class="panel-title">
+        <h2 id="turnout-title"><span class="mark {% if t.falling %}loss{% else %}herb{% endif %}" aria-hidden="true"></span>{% if t.falling %}{% trans "Fewer people" %}{% else %}{% trans "People" %}{% endif %}</h2>
+        <a href="{% url 'analytics:people' %}?start={{ t.current.start|date:'Y-m-d' }}&amp;end={{ t.current.end|date:'Y-m-d' }}">{% trans "See people" %}</a>
+    </div>
+    <p class="mb-2">
+        {% blocktrans trimmed with start=t.current.start|date:"j M" end=t.current.end|date:"j M Y" people=c.now.people|num before=c.before.people|num change=c.people|change %}
+        From {{ start }} to {{ end }}: {{ people }} people against {{ before }} on the same weekdays a year earlier ({{ change }}).
+        {% endblocktrans %}
+        {% blocktrans trimmed with bills=c.now.bills|num before=c.before.bills|num change=c.bills|change %}
+        {{ bills }} bills against {{ before }} ({{ change }}).
+        {% endblocktrans %}
+        {% if c.now.per_person and c.per_person is not None %}{% blocktrans trimmed with spend=c.now.per_person|cop change=c.per_person|change %}Each person spent {{ spend }} ({{ change }}).{% endblocktrans %}{% endif %}
+    </p>
+    {% if t.recording.suspect %}
+    <p class="text-muted small mb-0">{% blocktrans trimmed with share=t.recording.single_share|pct:0 estimated=t.recording.estimated|num %}{{ share }} of the bills say one person but spent like a table: counted by what they spent, about {{ estimated }} people came. The bills are the safer figure.{% endblocktrans %}</p>
+    {% endif %}
+</section>
+{% endwith %}{% endif %}
+
 {% if r.jumps %}
 <section class="panel mb-4" aria-labelledby="jumps-title">
     <div class="panel-title">
