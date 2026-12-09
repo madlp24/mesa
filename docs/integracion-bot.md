@@ -1,8 +1,8 @@
 # Contrato B: Bot de WhatsApp 345 <-> Mesa
 
-Estado al 9-dic-2026: **construido en la rama `feat/us60-bot-gateway`, con
-pruebas, sin fusionar ni desplegar.** Nada de esto está en producción; lo que
-falta para llegar allá está en la sección 8.
+Estado al 9-dic-2026: **en producción desde el release v59 de Heroku** (PR 202
+fusionado). El código está vivo; todavía no hay paquetes cargados ni claves
+emitidas en producción: ver la sección 8.
 
 Mesa pasa a ser el único lugar donde viven los precios de venta y las
 cotizaciones. El bot deja de llevar precios en su guion y en su Apps Script:
@@ -312,12 +312,13 @@ seguimiento, así que lo haría la conversación principal del bot.
 
 ## 8. Qué falta para producción
 
-Nada de esto se hizo. Cada punto necesita el sí de Miguel.
+Hecho el 9-dic con el sí de Miguel: PR fusionado y desplegado (release v59,
+respaldo b009, migraciones `quotes 0011` e `integrations 0001` aplicadas). En
+producción la API responde `401` sin clave.
 
-1. Revisar y fusionar el PR.
-2. Desplegar a Heroku (corre dos migraciones: `quotes 0011` e `integrations
-   0001`; solo agregan tablas y columnas con valor por defecto).
-3. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
-4. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
+Pendiente, cada punto con su propio sí de Miguel:
+
+1. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
+2. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
    catálogo y emitirle una clave de ensayo para el chat del bot.
-5. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+3. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
