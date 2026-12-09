@@ -126,6 +126,8 @@ class DailySummary(models.Model):
     # not known.
     by_hour = models.JSONField(default=dict, blank=True)
     by_party_size = models.JSONField(default=dict, blank=True)
+    # Every bill: [folio, "HH:MM", people, subtotal, items] (US60).
+    bills = models.JSONField(default=list, blank=True)
 
     class Meta:
         ordering = ["-date"]

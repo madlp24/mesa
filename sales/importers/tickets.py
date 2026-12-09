@@ -53,6 +53,9 @@ class DayCovers:
     # None when the source does not say (the owner's sheet).
     by_hour: dict | None = None
     by_party_size: dict | None = None
+    # Every bill of the day: [folio, "HH:MM", people, subtotal, items] (US60),
+    # so a bill whose people look wrong can be named.
+    bills: list | None = None
 
 
 class TicketExportError(ValueError):
@@ -152,13 +155,14 @@ def read_daily_covers(path: Path) -> list[DayCovers]:
             "No 'NÚMERODEPERSONAS' column found -- is this the sales report export?"
         )
 
-    subtotal_col = next(
-        (
-            col for col in range(1, sheet.max_column + 1)
-            if str(sheet.cell(row=header_row, column=col).value or "").strip().upper() == "SUBTOTAL"
-        ),
-        None,
-    )
+    header = {
+        str(sheet.cell(row=header_row, column=col).value or "").replace(" ", "").upper(): col
+        for col in range(1, sheet.max_column + 1)
+    }
+    subtotal_col = header.get("SUBTOTAL")
+    folio_col = header.get("FOLIO")
+    items_col = header.get("TOTALDEARTÍCULOS")
+    bills: dict[datetime.date, list[list]] = defaultdict(list)
     guests: dict[datetime.date, int] = defaultdict(int)
     accounts: dict[datetime.date, int] = defaultdict(int)
     hours: dict[datetime.date, dict[str, list[int]]] = defaultdict(dict)
@@ -177,12 +181,21 @@ def read_daily_covers(path: Path) -> list[DayCovers]:
         value = sheet.cell(row=row, column=subtotal_col).value if subtotal_col else None
         party = sizes[day].setdefault(str(people), [0, 0])
         party[0] += 1
-        party[1] += round(value) if isinstance(value, (int, float)) else 0
+        subtotal = round(value) if isinstance(value, (int, float)) else 0
+        party[1] += subtotal
+        items = sheet.cell(row=row, column=items_col).value if items_col else None
+        bills[day].append([
+            str(sheet.cell(row=row, column=folio_col).value or "") if folio_col else "",
+            closed_at.strftime("%H:%M"),
+            people,
+            subtotal,
+            round(items) if isinstance(items, (int, float)) else None,
+        ])
 
     return [
         DayCovers(
             date=day, guests=guests[day], accounts=accounts[day],
-            by_hour=hours[day], by_party_size=sizes[day],
+            by_hour=hours[day], by_party_size=sizes[day], bills=bills[day],
         )
         for day in sorted(guests)
     ]

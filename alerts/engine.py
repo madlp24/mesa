@@ -29,11 +29,14 @@ from django.utils import timezone
 from analytics.people import (
     Compared,
     Recording,
+    OddBill,
     Turnout,
     days_with_people,
+    odd_bills,
     last_year,
     latest_turnout_day,
     recording,
+    spend_per_person,
 )
 from analytics.periods import latest_sale_day
 from catalog.models import RecipeLine, SupplyPrice
@@ -211,6 +214,7 @@ class TurnoutAlert:
     compared: Compared
     recording: Recording
     threshold: Decimal
+    odd: list[OddBill] = field(default_factory=list)
 
     @property
     def falling(self) -> bool:
@@ -234,9 +238,14 @@ def _turnout(restaurant, settings: AlertSettings, as_of: datetime.date | None) -
         now.add(day)
     for day in before:
         then.add(day)
+    # What one person spends, read over 90 days: a single week is too few
+    # tables to judge a bill by.
+    reference = spend_per_person(
+        days_with_people(restaurant, newest - datetime.timedelta(days=89), newest)
+    )
     return TurnoutAlert(
         current, Compared(now, then), recording([d for d in days if d.by_party_size]),
-        settings.people_drop,
+        settings.people_drop, odd_bills(days, reference),
     )
 
 
@@ -262,6 +271,7 @@ class Report:
             len(self.products) + len(self.jumps) + len(self.uncosted)
             + (1 if self.days_behind else 0)
             + (1 if self.turnout and self.turnout.falling else 0)
+            + (1 if self.turnout and self.turnout.odd else 0)
         )
 
 

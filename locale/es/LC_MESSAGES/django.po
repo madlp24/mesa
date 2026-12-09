@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mesa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 12:15-0500\n"
+"POT-Creation-Date: 2026-12-09 12:40-0500\n"
 "PO-Revision-Date: 2026-06-19 15:30-0500\n"
 "Last-Translator: madlp24\n"
 "Language-Team: Spanish\n"
@@ -49,19 +49,19 @@ msgstr "Alertas del %(start)s al %(end)s"
 #: alerts/exports.py:68 pages/navigation.py:30 templates/alerts/report.html:66
 #: templates/analytics/comparisons.html:26 templates/analytics/days.html:56
 #: templates/analytics/people.html:4 templates/analytics/people.html:41
-#: templates/analytics/people.html:72 templates/analytics/people.html:141
+#: templates/analytics/people.html:72 templates/analytics/people.html:151
 msgid "People"
 msgstr "Personas"
 
 #: alerts/exports.py:69 templates/analytics/comparisons.html:28
 #: templates/analytics/people.html:46 templates/analytics/people.html:72
-#: templates/analytics/people.html:97 templates/analytics/people.html:144
+#: templates/analytics/people.html:97 templates/analytics/people.html:154
 msgid "Bills"
 msgstr "Cuentas"
 
-#: alerts/exports.py:70 templates/analytics/people.html:56
-#: templates/analytics/people.html:146
 #
+#: alerts/exports.py:70 templates/analytics/people.html:56
+#: templates/analytics/people.html:156
 msgid "Spend per person"
 msgstr "Gasto por persona"
 
@@ -69,107 +69,132 @@ msgstr "Gasto por persona"
 msgid "People, counted by what they spent"
 msgstr "Personas, contadas por lo que gastaron"
 
-#: alerts/exports.py:77
 #
+#: alerts/exports.py:81
 msgid "People against a year earlier"
 msgstr "Personas frente a un año antes"
 
-#: alerts/exports.py:78
 #
+#: alerts/exports.py:82
 msgid "Figure"
 msgstr "Cifra"
 
-#: alerts/exports.py:78 templates/analytics/comparisons.html:25
+#: alerts/exports.py:82 templates/analytics/comparisons.html:25
 #: templates/includes/period.html:7
 msgid "Period"
 msgstr "Período"
 
-#: alerts/exports.py:78 templates/analytics/people.html:97
-#: templates/analytics/people.html:119 templates/analytics/people.html:142
-#: templates/analytics/people.html:189
+#: alerts/exports.py:82 templates/analytics/people.html:97
+#: templates/analytics/people.html:129 templates/analytics/people.html:152
+#: templates/analytics/people.html:199
 msgid "A year earlier"
 msgstr "Un año antes"
 
-#: alerts/exports.py:78
 #
+#: alerts/exports.py:82
 msgid "Now"
 msgstr "Ahora"
 
-#: alerts/exports.py:78 alerts/exports.py:83 templates/analytics/meat.html:66
-#: templates/analytics/people.html:143 templates/analytics/people.html:147
+#: alerts/exports.py:82 alerts/exports.py:89 templates/analytics/meat.html:66
+#: templates/analytics/people.html:153 templates/analytics/people.html:157
 msgid "Change"
 msgstr "Cambio"
 
-#: alerts/exports.py:79 templates/alerts/report.html:109
+#: alerts/exports.py:83 templates/alerts/report.html:118
 msgid "Products that lost profitability"
 msgstr "Productos que perdieron rentabilidad"
 
-#: alerts/exports.py:80 alerts/exports.py:85 templates/alerts/report.html:117
+#: alerts/exports.py:84 alerts/exports.py:91 templates/alerts/report.html:126
 #: templates/analytics/_margin_rows.html:6
 #: templates/catalog/product_list.html:29 templates/quotes/menu_list.html:34
 msgid "Product"
 msgstr "Producto"
 
-#: alerts/exports.py:80
+#: alerts/exports.py:84
 msgid "Why"
 msgstr "Por qué"
 
-#: alerts/exports.py:80 templates/alerts/report.html:118
+#: alerts/exports.py:84 templates/alerts/report.html:127
 msgid "Cost per portion"
 msgstr "Costo por porción"
 
-#: alerts/exports.py:80 templates/alerts/report.html:119
+#: alerts/exports.py:84 templates/alerts/report.html:128
 msgid "Price per portion"
 msgstr "Precio por porción"
 
-#: alerts/exports.py:80 templates/alerts/report.html:120
+#: alerts/exports.py:84 templates/alerts/report.html:129
 #: templates/analytics/_margin_rows.html:9
 #: templates/quotes/quote_detail.html:245 templates/quotes/quote_list.html:60
 msgid "Margin"
 msgstr "Margen"
 
-#: alerts/exports.py:81 templates/alerts/report.html:121
+#: alerts/exports.py:85 templates/alerts/report.html:130
 msgid "Lost a month"
 msgstr "Pierdes al mes"
 
-#: alerts/exports.py:81
+#: alerts/exports.py:85
 msgid "Cause"
 msgstr "Causa"
 
-#: alerts/exports.py:82 templates/alerts/report.html:87
-msgid "Abrupt changes"
-msgstr "Cambios bruscos"
+#: alerts/exports.py:86 templates/alerts/report.html:85
+msgid "People that look wrong"
+msgstr "Personas que se ven raras"
 
-#: alerts/exports.py:83 templates/quotes/menu_list.html:29
-msgid "Item"
-msgstr "Ítem"
+#: alerts/exports.py:87 templates/analytics/_odd_bills.html:7
+#
+msgid "Bill"
+msgstr "Cuenta"
 
-#: alerts/exports.py:83
-msgid "What"
-msgstr "Qué"
-
-#: alerts/exports.py:83 templates/analytics/days.html:52
-#: templates/analytics/people.html:119
+#: alerts/exports.py:87 alerts/exports.py:89
+#: templates/analytics/_odd_bills.html:8 templates/analytics/days.html:52
+#: templates/analytics/people.html:129
 msgid "Day"
 msgstr "Día"
 
-#: alerts/exports.py:83 templates/analytics/meat.html:65
+#
+#: alerts/exports.py:87 templates/analytics/_odd_bills.html:9
+#
+msgid "People typed"
+msgstr "Personas marcadas"
+
+#: alerts/exports.py:87 templates/analytics/_odd_bills.html:10
+#
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#: alerts/exports.py:87 templates/analytics/_odd_bills.html:11
+msgid "What it spent suggests"
+msgstr "Lo que sugiere el consumo"
+
+#: alerts/exports.py:88 templates/alerts/report.html:96
+msgid "Abrupt changes"
+msgstr "Cambios bruscos"
+
+#: alerts/exports.py:89 templates/quotes/menu_list.html:29
+msgid "Item"
+msgstr "Ítem"
+
+#: alerts/exports.py:89
+msgid "What"
+msgstr "Qué"
+
+#: alerts/exports.py:89 templates/analytics/meat.html:65
 msgid "Before"
 msgstr "Antes"
 
-#: alerts/exports.py:83
+#: alerts/exports.py:89
 msgid "After"
 msgstr "Después"
 
-#: alerts/exports.py:83
+#: alerts/exports.py:89
 msgid "Supplier and invoice"
 msgstr "Proveedor y factura"
 
-#: alerts/exports.py:85 templates/alerts/report.html:149
+#: alerts/exports.py:91 templates/alerts/report.html:158
 msgid "Sold without a cost"
 msgstr "Vendidos sin costo"
 
-#: alerts/exports.py:85 pages/navigation.py:27
+#: alerts/exports.py:91 pages/navigation.py:27
 #: templates/analytics/_margin_rows.html:8
 #: templates/analytics/comparisons.html:9 templates/analytics/dashboard.html:36
 #: templates/analytics/days.html:9 templates/analytics/days.html:111
@@ -181,17 +206,17 @@ msgstr "Vendidos sin costo"
 msgid "Sales"
 msgstr "Ventas"
 
-#: alerts/exports.py:92 pages/navigation.py:18 pages/navigation.py:20
+#: alerts/exports.py:98 pages/navigation.py:18 pages/navigation.py:20
 #: templates/alerts/report.html:4 templates/alerts/report.html:8
 #: templates/alerts/report.html:18 templates/alerts/settings.html:9
 msgid "Alerts"
 msgstr "Alertas"
 
-#: alerts/exports.py:102 alerts/exports.py:127
+#: alerts/exports.py:108 alerts/exports.py:133
 msgid "Nothing to report."
 msgstr "Nada que reportar."
 
-#: alerts/exports.py:121
+#: alerts/exports.py:127
 #, python-format
 msgid "Lost a month, all products: %(amount)s"
 msgstr "Pierdes al mes, todos los productos: %(amount)s"
@@ -246,12 +271,14 @@ msgstr ""
 msgid "Keeps small sellers out of the list. In pesos."
 msgstr "Deja por fuera los productos que venden poco. En pesos."
 
-#: alerts/forms.py:30
 #
+#: alerts/forms.py:30
 msgid ""
 "People or bills falling at least this much against the same weekdays a year "
 "earlier."
-msgstr "Personas o cuentas que caen al menos esto frente a los mismos días de la semana un año antes."
+msgstr ""
+"Personas o cuentas que caen al menos esto frente a los mismos días de la "
+"semana un año antes."
 
 #: alerts/models.py:9
 msgid "Weekly: the last 7 days"
@@ -281,7 +308,7 @@ msgstr "Tu Excel maestro (.xlsx)"
 msgid "Year"
 msgstr "Año"
 
-#: analytics/forms.py:35 templates/analytics/people.html:140
+#: analytics/forms.py:35 templates/analytics/people.html:150
 #: templates/analytics/pnl.html:25
 msgid "Month"
 msgstr "Mes"
@@ -1108,8 +1135,8 @@ msgstr ""
 msgid "Fewer people"
 msgstr "Menos personas"
 
-#: templates/alerts/report.html:67
 #
+#: templates/alerts/report.html:67
 msgid "See people"
 msgstr "Ver personas"
 
@@ -1118,7 +1145,9 @@ msgstr "Ver personas"
 msgid ""
 "From %(start)s to %(end)s: %(people)s people against %(before)s on the same "
 "weekdays a year earlier (%(change)s)."
-msgstr "Del %(start)s al %(end)s: %(people)s personas frente a %(before)s en los mismos días de la semana un año antes (%(change)s)."
+msgstr ""
+"Del %(start)s al %(end)s: %(people)s personas frente a %(before)s en los "
+"mismos días de la semana un año antes (%(change)s)."
 
 #: templates/alerts/report.html:73
 #, python-format
@@ -1136,19 +1165,29 @@ msgid ""
 "%(share)s of the bills say one person but spent like a table: counted by "
 "what they spent, about %(estimated)s people came. The bills are the safer "
 "figure."
-msgstr "El %(share)s de las cuentas dice una persona pero gastó como una mesa: contadas por lo que gastaron, vinieron unas %(estimated)s personas. Las cuentas son la cifra más confiable."
+msgstr ""
+"El %(share)s de las cuentas dice una persona pero gastó como una mesa: "
+"contadas por lo que gastaron, vinieron unas %(estimated)s personas. Las "
+"cuentas son la cifra más confiable."
 
-#: templates/alerts/report.html:88
+#: templates/alerts/report.html:86 templates/analytics/people.html:120
+#, python-format
+msgid "One bill to check"
+msgid_plural "%(n)s bills to check"
+msgstr[0] "Una cuenta para revisar"
+msgstr[1] "%(n)s cuentas para revisar"
+
+#: templates/alerts/report.html:97
 #, python-format
 msgid "A jump of %(pct)s or more in one day or one purchase"
 msgstr "Un salto de %(pct)s o más en un día o en una compra"
 
-#: templates/alerts/report.html:97
+#: templates/alerts/report.html:106
 #, python-format
 msgid "POS cost went from %(a)s to %(b)s on %(day)s."
 msgstr "El costo en el POS pasó de %(a)s a %(b)s el %(day)s."
 
-#: templates/alerts/report.html:98
+#: templates/alerts/report.html:107
 #, python-format
 msgid ""
 "Sold at %(b)s on %(day)s, when it usually sells at %(a)s: a discount, or a "
@@ -1157,7 +1196,7 @@ msgstr ""
 "Se vendió a %(b)s el %(day)s, cuando normalmente se vende a %(a)s: un "
 "descuento, o un cambio de precio."
 
-#: templates/alerts/report.html:99
+#: templates/alerts/report.html:108
 #, python-format
 msgid ""
 "Bought at %(b)s on %(day)s, after %(a)s the time before. %(supplier)s "
@@ -1166,31 +1205,31 @@ msgstr ""
 "Se compró a %(b)s el %(day)s, después de %(a)s la vez anterior. %(supplier)s "
 "%(invoice)s"
 
-#: templates/alerts/report.html:110
+#: templates/alerts/report.html:119
 #, python-format
 msgid "Cost up or price down %(cost)s, or %(points)s margin points lost"
 msgstr ""
 "Costo arriba o precio abajo %(cost)s, o %(points)s puntos de margen perdidos"
 
-#: templates/alerts/report.html:130
+#: templates/alerts/report.html:139
 #, python-format
 msgid "%(name)s: %(a)s to %(b)s (%(supplier)s)"
 msgstr "%(name)s: de %(a)s a %(b)s (%(supplier)s)"
 
-#: templates/alerts/report.html:130
+#: templates/alerts/report.html:139
 msgid "Cost as the POS reports it"
 msgstr "Costo según el POS"
 
-#: templates/alerts/report.html:135
+#: templates/alerts/report.html:144
 #, python-format
 msgid "%(points)s pts"
 msgstr "%(points)s pts"
 
-#: templates/alerts/report.html:143
+#: templates/alerts/report.html:152
 msgid "None in this period."
 msgstr "Ninguno en este período."
 
-#: templates/alerts/report.html:150
+#: templates/alerts/report.html:159
 msgid ""
 "Their margin cannot be watched until they have a cost: from the POS report, "
 "or a recipe on the product's page."
@@ -1239,6 +1278,21 @@ msgstr "nuevo en este período"
 #: templates/analytics/_menu_quad.html:28
 msgid "None in this family."
 msgstr "Ninguno en esta familia."
+
+#: templates/analytics/_odd_bills.html:20
+#, python-format
+msgid "about %(n)s person"
+msgid_plural "about %(n)s people"
+msgstr[0] "una persona"
+msgstr[1] "unas %(n)s personas"
+
+#: templates/analytics/_odd_bills.html:26
+msgid ""
+"Measured against what one person spends at the tables of two or more: one "
+"person spending what three or more spend, or a large party spending what a "
+"quarter of one does. An event or a take-away billed to one person also shows "
+"up here."
+msgstr "Medido contra lo que gasta una persona en las mesas de dos o más: una persona que gasta lo de tres o más, o un grupo grande que gasta lo de un cuarto de persona. Un evento o un pedido para llevar facturado a una persona también aparece aquí."
 
 #: templates/analytics/comparisons.html:10
 msgid ""
@@ -2065,15 +2119,17 @@ msgstr "Guardar familias"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: templates/analytics/people.html:10
 #
+#: templates/analytics/people.html:10
 msgid ""
 "Who came: people, bills and what each person left, against the same weekdays "
 "a year earlier."
-msgstr "Quién vino: personas, cuentas y lo que dejó cada persona, frente a los mismos días de la semana un año antes."
+msgstr ""
+"Quién vino: personas, cuentas y lo que dejó cada persona, frente a los "
+"mismos días de la semana un año antes."
 
-#: templates/analytics/people.html:17
 #
+#: templates/analytics/people.html:17
 msgid "No people recorded yet"
 msgstr "Aún no hay personas registradas"
 
@@ -2081,7 +2137,9 @@ msgstr "Aún no hay personas registradas"
 msgid ""
 "People come from the bill-level sales export of the POS. Upload it and this "
 "page fills in."
-msgstr "Las personas vienen de la exportación de ventas por cuenta del POS. Súbela y esta página se llena."
+msgstr ""
+"Las personas vienen de la exportación de ventas por cuenta del POS. Súbela y "
+"esta página se llena."
 
 #: templates/analytics/people.html:26
 #, python-format
@@ -2089,27 +2147,33 @@ msgid ""
 "%(share)s of the bills are for one person, and they average %(single)s while "
 "a person at the other tables spends %(table)s: the people at many tables "
 "were probably not typed in."
-msgstr "El %(share)s de las cuentas son de una persona y promedian %(single)s, mientras una persona en las demás mesas gasta %(table)s: probablemente no se registraron las personas de muchas mesas."
+msgstr ""
+"El %(share)s de las cuentas son de una persona y promedian %(single)s, "
+"mientras una persona en las demás mesas gasta %(table)s: probablemente no se "
+"registraron las personas de muchas mesas."
 
 #: templates/analytics/people.html:29
 #, python-format
 msgid ""
 "Counted by what they spent, about %(estimated)s people came, not "
 "%(recorded)s."
-msgstr "Contadas por lo que gastaron, vinieron unas %(estimated)s personas, no %(recorded)s."
+msgstr ""
+"Contadas por lo que gastaron, vinieron unas %(estimated)s personas, no "
+"%(recorded)s."
 
 #: templates/analytics/people.html:38
 #, python-format
 msgid "From %(start)s to %(end)s, against the same weekdays a year earlier."
-msgstr "Del %(start)s al %(end)s, frente a los mismos días de la semana un año antes."
+msgstr ""
+"Del %(start)s al %(end)s, frente a los mismos días de la semana un año antes."
 
 #: templates/analytics/people.html:43 templates/analytics/people.html:48
 #, python-format
 msgid "%(change)s against %(before)s"
 msgstr "%(change)s frente a %(before)s"
 
-#: templates/analytics/people.html:51 templates/analytics/people.html:145
 #
+#: templates/analytics/people.html:51 templates/analytics/people.html:155
 msgid "People per bill"
 msgstr "Personas por cuenta"
 
@@ -2123,23 +2187,23 @@ msgstr "%(change)s personas por mesa"
 msgid "%(change)s against a year earlier"
 msgstr "%(change)s frente a un año antes"
 
-#: templates/analytics/people.html:59
 #
+#: templates/analytics/people.html:59
 msgid "no sales reports for these days yet"
 msgstr "aún no hay reportes de venta de estos días"
 
-#: templates/analytics/people.html:62
 #
+#: templates/analytics/people.html:62
 msgid "People per week"
 msgstr "Personas por semana"
 
-#: templates/analytics/people.html:62
 #
+#: templates/analytics/people.html:62
 msgid "People per day"
 msgstr "Personas por día"
 
-#: templates/analytics/people.html:63
 #
+#: templates/analytics/people.html:63
 msgid "People per period, this year and a year earlier"
 msgstr "Personas por periodo, este año y un año antes"
 
@@ -2159,7 +2223,9 @@ msgstr "Por la hora en que se cerró la cuenta, que es cuando la mesa se va."
 msgid ""
 "The hours come with the bill-level export; days loaded from the workbook do "
 "not carry them."
-msgstr "Las horas vienen con la exportación por cuenta; los días cargados desde el Excel no las traen."
+msgstr ""
+"Las horas vienen con la exportación por cuenta; los días cargados desde el "
+"Excel no las traen."
 
 #: templates/analytics/people.html:94
 msgid "Table sizes"
@@ -2177,28 +2243,37 @@ msgstr "Proporción"
 msgid ""
 "The table sizes come with the bill-level export; days loaded from the "
 "workbook do not carry them."
-msgstr "El tamaño de las mesas viene con la exportación por cuenta; los días cargados desde el Excel no lo traen."
+msgstr ""
+"El tamaño de las mesas viene con la exportación por cuenta; los días "
+"cargados desde el Excel no lo traen."
 
-#: templates/analytics/people.html:117
+#: templates/analytics/people.html:119
+msgid "Bills whose people look wrong"
+msgstr "Cuentas con personas que se ven raras"
+
+#: templates/analytics/people.html:127
 msgid "People on an open day"
 msgstr "Personas en un día abierto"
 
-#: templates/analytics/people.html:119 templates/analytics/people.html:188
 #
+#: templates/analytics/people.html:129 templates/analytics/people.html:198
 msgid "This period"
 msgstr "Este periodo"
 
-#: templates/analytics/people.html:136
 #
+#: templates/analytics/people.html:146
 msgid "Month by month"
 msgstr "Mes a mes"
 
-#: templates/analytics/people.html:165
+#: templates/analytics/people.html:175
 msgid ""
 "A month in progress is compared with the same days of that month a year "
 "earlier. Spend per person is sales without consumption tax over the people "
 "of the days that have both."
-msgstr "Un mes en curso se compara con los mismos días de ese mes un año antes. El gasto por persona es la venta sin impuesto al consumo sobre las personas de los días que tienen ambas cifras."
+msgstr ""
+"Un mes en curso se compara con los mismos días de ese mes un año antes. El "
+"gasto por persona es la venta sin impuesto al consumo sobre las personas de "
+"los días que tienen ambas cifras."
 
 #: templates/analytics/pnl.html:4
 msgid "Sales by month"

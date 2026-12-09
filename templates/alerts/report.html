@@ -79,6 +79,15 @@
     <p class="text-muted small mb-0">{% blocktrans trimmed with share=t.recording.single_share|pct:0 estimated=t.recording.estimated|num %}{{ share }} of the bills say one person but spent like a table: counted by what they spent, about {{ estimated }} people came. The bills are the safer figure.{% endblocktrans %}</p>
     {% endif %}
 </section>
+{% if t.odd %}
+<section class="panel mb-4" aria-labelledby="odd-title">
+    <div class="panel-title">
+        <h2 id="odd-title"><span class="mark amber" aria-hidden="true"></span>{% trans "People that look wrong" %}</h2>
+        <span class="text-muted small">{% blocktrans trimmed count n=t.odd|length %}One bill to check{% plural %}{{ n }} bills to check{% endblocktrans %}</span>
+    </div>
+    {% include "analytics/_odd_bills.html" with odd=t.odd|slice:":15" %}
+</section>
+{% endif %}
 {% endwith %}{% endif %}
 
 {% if r.jumps %}

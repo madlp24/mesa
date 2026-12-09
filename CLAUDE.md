@@ -68,7 +68,8 @@ US52 remaining pages redesigned (#180/PR181),
 US53 menu engineering decisions (#183/PR184), US54 profitability alerts (#185/PR186),
 US55 menu engineering by target food cost % (#187/PR188),
 US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
-US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195).
+US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
+US60 bills whose people look wrong (#197).
 IN REVIEW: US33 event quotes with cost and margin (#78).
 Epics catalog, ingestion, dashboard and analysis are COMPLETE.
 
@@ -124,6 +125,15 @@ via LOCAL commands (not on the web; the master file lives on the owner's Mac). C
   `sales/importers/pdf_daily.py::parse_daily_totals` (BEBIDAS/ALIMENTOS block). Matches by
   date and fills in place; missing dates are appended with per-row formulas replicated.
   See [[productos-vendidos-update-process]] for the full monthly workflow.
+
+US60 odd people (#197): `DailySummary.bills` keeps every bill of the
+export ([folio, "HH:MM", people, subtotal, items]). `people.odd_bills`
+judges each against `spend_per_person` = MEDIAN per-person spend of the
+bills of 2+ people (the median so odd bills do not move the yardstick):
+1 or 0 people spending >= 3x it ("under"), or 3+ people spending <= 1/4 of
+it ("over"); suggests round(subtotal / median). Items are useless (gram
+cuts count grams). Listed on /people/ and in the alert (yardstick over the
+last 90 days), Excel and PDF. Real 345: 5 (Sep) / 14 (Oct) / 28 (Nov 2026).
 
 US59 people (#195): `/people/` (Ventas -> Personas, `analytics/people.py`):
 people, bills, people per bill, spend per person against the SAME WEEKDAYS a

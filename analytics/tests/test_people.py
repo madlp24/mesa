@@ -117,3 +117,60 @@ def test_the_alert_flags_a_fall_in_people(restaurant):
     assert (t.compared.now.people, t.compared.before.people) == (140, 210)
     assert t.falling  # people -33%, past the 15% default
     assert report.count >= 1
+
+
+# -- US60: bills whose people look wrong ---------------------------------------
+
+
+def _bills_day(restaurant, date, bills):
+    return DailySummary.objects.create(
+        restaurant=restaurant, date=date, guests=sum(b[2] for b in bills),
+        accounts=len(bills), bills=bills,
+    )
+
+
+def test_bills_whose_people_do_not_fit_what_they_spent_are_named(restaurant):
+    from analytics.people import OVER, UNDER, odd_bills
+
+    day = _bills_day(restaurant, DAY, [
+        ["FV1", "14:00", 2, 400000, 10],   # 200.000 a person: the reference
+        ["FV2", "14:30", 4, 800000, 20],
+        ["FV3", "21:00", 1, 1000000, 9],   # one person spending what five do
+        ["FV4", "21:10", 1, 450000, 3],    # one with a good bottle: not flagged
+        ["FV5", "22:00", 6, 120000, 6],    # six people spending 20.000 each
+        ["FV6", "22:10", 1, 0, 0],         # a void bill: nothing to judge
+    ])
+
+    odd = odd_bills([day])
+
+    # Biggest gap first: six typed for about one, then one typed for five.
+    assert [(b.folio, b.kind, b.suggested) for b in odd] == [
+        ("FV5", OVER, 1), ("FV3", UNDER, 5),
+    ]
+
+
+def test_the_alert_lists_the_bills_to_check(restaurant):
+    from catalog.models import Category, Product
+    from sales.models import Sale, SaleItem
+
+    product = Product.objects.create(
+        restaurant=restaurant, sku="1", name="Picanha",
+        category=Category.objects.create(restaurant=restaurant, name="Cortes"),
+        cost_price=Decimal("30000"), sale_price=Decimal("90000"),
+    )
+    sale = Sale.objects.create(
+        restaurant=restaurant, external_id="x", total=Decimal("90000"),
+        occurred_at=datetime.datetime(2026, 11, 4, 12, tzinfo=datetime.timezone.utc),
+    )
+    SaleItem.objects.create(sale=sale, product=product, quantity=1,
+                            unit_price=Decimal("90000"), unit_cost=Decimal("30000"))
+    _day(restaurant, LAST_YEAR, 5, 2)
+    DailySummary.objects.create(
+        restaurant=restaurant, date=DAY, guests=3, accounts=2,
+        by_party_size={"2": [1, 400000], "1": [1, 1000000]},
+        bills=[["FV1", "14:00", 2, 400000, 8], ["FV9", "21:00", 1, 1000000, 9]],
+    )
+
+    report = build_report(restaurant, today=DAY + datetime.timedelta(days=1))
+
+    assert [b.folio for b in report.turnout.odd] == ["FV9"]
