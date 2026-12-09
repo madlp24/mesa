@@ -65,6 +65,12 @@
                 <tr{% if row.below %} class="table-warning"{% endif %}>
                     <td>
                         <a href="{% url 'quotes:quote_detail' quote.pk %}">{{ quote.number }}</a>
+                        {% if quote.source == "bot" %}
+                        <span class="badge text-bg-secondary ms-1">{% trans "WhatsApp bot" %}</span>
+                        {% if not quote.bot.matches %}
+                        <span class="badge text-bg-warning ms-1">{% trans "total differs" %}</span>
+                        {% endif %}
+                        {% endif %}
                         {% if row.below %}
                         <span class="badge text-bg-danger ms-1">{% trans "below minimum" %}</span>
                         {% endif %}

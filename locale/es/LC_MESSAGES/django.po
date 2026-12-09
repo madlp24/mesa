@@ -4146,3 +4146,44 @@ msgstr "Ahora estás trabajando en %(name)s."
 
 #~ msgid "target"
 #~ msgstr "objetivo"
+
+msgid "WhatsApp bot"
+msgstr "Bot de WhatsApp"
+
+msgid "Made in Mesa"
+msgstr "Hecha en Mesa"
+
+msgid "total differs"
+msgstr "total distinto"
+
+msgid "Sent by the WhatsApp bot."
+msgstr "Enviada por el bot de WhatsApp."
+
+msgid "Client on WhatsApp:"
+msgstr "Cliente en WhatsApp:"
+
+msgid "Place:"
+msgstr "Lugar:"
+
+msgid "The PDF the client received"
+msgstr "El PDF que recibió el cliente"
+
+#, python-format
+msgid ""
+"The client was told %(declared)s; at Mesa's prices this quote comes to "
+"%(mesa)s."
+msgstr ""
+"Al cliente se le dijo %(declared)s; con los precios de Mesa esta cotización "
+"da %(mesa)s."
+
+msgid "What it includes, as the client reads it"
+msgstr "Lo que incluye, como lo lee el cliente"
+
+msgid "Per adult, tax included"
+msgstr "Por adulto, con impuesto incluido"
+
+msgid "Guests charged at least, whoever turns up"
+msgstr "Personas que se cobran como mínimo, vengan las que vengan"
+
+msgid "Taken off the adult price for each child"
+msgstr "Lo que se descuenta del precio de adulto por cada niño"

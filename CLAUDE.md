@@ -71,6 +71,27 @@ US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
 US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
 US60 bills whose people look wrong (#197).
 IN REVIEW: US33 event quotes with cost and margin (#78).
+IN REVIEW (not merged, not deployed): US61 API gateway for the WhatsApp bot (#201).
+
+US61 bot gateway (#201): the first way into Mesa that is not a session. New
+`integrations` app; contract in `docs/integracion-bot.md` (Spanish, shared with
+the bot's chat). `ApiKey` is per restaurant and stored as a SHA-256 only --
+`create_api_key --restaurant <slug>` prints it once on stdout -- and
+`require_api_key` sets `request.restaurant` from the key, never from the body.
+`GET /api/v1/catalogo` publishes `quotes.Package` (the closed grill packages),
+`QuoteRules`, and only the `MenuItem`s that carry a `code`; never a cost or a
+margin, because the bot talks to clients. `PUT /api/v1/cotizaciones/<folio>` is
+idempotent by folio: `registration.plan()` computes without writing (that is
+the whole dry run), `save()` writes a `Quote` with `source=bot` plus a
+`BotQuote` beside it. Mesa recomputes with its own prices and, on a mismatch,
+records anyway and flags it -- the client already holds the bot's number.
+Rules that matter: `_next_number` skips `source=bot`, or the first bot quote
+(CA-1001+) would drag the manual series (CA-119+) onto the bot's range; the
+grill bar and the dining-room menu are two price lists, so they are two
+`MenuItem`s; `on_request` is a flag, not a price of zero; a bot quote has no
+costed food lines, so it reports no margin rather than 100%. Seed data lives in
+`quotes/data/bot_catalog_345.json` (`load_bot_catalog`), for the owner to
+review. Single numbering sequence is NOT built: two proposals, owner undecided.
 Epics catalog, ingestion, dashboard and analysis are COMPLETE.
 
 US33 event quotes (#78): a `quotes` app turns the catalog into event proposals.
