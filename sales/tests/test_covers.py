@@ -206,3 +206,15 @@ def test_people_and_bills_are_written_into_datos_totales(tmp_path):
     assert (copy.cell(row=2, column=6).value, copy.cell(row=2, column=7).value) == (6, 2)
     assert copy.cell(row=2, column=14).value == 500000  # the sales are untouched
     assert summary["missing"] == ["2026-01-03"]
+
+
+def test_the_export_keeps_the_hour_and_the_party_size(tmp_path):
+    path = _export(tmp_path / "ventas.xlsx", [
+        ("2/01/2026 2:10:00 p. m.", 2), ("2/01/2026 2:50:00 p. m.", 4),
+        ("3/01/2026 1:05:00 a. m.", 2),  # after midnight: the night of the 2nd
+    ])
+
+    (day,) = read_daily_covers(path)
+
+    assert day.by_hour == {"14": [6, 2], "1": [2, 1]}
+    assert day.by_party_size == {"2": [2, 0], "4": [1, 0]}  # no SUBTOTAL column here

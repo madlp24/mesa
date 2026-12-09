@@ -2,8 +2,8 @@
 
 One row per bill: folio, closing time, people, items, food, drinks, subtotal,
 discounts, tax. Mesa only takes the turnout from it -- how many people and how
-many bills each day had -- because the money already comes from the
-"Productos Vendidos" reports.
+many bills each day had, when they closed and how big the parties were --
+because the money already comes from the "Productos Vendidos" reports.
 
 The **operating day** is what matters: the POS runs 06:00 to 06:00, so a bill
 closed at 1am belongs to the night before. Grouping the real export that way put
@@ -46,6 +46,13 @@ class DayCovers:
     bar_cost: Decimal | None = None
     kitchen_sales: Decimal | None = None
     kitchen_cost: Decimal | None = None
+    # When the bills closed and how big the parties were (US59). Keys are
+    # strings so they survive JSON: {"20": [people, bills]} and, by party
+    # size, {"2": [bills, subtotal]} -- the subtotal (before tax) is what tells
+    # a real party of one from a table whose people were never typed in.
+    # None when the source does not say (the owner's sheet).
+    by_hour: dict | None = None
+    by_party_size: dict | None = None
 
 
 class TicketExportError(ValueError):
@@ -145,17 +152,37 @@ def read_daily_covers(path: Path) -> list[DayCovers]:
             "No 'NÚMERODEPERSONAS' column found -- is this the sales report export?"
         )
 
+    subtotal_col = next(
+        (
+            col for col in range(1, sheet.max_column + 1)
+            if str(sheet.cell(row=header_row, column=col).value or "").strip().upper() == "SUBTOTAL"
+        ),
+        None,
+    )
     guests: dict[datetime.date, int] = defaultdict(int)
     accounts: dict[datetime.date, int] = defaultdict(int)
+    hours: dict[datetime.date, dict[str, list[int]]] = defaultdict(dict)
+    sizes: dict[datetime.date, dict[str, list[int]]] = defaultdict(dict)
     for row in range(header_row + 1, sheet.max_row + 1):
         closed_at = parse_closed_at(sheet.cell(row=row, column=closed_col).value)
         if closed_at is None:
             continue
         day = operating_day(closed_at)
-        guests[day] += int(sheet.cell(row=row, column=guests_col).value or 0)
+        people = int(sheet.cell(row=row, column=guests_col).value or 0)
+        guests[day] += people
         accounts[day] += 1
+        slot = hours[day].setdefault(str(closed_at.hour), [0, 0])
+        slot[0] += people
+        slot[1] += 1
+        value = sheet.cell(row=row, column=subtotal_col).value if subtotal_col else None
+        party = sizes[day].setdefault(str(people), [0, 0])
+        party[0] += 1
+        party[1] += round(value) if isinstance(value, (int, float)) else 0
 
     return [
-        DayCovers(date=day, guests=guests[day], accounts=accounts[day])
+        DayCovers(
+            date=day, guests=guests[day], accounts=accounts[day],
+            by_hour=hours[day], by_party_size=sizes[day],
+        )
         for day in sorted(guests)
     ]

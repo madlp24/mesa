@@ -121,6 +121,11 @@ class DailySummary(models.Model):
     kitchen_cost = models.DecimalField(
         max_digits=14, decimal_places=2, null=True, blank=True
     )
+    # From the bill export only (US59): {"20": [people, bills]} by the hour
+    # the bills closed, and {"2": [bills, subtotal]} by party size. Empty =
+    # not known.
+    by_hour = models.JSONField(default=dict, blank=True)
+    by_party_size = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["-date"]

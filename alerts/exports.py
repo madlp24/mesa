@@ -13,7 +13,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from pages.templatetags.mesa import change, cop, pct, signed
+from pages.templatetags.mesa import change, cop, num, pct, signed
 
 from .engine import COST_RISE, MARGIN_DROP, PRICE_DROP, Report
 
@@ -60,7 +60,22 @@ def _rows(report: Report):
         for j in report.jumps
     ]
     uncosted = [(stats.name, cop(stats.revenue)) for _pid, stats in report.uncosted]
+    turnout = []
+    if report.turnout:
+        t, c = report.turnout, report.turnout.compared
+        period = f"{_day(t.current.start)} - {_day(t.current.end)}"
+        turnout = [
+            (_("People"), period, num(c.before.people), num(c.now.people), change(c.people)),
+            (_("Bills"), period, num(c.before.bills), num(c.now.bills), change(c.bills)),
+            (_("Spend per person"), period, cop(c.before.per_person), cop(c.now.per_person),
+             change(c.per_person)),
+        ]
+        if t.recording.suspect:
+            turnout.append((_("People, counted by what they spent"), period, "",
+                            num(t.recording.estimated), ""))
     return [
+        (_("People against a year earlier"),
+         (_("Figure"), _("Period"), _("A year earlier"), _("Now"), _("Change")), turnout),
         (_("Products that lost profitability"),
          (_("Product"), _("Why"), _("Cost per portion"), _("Price per portion"), _("Margin"),
           _("Lost a month"), _("Cause")), products),

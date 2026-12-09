@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load i18n mesa %}
+
+{% block title %}{% trans "People" %} - Mesa{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{% trans "Sales" %}</h1>
+        <p>{% trans "Who came: people, bills and what each person left, against the same weekdays a year earlier." %}</p>
+    </div>
+    {% include "includes/period.html" %}
+</div>
+
+{% if not report %}
+<div class="panel text-center py-5">
+    <h2 class="h4">{% trans "No people recorded yet" %}</h2>
+    <p class="text-muted mb-0">{% trans "People come from the bill-level sales export of the POS. Upload it and this page fills in." %}</p>
+</div>
+{% else %}
+{% with c=report.compared rc=report.recording %}
+
+{% if rc.suspect %}
+<div class="notice" role="status">
+    <p>
+        {% blocktrans trimmed with share=rc.single_share|pct:0 single=rc.per_single|cop table=rc.per_person_at_tables|cop %}
+        {{ share }} of the bills are for one person, and they average {{ single }} while a person at the other tables spends {{ table }}: the people at many tables were probably not typed in.
+        {% endblocktrans %}
+        {% blocktrans trimmed with estimated=rc.estimated|num recorded=c.now.people|num %}
+        Counted by what they spent, about {{ estimated }} people came, not {{ recorded }}.
+        {% endblocktrans %}
+    </p>
+</div>
+{% endif %}
+
+<section class="panel mb-4" aria-labelledby="people-figures">
+    <h2 id="people-figures" class="visually-hidden">{% trans "Figures" %}</h2>
+    <p class="text-muted small mb-3">{% blocktrans trimmed with start=report.start|date:"j M Y" end=report.end|date:"j M Y" %}From {{ start }} to {{ end }}, against the same weekdays a year earlier.{% endblocktrans %}</p>
+    <dl class="stats stats-grid mb-4">
+        <div>
+            <dt>{% trans "People" %}</dt>
+            <dd class="figure">{{ c.now.people|num }}</dd>
+            {% if c.people is not None %}<span class="delta {{ c.people|trend }}">{% blocktrans trimmed with change=c.people|change before=c.before.people|num %}{{ change }} against {{ before }}{% endblocktrans %}</span>{% endif %}
+        </div>
+        <div>
+            <dt>{% trans "Bills" %}</dt>
+            <dd class="figure">{{ c.now.bills|num }}</dd>
+            {% if c.bills is not None %}<span class="delta {{ c.bills|trend }}">{% blocktrans trimmed with change=c.bills|change before=c.before.bills|num %}{{ change }} against {{ before }}{% endblocktrans %}</span>{% endif %}
+        </div>
+        <div>
+            <dt>{% trans "People per bill" %}</dt>
+            <dd class="figure">{{ c.now.per_bill|num:2 }}</dd>
+            {% if c.per_bill is not None %}<span class="delta {{ c.per_bill|trend }}">{% blocktrans trimmed with change=c.per_bill|signed:2 %}{{ change }} people per table{% endblocktrans %}</span>{% endif %}
+        </div>
+        <div>
+            <dt>{% trans "Spend per person" %}</dt>
+            <dd class="figure">{% if c.now.per_person %}{{ c.now.per_person|cop }}{% else %}&ndash;{% endif %}</dd>
+            {% if c.per_person is not None %}<span class="delta {{ c.per_person|trend }}">{% blocktrans trimmed with change=c.per_person|change %}{{ change }} against a year earlier{% endblocktrans %}</span>
+            {% elif not c.now.per_person %}<span class="delta flat">{% trans "no sales reports for these days yet" %}</span>{% endif %}
+        </div>
+    </dl>
+    <h3>{% if report.series.grain == "week" %}{% trans "People per week" %}{% else %}{% trans "People per day" %}{% endif %}</h3>
+    <div class="quadrant-chart"><canvas id="people-chart" role="img" aria-label="{% trans 'People per period, this year and a year earlier' %}"></canvas></div>
+</section>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <section class="panel h-100" aria-labelledby="hours-title">
+            <div class="panel-title"><h2 id="hours-title">{% trans "When the bills close" %}</h2></div>
+            {% if report.hours %}
+            <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">{% trans "Hour" %}</th><th scope="col">{% trans "People" %}</th><th scope="col" class="num">{% trans "Bills" %}</th></tr></thead>
+                <tbody>
+                {% for h in report.hours %}
+                <tr>
+                    <th scope="row">{{ h.label }}</th>
+                    <td class="bar-cell">
+                        <span class="bar-value">{{ h.people|num }} <span class="text-muted small">{{ h.share|pct:0 }}</span></span>
+                        <span class="bar" aria-hidden="true"><span class="{% if h == report.peak_hour %}is-best{% endif %}" style="width: {% widthratio h.people report.peak_hour.people 100 %}%"></span></span>
+                    </td>
+                    <td class="num">{{ h.bills|num }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <p class="text-muted small mt-2 mb-0">{% trans "By the hour the bill was closed, which is when the table leaves." %}</p>
+            {% else %}
+            <p class="text-muted mb-0">{% trans "The hours come with the bill-level export; days loaded from the workbook do not carry them." %}</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="panel h-100" aria-labelledby="sizes-title">
+            <div class="panel-title"><h2 id="sizes-title">{% trans "Table sizes" %}</h2></div>
+            {% if report.sizes %}
+            <table class="table align-middle mb-0">
+                <thead><tr><th scope="col">{% trans "People at the table" %}</th><th scope="col" class="num">{% trans "Bills" %}</th><th scope="col" class="num">{% trans "Share" %}</th>{% if report.sizes.0.before is not None %}<th scope="col" class="num">{% trans "A year earlier" %}</th>{% endif %}</tr></thead>
+                <tbody>
+                {% for s in report.sizes %}
+                <tr>
+                    <th scope="row">{{ s.label }}</th>
+                    <td class="num">{{ s.bills|num }}</td>
+                    <td class="num">{{ s.share|pct:0 }}</td>
+                    {% if s.before is not None %}<td class="num">{{ s.before|pct:0 }}</td>{% endif %}
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-muted mb-0">{% trans "The table sizes come with the bill-level export; days loaded from the workbook do not carry them." %}</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+<section class="panel mb-4" aria-labelledby="weekdays-title">
+    <div class="panel-title"><h2 id="weekdays-title">{% trans "People on an open day" %}</h2></div>
+    <table class="table align-middle mb-0">
+        <thead><tr><th scope="col">{% trans "Day" %}</th><th scope="col">{% trans "This period" %}</th><th scope="col" class="num">{% trans "A year earlier" %}</th></tr></thead>
+        <tbody>
+        {% for w in report.weekdays %}
+        <tr>
+            <th scope="row" class="fw-semibold">{{ w.label|capfirst }}</th>
+            <td class="bar-cell">
+                <span class="bar-value">{{ w.people|num }}</span>
+                <span class="bar" aria-hidden="true"><span class="{% if w == report.busiest_day %}is-best{% endif %}" style="width: {% widthratio w.people report.busiest_day.people 100 %}%"></span></span>
+            </td>
+            <td class="num">{% if w.before is not None %}{{ w.before|num }}{% else %}&ndash;{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="panel mb-4" aria-labelledby="months-title">
+    <div class="panel-title"><h2 id="months-title">{% trans "Month by month" %}</h2></div>
+    <div class="table-responsive">
+    <table class="table align-middle mb-0">
+        <thead><tr>
+            <th scope="col">{% trans "Month" %}</th>
+            <th scope="col" class="num">{% trans "People" %}</th>
+            <th scope="col" class="num">{% trans "A year earlier" %}</th>
+            <th scope="col" class="num">{% trans "Change" %}</th>
+            <th scope="col" class="num">{% trans "Bills" %}</th>
+            <th scope="col" class="num">{% trans "People per bill" %}</th>
+            <th scope="col" class="num">{% trans "Spend per person" %}</th>
+            <th scope="col" class="num">{% trans "Change" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for m in report.months %}
+        <tr>
+            <th scope="row" class="fw-semibold">{{ m.month|date:"F Y"|capfirst }}</th>
+            <td class="num">{{ m.now.people|num }}</td>
+            <td class="num">{% if m.before.people %}{{ m.before.people|num }}{% else %}&ndash;{% endif %}</td>
+            <td class="num {{ m.change|trend }}">{% if m.change is not None %}{{ m.change|change }}{% else %}&ndash;{% endif %}</td>
+            <td class="num">{{ m.now.bills|num }}</td>
+            <td class="num">{{ m.now.per_bill|num:2 }}</td>
+            <td class="num">{% if m.now.per_person %}{{ m.now.per_person|cop }}{% else %}&ndash;{% endif %}</td>
+            <td class="num {{ m.per_person_change|trend }}">{% if m.per_person_change is not None %}{{ m.per_person_change|change }}{% else %}&ndash;{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="text-muted small mt-2 mb-0">{% trans "A month in progress is compared with the same days of that month a year earlier. Spend per person is sales without consumption tax over the people of the days that have both." %}</p>
+</section>
+{{ report.series|json_script:"people-data" }}
+{% endwith %}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if report %}
+{% get_current_language as LANGUAGE_CODE %}
+<script>
+(function () {
+    const data = JSON.parse(document.getElementById("people-data").textContent);
+    const css = getComputedStyle(document.documentElement);
+    const color = function (v) { return css.getPropertyValue(v).trim(); };
+    const locale = "{{ LANGUAGE_CODE }}" === "es" ? "es-CO" : "en-US";
+    const whole = new Intl.NumberFormat(locale, {maximumFractionDigits: 0});
+    const label = new Intl.DateTimeFormat(locale, {day: "numeric", month: "short", timeZone: "UTC"});
+    new Chart(document.getElementById("people-chart"), {
+        type: "bar",
+        data: {
+            labels: data.labels.map(function (d) { return label.format(new Date(d + "T00:00:00Z")); }),
+            datasets: [
+                {label: "{% filter escapejs %}{% trans 'This period' %}{% endfilter %}", data: data.now, backgroundColor: color("--ember"), borderRadius: 2},
+                {label: "{% filter escapejs %}{% trans 'A year earlier' %}{% endfilter %}", data: data.before, backgroundColor: "#c3c9c4", borderRadius: 2},
+            ],
+        },
+        options: {
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+                legend: {position: "bottom", labels: {boxWidth: 10, color: color("--ink-2")}},
+                tooltip: {callbacks: {label: function (item) { return item.dataset.label + ": " + whole.format(item.raw || 0); }}},
+            },
+            scales: {
+                x: {grid: {display: false}, ticks: {color: color("--muted")}},
+                y: {beginAtZero: true, grid: {color: color("--line")}, ticks: {color: color("--muted")}},
+            },
+        },
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

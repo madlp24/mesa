@@ -27,6 +27,7 @@ SECTIONS = (
         _("Sales"),
         [
             ("analytics:comparisons", _("Against last year")),
+            ("analytics:people", _("People")),
             ("analytics:pnl_summary", _("By month")),
             ("analytics:days", _("Days and holidays")),
             ("analytics:meat", _("Meat in kilos")),

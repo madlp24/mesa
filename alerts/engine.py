@@ -26,6 +26,15 @@ from decimal import Decimal
 from django.db.models import DecimalField, ExpressionWrapper, F, Sum
 from django.utils import timezone
 
+from analytics.people import (
+    Compared,
+    Recording,
+    Turnout,
+    days_with_people,
+    last_year,
+    latest_turnout_day,
+    recording,
+)
 from analytics.periods import latest_sale_day
 from catalog.models import RecipeLine, SupplyPrice
 from catalog.portions import portions
@@ -190,6 +199,48 @@ class Jump:
 
 
 @dataclass
+class TurnoutAlert:
+    """People and bills in the watched period against a year earlier (US59).
+
+    Its own period: it ends on the newest day with turnout, which usually runs
+    ahead of the sales reports. Always against the same weekdays a year
+    earlier -- turnout follows the season, so last week says little.
+    """
+
+    current: Span
+    compared: Compared
+    recording: Recording
+    threshold: Decimal
+
+    @property
+    def falling(self) -> bool:
+        changes = (self.compared.people, self.compared.bills)
+        return any(c is not None and c <= -self.threshold for c in changes)
+
+
+def _turnout(restaurant, settings: AlertSettings, as_of: datetime.date | None) -> TurnoutAlert | None:
+    newest = latest_turnout_day(restaurant)
+    if newest is None:
+        return None
+    if as_of is not None:
+        newest = min(newest, as_of)
+    current, _ = spans(settings, newest)
+    days = days_with_people(restaurant, current.start, current.end)
+    before = days_with_people(restaurant, *last_year(current.start, current.end))
+    if not days or not before:
+        return None
+    now, then = Turnout(), Turnout()
+    for day in days:
+        now.add(day)
+    for day in before:
+        then.add(day)
+    return TurnoutAlert(
+        current, Compared(now, then), recording([d for d in days if d.by_party_size]),
+        settings.people_drop,
+    )
+
+
+@dataclass
 class Report:
     settings: AlertSettings
     current: Span
@@ -199,6 +250,7 @@ class Report:
     products: list[ProductAlert]
     jumps: list[Jump]
     uncosted: list[tuple[int, Totals]]
+    turnout: TurnoutAlert | None = None
 
     @property
     def monthly_loss(self) -> Decimal:
@@ -206,7 +258,11 @@ class Report:
 
     @property
     def count(self) -> int:
-        return len(self.products) + len(self.jumps) + len(self.uncosted) + (1 if self.days_behind else 0)
+        return (
+            len(self.products) + len(self.jumps) + len(self.uncosted)
+            + (1 if self.days_behind else 0)
+            + (1 if self.turnout and self.turnout.falling else 0)
+        )
 
 
 def _recipe_moves(product_ids, since: datetime.date, until: datetime.date) -> dict[int, list[SupplyMove]]:
@@ -384,4 +440,5 @@ def build_report(
         products=alerts,
         jumps=jumps,
         uncosted=uncosted,
+        turnout=_turnout(restaurant, settings, as_of),
     )

@@ -45,7 +45,8 @@ class Command(BaseCommand):
             # The bill export carries people only: a figure the source does not
             # have must not erase the one already stored (US58).
             defaults = {"guests": day.guests, "accounts": day.accounts}
-            for name in ("bar_sales", "bar_cost", "kitchen_sales", "kitchen_cost"):
+            for name in ("bar_sales", "bar_cost", "kitchen_sales", "kitchen_cost",
+                         "by_hour", "by_party_size"):
                 value = getattr(day, name)
                 if value is not None:
                     defaults[name] = value

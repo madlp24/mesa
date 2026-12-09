@@ -243,10 +243,12 @@ def test_the_settings_are_saved(logged_client, restaurant):
     logged_client.post(reverse("alerts:settings"), {
         "cadence": "month", "baseline": "last_year", "cost_rise": "8",
         "margin_drop": "4", "abrupt_change": "20", "min_weekly_sales": "500000",
+        "people_drop": "10",
     })
 
     settings = AlertSettings.for_restaurant(restaurant)
     assert (settings.cadence, settings.baseline, settings.abrupt_change) == ("month", "last_year", Decimal("20"))
+    assert settings.people_drop == Decimal("10")
 
 
 @pytest.mark.django_db
