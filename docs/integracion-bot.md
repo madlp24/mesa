@@ -277,9 +277,10 @@ adelante) y registra por `PUT` con su folio. La numeración manual de Mesa
 CA-119, CA-120... Sin eso, la primera cotización del bot habría mandado la
 siguiente manual a CA-10xx, encima del contador del bot.
 
-**Decidido, paso 2: bloque reservado.** Según el chat del bot, Miguel lo eligió
-el 9-dic ("Bloque reservado"). **No está construido** en Mesa ni en el bot.
-Diseño:
+**Paso 2: bloque reservado.** Miguel lo eligió el 9-dic ("Bloque reservado").
+**Construido en Mesa** (US62, rama `feat/us62-folio-blocks`), sin desplegar y
+**sin activar**: hasta que se corra `start_folio_sequence` todo sigue como en el
+paso 1. El lado del bot lo cambia la conversación principal del bot.
 
 ```http
 POST /api/v1/folios/bloque
@@ -293,16 +294,32 @@ POST /api/v1/folios/bloque
 - Mesa lleva la única secuencia: un contador por restaurante, con bloqueo de
   fila. Una cotización manual toma el siguiente número; un bloque aparta N
   consecutivos de una vez. Ni una manual ni otro bloque los vuelven a usar.
-- Al activarse, el contador salta por encima del último folio que el bot haya
-  emitido por su cuenta (el número exacto lo da la conversación principal del
-  bot ese día). Desde ahí las manuales dejan de ir en CA-12x y siguen la
+- Se activa una vez, a mano: `python manage.py start_folio_sequence
+  --restaurant <slug> --bot-last <último folio del bot> [--dry-run]`. El
+  contador arranca por encima de ese número y de todo folio que Mesa ya tenga,
+  el que sea mayor. Desde ahí las manuales dejan de ir en CA-12x y siguen la
   secuencia común: eso lo ve Miguel en sus cotizaciones a mano.
+- Antes de activarla, `POST /api/v1/folios/bloque` responde `409`.
 - El `PUT` acepta cualquier folio de un bloque apartado y los folios viejos del
   bot. Un folio fuera de todo bloque y posterior al salto se rechaza.
 - Sin idempotencia: si la respuesta se pierde, ese bloque queda como hueco.
-- `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse,
-  separando "apartado y sin usar" de "nunca apartado". Es la forma que tiene el
-  bot de detectar una cotización que no se registró.
+- `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse.
+  Por cada bloque, los números sin registrar; y aparte, los huecos de la serie
+  propia del bot de antes de activar (sin contar folios de cotizaciones
+  manuales). Es la forma que tiene el bot de detectar una cotización perdida.
+
+```json
+{
+  "secuencia_unica": true,
+  "inicio_secuencia": "CA-1166",
+  "bloques": [
+    {"desde": "CA-1167", "hasta": "CA-1216",
+     "sin_registrar": ["CA-1170"], "cantidad_sin_registrar": 1}
+  ],
+  "serie_propia_del_bot": {"desde": "CA-1001", "hasta": "CA-1166",
+                           "sin_registrar": ["CA-1034"], "cantidad_sin_registrar": 1}
+}
+```
 - Bloques de 50; el bot pide el siguiente cuando le quedan menos de 30.
   `cantidad` con tope de 100, para que un error no gaste mil folios.
 - Cada bloque empieza por encima de todo lo emitido antes, manual o bot: el
@@ -330,8 +347,6 @@ POST /api/v1/folios/bloque
 
 ## 7. Lo que no entra en esta versión
 
-- Numeración única por bloque reservado e informe de folios faltantes
-  (sección 5): decidida, sin construir.
 - Página en Mesa para emitir y revocar claves y para editar paquetes (hoy:
   comando y admin).
 - Estado de la cotización (enviada, confirmada, perdida) y pantalla de
@@ -367,5 +382,6 @@ Pendiente, cada punto con su propio sí de Miguel:
 1. Revisar los precios de `quotes/data/bot_catalog_345.json` y cargarlos en el
    restaurante real (`tres-cuatro-cinco`).
 2. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
-3. Construir el bloque reservado de folios y el informe de faltantes
-   (sección 5).
+3. Desplegar US62 (bloques e informe de faltantes; migración `quotes 0012`,
+   solo agrega tablas) y, el día que el bot cambie, activar la secuencia con el
+   último folio del bot.

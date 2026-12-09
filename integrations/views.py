@@ -9,6 +9,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
+from quotes import numbering
 from quotes.models import Quote, Source
 
 from . import registration
@@ -85,3 +86,36 @@ def quote(request: HttpRequest, folio: str) -> HttpResponse:
                  notices=planned.notices, dry_run=planned.dry_run),
         status=201 if created else 200,
     )
+
+
+@require_api_key
+@require_http_methods(["POST"])
+def folio_block(request: HttpRequest) -> HttpResponse:
+    """Set aside consecutive folios for the bot (US62).
+
+    Not idempotent, on purpose: a block whose answer got lost is a gap, the
+    same kind the bot already leaves when a PDF does not go out.
+    """
+    try:
+        payload = json.loads(request.body or b"{}")
+    except (ValueError, UnicodeDecodeError):
+        return error(422, "El cuerpo no es JSON valido.")
+    size = payload.get("cantidad", 50) if isinstance(payload, dict) else None
+    if isinstance(size, bool) or not isinstance(size, int) or not 1 <= size <= numbering.MAX_BLOCK:
+        return error(422, "Peticion invalida.",
+                     errores={"cantidad": f"Debe ser un entero entre 1 y {numbering.MAX_BLOCK}."})
+    try:
+        block = numbering.reserve_block(request.restaurant, size, request.api_key.name)
+    except numbering.NotStarted:
+        return error(409, "La secuencia unica de folios no esta activada en Mesa.")
+    return JsonResponse(
+        {"desde": f"CA-{block.first}", "hasta": f"CA-{block.last}", "cantidad": size},
+        status=201,
+    )
+
+
+@require_api_key
+@require_http_methods(["GET"])
+def missing_folios(request: HttpRequest) -> HttpResponse:
+    """Bot folios that never got registered, so a lost quote shows up."""
+    return JsonResponse(numbering.missing(request.restaurant))
