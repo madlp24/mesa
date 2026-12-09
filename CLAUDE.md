@@ -71,10 +71,25 @@ US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
 US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
 US60 bills whose people look wrong (#197).
 IN REVIEW: US33 event quotes with cost and margin (#78).
-US61 API gateway for the WhatsApp bot (#201/PR202): DEPLOYED 2026-12-09 (Heroku
-release v59, backup b009). The code is live; production has NO packages, NO coded
-items and NO API keys yet -- loading `load_bot_catalog`, creating the "345 Pruebas"
-restaurant and issuing keys each wait for the owner's explicit yes.
+US61 API gateway for the WhatsApp bot (#201/PR202, fix PR203): DEPLOYED
+2026-12-09 (Heroku v59 then v60, backups b009/b010). Production has a trial
+restaurant `345-pruebas` with the bot catalog loaded and one API key (the raw key
+lives only in the bot project's `.secrets/mesa_clave_prueba.txt`). The real
+`tres-cuatro-cinco` has NO packages and NO key yet -- each waits for the owner's
+explicit yes. Owner chose reserved folio blocks for numbering.
+
+US62 one CA- sequence, folio blocks for the bot (#205): `quotes/numbering.py`.
+`FolioCounter` (one per restaurant; its existence = the sequence is on) only
+goes up, under `select_for_update`; a manual quote and `POST
+/api/v1/folios/bloque` both draw from it. It is started once, by hand:
+`start_folio_sequence --restaurant <slug> --bot-last <n>` jumps past the bot's
+last self-numbered folio and past every number Mesa holds. Before that,
+numbering is the US61 transition (manual series skips the bot) and blocks
+answer 409. After it, the `PUT` refuses a numeric folio past the start that is
+in no block; non-numeric folios (`CA-PRUEBA`, the bot's `CA-C<n>` fallback when
+a block runs out with Mesa down) are outside the sequence entirely. `GET
+/api/v1/folios/faltantes` lists unregistered numbers per block and gaps in the
+bot's own pre-switch series.
 
 US61 bot gateway (#201): the first way into Mesa that is not a session. New
 `integrations` app; contract in `docs/integracion-bot.md` (Spanish, shared with

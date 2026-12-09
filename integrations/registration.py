@@ -20,6 +20,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
 
+from quotes import numbering
 from quotes.models import (
     Course,
     MenuItem,
@@ -387,6 +388,8 @@ def plan(restaurant, folio: str, data) -> Plan:
     dry_run = reader.flag("prueba")
     if not FOLIO.match(folio):
         reader.errors["folio"] = "Formato invalido; se espera CA-<numero>."
+    elif reason := numbering.bot_folio_error(restaurant, folio):
+        reader.errors["folio"] = reason
 
     kind = KINDS.get(reader.text("tipo"))
     if kind is None:

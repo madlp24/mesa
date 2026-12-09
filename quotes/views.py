@@ -23,9 +23,9 @@ from .models import (
     PricingMode,
     Quote,
     QuoteLine,
-    Source,
     Venue,
 )
+from . import numbering
 from .pdf import render_quote_pdf
 
 #: Margin to judge a quote against, taken from events this restaurant already billed.
@@ -50,16 +50,8 @@ def _decimal(raw, fallback: str = "0") -> Decimal:
 
 
 def _next_number(restaurant) -> str:
-    """Continue the CA-### series, so two quotes never share a number."""
-    numbers = []
-    # The bot keeps its own counter (CA-1001 on) until numbering is unified;
-    # counting its quotes here would send the next manual one onto its range.
-    manual = Quote.objects.filter(restaurant=restaurant).exclude(source=Source.BOT)
-    for value in manual.values_list("number", flat=True):
-        tail = value.rsplit("-", 1)[-1]
-        if tail.isdigit():
-            numbers.append(int(tail))
-    return f"CA-{max(numbers) + 1}" if numbers else "CA-119"
+    """Continue the CA- series, so two quotes never share a number."""
+    return numbering.next_number(restaurant)
 
 
 def _quote_context(quote: Quote) -> dict:

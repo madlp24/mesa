@@ -504,3 +504,44 @@ class QuoteLine(models.Model):
     def cost_is_stale(self) -> bool:
         current = self.current_unit_cost
         return current is not None and current != self.unit_cost
+
+
+class FolioCounter(models.Model):
+    """The one quote sequence, once Mesa issues every number (US62).
+
+    Until it exists the bot numbers its own quotes and the manual series
+    continues from its own highest number. Starting it is an explicit step
+    (``start_folio_sequence``): the counter jumps past the bot's last folio,
+    and from then on a manual quote and a block for the bot both draw from it.
+    """
+
+    restaurant = models.OneToOneField(
+        "tenants.Restaurant", on_delete=models.CASCADE, related_name="folio_counter"
+    )
+    #: The last number issued, to anyone.
+    last = models.PositiveIntegerField()
+    #: Where the sequence started. A bot folio at or below it was numbered by
+    #: the bot itself before the switch and is accepted as such.
+    started_after = models.PositiveIntegerField()
+    started_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.restaurant}: CA-{self.last}"
+
+
+class FolioBlock(models.Model):
+    """Consecutive numbers set aside for the bot, so it can quote with Mesa down."""
+
+    restaurant = models.ForeignKey(
+        "tenants.Restaurant", on_delete=models.CASCADE, related_name="folio_blocks"
+    )
+    first = models.PositiveIntegerField()
+    last = models.PositiveIntegerField()
+    requested_by = models.CharField(max_length=80, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["first"]
+
+    def __str__(self):
+        return f"CA-{self.first} a CA-{self.last}"

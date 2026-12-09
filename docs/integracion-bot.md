@@ -1,8 +1,8 @@
 # Contrato B: Bot de WhatsApp 345 <-> Mesa
 
-Estado al 9-dic-2026: **en producción desde el release v59 de Heroku** (PR 202
-fusionado). El código está vivo; todavía no hay paquetes cargados ni claves
-emitidas en producción: ver la sección 8.
+Estado al 9-dic-2026: **en producción** (Heroku v60). El restaurante de ensayo
+"345 Pruebas" tiene el catálogo cargado y una clave; el restaurante real de 345
+todavía no tiene catálogo ni clave. Ver la sección 8.
 
 Mesa pasa a ser el único lugar donde viven los precios de venta y las
 cotizaciones. El bot deja de llevar precios en su guion y en su Apps Script:
@@ -277,33 +277,60 @@ adelante) y registra por `PUT` con su folio. La numeración manual de Mesa
 CA-119, CA-120... Sin eso, la primera cotización del bot habría mandado la
 siguiente manual a CA-10xx, encima del contador del bot.
 
-**Decidido, paso 2: bloque reservado.** Según el chat del bot, Miguel lo eligió
-el 9-dic ("Bloque reservado"). **No está construido** en Mesa ni en el bot.
-Diseño:
+**Paso 2: bloque reservado.** Miguel lo eligió el 9-dic ("Bloque reservado").
+**Construido en Mesa** (US62, rama `feat/us62-folio-blocks`), sin desplegar y
+**sin activar**: hasta que se corra `start_folio_sequence` todo sigue como en el
+paso 1. El lado del bot lo cambia la conversación principal del bot.
 
 ```http
 POST /api/v1/folios/bloque
-{"cantidad": 20}
+{"cantidad": 50}
 ```
 
 ```json
-{"desde": "CA-1200", "hasta": "CA-1219"}
+{"desde": "CA-1200", "hasta": "CA-1249"}
 ```
 
 - Mesa lleva la única secuencia: un contador por restaurante, con bloqueo de
   fila. Una cotización manual toma el siguiente número; un bloque aparta N
   consecutivos de una vez. Ni una manual ni otro bloque los vuelven a usar.
-- Al activarse, el contador salta por encima del último folio que el bot haya
-  emitido por su cuenta (el número exacto lo da la conversación principal del
-  bot ese día). Desde ahí las manuales dejan de ir en CA-12x y siguen la
+- Se activa una vez, a mano: `python manage.py start_folio_sequence
+  --restaurant <slug> --bot-last <último folio del bot> [--dry-run]`. El
+  contador arranca por encima de ese número y de todo folio que Mesa ya tenga,
+  el que sea mayor. Desde ahí las manuales dejan de ir en CA-12x y siguen la
   secuencia común: eso lo ve Miguel en sus cotizaciones a mano.
+- Antes de activarla, `POST /api/v1/folios/bloque` responde `409`.
 - El `PUT` acepta cualquier folio de un bloque apartado y los folios viejos del
   bot. Un folio fuera de todo bloque y posterior al salto se rechaza.
 - Sin idempotencia: si la respuesta se pierde, ese bloque queda como hueco.
-- `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse,
-  separando "apartado y sin usar" de "nunca apartado". Es la forma que tiene el
-  bot de detectar una cotización que no se registró.
-- `cantidad` con tope (por ejemplo 50), para que un error no gaste mil folios.
+- `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse.
+  Por cada bloque, los números sin registrar; y aparte, los huecos de la serie
+  propia del bot de antes de activar (sin contar folios de cotizaciones
+  manuales). Es la forma que tiene el bot de detectar una cotización perdida.
+
+```json
+{
+  "secuencia_unica": true,
+  "inicio_secuencia": "CA-1166",
+  "bloques": [
+    {"desde": "CA-1167", "hasta": "CA-1216",
+     "sin_registrar": ["CA-1170"], "cantidad_sin_registrar": 1}
+  ],
+  "serie_propia_del_bot": {"desde": "CA-1001", "hasta": "CA-1166",
+                           "sin_registrar": ["CA-1034"], "cantidad_sin_registrar": 1}
+}
+```
+- Bloques de 50; el bot pide el siguiente cuando le quedan menos de 30.
+  `cantidad` con tope de 100, para que un error no gaste mil folios.
+- Cada bloque empieza por encima de todo lo emitido antes, manual o bot: el
+  contador de Mesa solo sube. El bot igual rechaza un bloque que empiece en o
+  por debajo del último folio que ya entregó, como defensa propia.
+- **Serie de contingencia `CA-C<n>`, como último recurso** (Miguel: "Necesitamos
+  siempre enviar PDF"). Si el bloque se agota con Mesa caída, el Apps Script
+  numera `CA-C1`, `CA-C2`... y el PDF sale igual. El `PUT` acepta esos folios
+  cuando Mesa vuelve; ya los acepta hoy (el formato de folio admite letras) y no
+  chocan con la numeración manual, que solo cuenta folios numéricos. El informe
+  de faltantes no los cuenta: no son consecutivos de Mesa.
 
 ## 6. Cómo se cargan y se cambian los precios
 
@@ -320,8 +347,6 @@ POST /api/v1/folios/bloque
 
 ## 7. Lo que no entra en esta versión
 
-- Numeración única por bloque reservado e informe de folios faltantes
-  (sección 5): decidida, sin construir.
 - Página en Mesa para emitir y revocar claves y para editar paquetes (hoy:
   comando y admin).
 - Estado de la cotización (enviada, confirmada, perdida) y pantalla de
@@ -336,13 +361,27 @@ POST /api/v1/folios/bloque
 
 ## 8. Qué falta para producción
 
-Hecho el 9-dic con el sí de Miguel: PR fusionado y desplegado (release v59,
-respaldo b009, migraciones `quotes 0011` e `integrations 0001` aplicadas). En
-producción la API responde `401` sin clave.
+Hecho el 9-dic, con el sí de Miguel en cada paso:
+
+- PR 202 fusionado y desplegado (release v59, respaldo b009, migraciones
+  `quotes 0011` e `integrations 0001`).
+- PR 203 fusionado y desplegado (release v60, respaldo b010, sin migraciones):
+  lee los nombres de campo que usa el bot.
+- Restaurante **"345 Pruebas"** (`345-pruebas`) creado en producción, con el
+  catálogo de `quotes/data/bot_catalog_345.json` cargado.
+- Clave de ensayo emitida para él. Está **solo** en
+  `bot_whatsapp/.secrets/mesa_clave_prueba.txt` (permisos 600); Mesa guarda su
+  hash. No está en ningún chat ni documento.
+- Ensayo real en producción con esa clave: catálogo leído (`304` con el mismo
+  `ETag`), `CA-PRUEBA` con `prueba: true` sin guardar, guardado (`201`),
+  repetido (`200`) y leído de vuelta, con el total de Mesa igual al del bot.
+  `CA-PRUEBA` queda guardada en "345 Pruebas"; el bot la puede sobrescribir.
 
 Pendiente, cada punto con su propio sí de Miguel:
 
-1. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
-2. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
-   catálogo y emitirle una clave de ensayo para el chat del bot.
-3. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+1. Revisar los precios de `quotes/data/bot_catalog_345.json` y cargarlos en el
+   restaurante real (`tres-cuatro-cinco`).
+2. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+3. Desplegar US62 (bloques e informe de faltantes; migración `quotes 0012`,
+   solo agrega tablas) y, el día que el bot cambie, activar la secuencia con el
+   último folio del bot.
