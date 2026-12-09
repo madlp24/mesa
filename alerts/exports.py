@@ -70,9 +70,6 @@ def _rows(report: Report):
             (_("Spend per person"), period, cop(c.before.per_person), cop(c.now.per_person),
              change(c.per_person)),
         ]
-        if t.recording.suspect:
-            turnout.append((_("People, counted by what they spent"), period, "",
-                            num(t.recording.estimated), ""))
     odd = [
         (b.folio, f"{_day(b.date)} {b.time}", num(b.people), cop(b.subtotal), num(b.suggested))
         for b in (report.turnout.odd if report.turnout else [])

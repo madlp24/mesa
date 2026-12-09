@@ -18,20 +18,7 @@
     <p class="text-muted mb-0">{% trans "People come from the bill-level sales export of the POS. Upload it and this page fills in." %}</p>
 </div>
 {% else %}
-{% with c=report.compared rc=report.recording %}
-
-{% if rc.suspect %}
-<div class="notice" role="status">
-    <p>
-        {% blocktrans trimmed with share=rc.single_share|pct:0 single=rc.per_single|cop table=rc.per_person_at_tables|cop %}
-        {{ share }} of the bills are for one person, and they average {{ single }} while a person at the other tables spends {{ table }}: the people at many tables were probably not typed in.
-        {% endblocktrans %}
-        {% blocktrans trimmed with estimated=rc.estimated|num recorded=c.now.people|num %}
-        Counted by what they spent, about {{ estimated }} people came, not {{ recorded }}.
-        {% endblocktrans %}
-    </p>
-</div>
-{% endif %}
+{% with c=report.compared %}
 
 <section class="panel mb-4" aria-labelledby="people-figures">
     <h2 id="people-figures" class="visually-hidden">{% trans "Figures" %}</h2>

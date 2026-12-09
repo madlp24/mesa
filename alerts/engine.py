@@ -28,14 +28,12 @@ from django.utils import timezone
 
 from analytics.people import (
     Compared,
-    Recording,
     OddBill,
     Turnout,
     days_with_people,
     odd_bills,
     last_year,
     latest_turnout_day,
-    recording,
     spend_per_person,
 )
 from analytics.periods import latest_sale_day
@@ -212,7 +210,6 @@ class TurnoutAlert:
 
     current: Span
     compared: Compared
-    recording: Recording
     threshold: Decimal
     odd: list[OddBill] = field(default_factory=list)
 
@@ -244,8 +241,7 @@ def _turnout(restaurant, settings: AlertSettings, as_of: datetime.date | None) -
         days_with_people(restaurant, newest - datetime.timedelta(days=89), newest)
     )
     return TurnoutAlert(
-        current, Compared(now, then), recording([d for d in days if d.by_party_size]),
-        settings.people_drop, odd_bills(days, reference),
+        current, Compared(now, then), settings.people_drop, odd_bills(days, reference),
     )
 
 
