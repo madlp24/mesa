@@ -1,8 +1,8 @@
 # Contrato B: Bot de WhatsApp 345 <-> Mesa
 
-Estado al 9-dic-2026: **en producción desde el release v59 de Heroku** (PR 202
-fusionado). El código está vivo; todavía no hay paquetes cargados ni claves
-emitidas en producción: ver la sección 8.
+Estado al 9-dic-2026: **en producción** (Heroku v60). El restaurante de ensayo
+"345 Pruebas" tiene el catálogo cargado y una clave; el restaurante real de 345
+todavía no tiene catálogo ni clave. Ver la sección 8.
 
 Mesa pasa a ser el único lugar donde viven los precios de venta y las
 cotizaciones. El bot deja de llevar precios en su guion y en su Apps Script:
@@ -336,13 +336,26 @@ POST /api/v1/folios/bloque
 
 ## 8. Qué falta para producción
 
-Hecho el 9-dic con el sí de Miguel: PR fusionado y desplegado (release v59,
-respaldo b009, migraciones `quotes 0011` e `integrations 0001` aplicadas). En
-producción la API responde `401` sin clave.
+Hecho el 9-dic, con el sí de Miguel en cada paso:
+
+- PR 202 fusionado y desplegado (release v59, respaldo b009, migraciones
+  `quotes 0011` e `integrations 0001`).
+- PR 203 fusionado y desplegado (release v60, respaldo b010, sin migraciones):
+  lee los nombres de campo que usa el bot.
+- Restaurante **"345 Pruebas"** (`345-pruebas`) creado en producción, con el
+  catálogo de `quotes/data/bot_catalog_345.json` cargado.
+- Clave de ensayo emitida para él. Está **solo** en
+  `bot_whatsapp/.secrets/mesa_clave_prueba.txt` (permisos 600); Mesa guarda su
+  hash. No está en ningún chat ni documento.
+- Ensayo real en producción con esa clave: catálogo leído (`304` con el mismo
+  `ETag`), `CA-PRUEBA` con `prueba: true` sin guardar, guardado (`201`),
+  repetido (`200`) y leído de vuelta, con el total de Mesa igual al del bot.
+  `CA-PRUEBA` queda guardada en "345 Pruebas"; el bot la puede sobrescribir.
 
 Pendiente, cada punto con su propio sí de Miguel:
 
-1. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
-2. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
-   catálogo y emitirle una clave de ensayo para el chat del bot.
-3. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+1. Revisar los precios de `quotes/data/bot_catalog_345.json` y cargarlos en el
+   restaurante real (`tres-cuatro-cinco`).
+2. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+3. Construir el bloque reservado de folios y el informe de faltantes
+   (sección 5).
