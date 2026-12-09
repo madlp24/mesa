@@ -1,8 +1,8 @@
 # Contrato B: Bot de WhatsApp 345 <-> Mesa
 
-Estado al 9-dic-2026: **construido en la rama `feat/us60-bot-gateway`, con
-pruebas, sin fusionar ni desplegar.** Nada de esto está en producción; lo que
-falta para llegar allá está en la sección 8.
+Estado al 9-dic-2026: **en producción desde el release v59 de Heroku** (PR 202
+fusionado). El código está vivo; todavía no hay paquetes cargados ni claves
+emitidas en producción: ver la sección 8.
 
 Mesa pasa a ser el único lugar donde viven los precios de venta y las
 cotizaciones. El bot deja de llevar precios en su guion y en su Apps Script:
@@ -189,8 +189,13 @@ conoce, `precio_por_persona`). Todo lo demás es opcional.
   `platos_sin_enlazar`.
 - `precio_especial: true` con un precio distinto al de lista: es un precio que
   aprobó el equipo, así que es el precio; queda como aviso, no como diferencia.
-- El cliente se identifica por `identificador` (el de WhatsApp, `+57...` o
-  `CO.xxxxx`). `telefono` es opcional: uno de cada tres clientes no lo tiene.
+- El cliente se identifica por `cliente.identificador_whatsapp` (`+57...` o
+  `CO.xxxxx`; `identificador` a secas también vale). `telefono` puede venir en
+  `null`: uno de cada tres clientes no lo tiene.
+- Lo que el bot no pueda desglosar viaja como una línea sin `codigo`, con
+  `nombre` y un `precio_unitario` que puede ser negativo. El `total` es siempre
+  el del PDF.
+- El descuento de niños se resta también de un precio especial.
 - `reemplaza_a`: el folio anterior del mismo cliente, cuando el bot lo sepa
   (emite folio nuevo cada vez que cambia el total).
 - Una línea con `codigo` que Mesa no conoce se acepta si trae `nombre` y
@@ -244,7 +249,10 @@ del `compose()` de Mesa.**
 - Mesa no vuelve a armar el menú ni discute el precio. Comprueba `total =
   precio_por_persona x personas + lineas` y que el precio no baje del mínimo
   publicado; por debajo es una diferencia, salvo `menu_fijo` (lo dictó el
-  equipo) o `precio_especial`.
+  equipo), `precio_aprobado_equipo` o `precio_especial`.
+- `menu[].precio_unitario` puede venir en `null` (el Apps Script no da precio
+  por plato): la línea toma el precio del ítem de Mesa si enlaza, y cero si no.
+  No afecta el total, que sale del precio por persona.
 - `lineas` son cargos por encima del precio por persona: ahí va el costo
   adicional de un evento en lunes, con el valor que defina el equipo.
 - Cada renglón se enlaza **por nombre** con un `MenuItem` de Mesa y de ahí toma
@@ -269,18 +277,33 @@ adelante) y registra por `PUT` con su folio. La numeración manual de Mesa
 CA-119, CA-120... Sin eso, la primera cotización del bot habría mandado la
 siguiente manual a CA-10xx, encima del contador del bot.
 
-**Pendiente, paso 2 (una sola secuencia):** hay dos propuestas y Miguel no ha
-elegido. No se construyó ninguna.
+**Decidido, paso 2: bloque reservado.** Según el chat del bot, Miguel lo eligió
+el 9-dic ("Bloque reservado"). **No está construido** en Mesa ni en el bot.
+Diseño:
 
-| Propuesta | Cómo | A favor | En contra |
-|---|---|---|---|
-| Bloque de folios reservados (chat del bot) | Con la lectura de precios Mesa le reserva al bot los siguientes N folios; el bot los gasta en orden | Una sola secuencia y el bot cotiza horas con Mesa caída, sin serie aparte | Mesa modela "folio reservado"; quedan huecos si no los gasta |
-| Folio por cotización (este chat) | El bot pide el folio antes de cada PDF; si Mesa no responde usa una serie de contingencia `CA-C<n>` | Lo más simple en Mesa | Una llamada más por cotización y una segunda serie visible para el cliente |
+```http
+POST /api/v1/folios/bloque
+{"cantidad": 20}
+```
 
-Vista la restricción del bot (necesita el folio en segundos y no puede dejar de
-cotizar), el bloque reservado es la mejor de las dos: cumple lo mismo sin una
-serie de contingencia. Cambiarlo toca el Apps Script, el aviso al equipo y el
-seguimiento, así que lo haría la conversación principal del bot.
+```json
+{"desde": "CA-1200", "hasta": "CA-1219"}
+```
+
+- Mesa lleva la única secuencia: un contador por restaurante, con bloqueo de
+  fila. Una cotización manual toma el siguiente número; un bloque aparta N
+  consecutivos de una vez. Ni una manual ni otro bloque los vuelven a usar.
+- Al activarse, el contador salta por encima del último folio que el bot haya
+  emitido por su cuenta (el número exacto lo da la conversación principal del
+  bot ese día). Desde ahí las manuales dejan de ir en CA-12x y siguen la
+  secuencia común: eso lo ve Miguel en sus cotizaciones a mano.
+- El `PUT` acepta cualquier folio de un bloque apartado y los folios viejos del
+  bot. Un folio fuera de todo bloque y posterior al salto se rechaza.
+- Sin idempotencia: si la respuesta se pierde, ese bloque queda como hueco.
+- `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse,
+  separando "apartado y sin usar" de "nunca apartado". Es la forma que tiene el
+  bot de detectar una cotización que no se registró.
+- `cantidad` con tope (por ejemplo 50), para que un error no gaste mil folios.
 
 ## 6. Cómo se cargan y se cambian los precios
 
@@ -297,7 +320,8 @@ seguimiento, así que lo haría la conversación principal del bot.
 
 ## 7. Lo que no entra en esta versión
 
-- Numeración única (sección 5).
+- Numeración única por bloque reservado e informe de folios faltantes
+  (sección 5): decidida, sin construir.
 - Página en Mesa para emitir y revocar claves y para editar paquetes (hoy:
   comando y admin).
 - Estado de la cotización (enviada, confirmada, perdida) y pantalla de
@@ -312,12 +336,13 @@ seguimiento, así que lo haría la conversación principal del bot.
 
 ## 8. Qué falta para producción
 
-Nada de esto se hizo. Cada punto necesita el sí de Miguel.
+Hecho el 9-dic con el sí de Miguel: PR fusionado y desplegado (release v59,
+respaldo b009, migraciones `quotes 0011` e `integrations 0001` aplicadas). En
+producción la API responde `401` sin clave.
 
-1. Revisar y fusionar el PR.
-2. Desplegar a Heroku (corre dos migraciones: `quotes 0011` e `integrations
-   0001`; solo agregan tablas y columnas con valor por defecto).
-3. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
-4. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
+Pendiente, cada punto con su propio sí de Miguel:
+
+1. Revisar `quotes/data/bot_catalog_345.json` y cargarlo en el restaurante real.
+2. Crear el restaurante "345 Pruebas" en producción, cargarle el mismo
    catálogo y emitirle una clave de ensayo para el chat del bot.
-5. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
+3. Emitir la clave real de 345 cuando el bot esté probado sobre copias.

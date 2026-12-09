@@ -71,7 +71,10 @@ US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
 US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
 US60 bills whose people look wrong (#197).
 IN REVIEW: US33 event quotes with cost and margin (#78).
-IN REVIEW (not merged, not deployed): US61 API gateway for the WhatsApp bot (#201).
+US61 API gateway for the WhatsApp bot (#201/PR202): DEPLOYED 2026-12-09 (Heroku
+release v59, backup b009). The code is live; production has NO packages, NO coded
+items and NO API keys yet -- loading `load_bot_catalog`, creating the "345 Pruebas"
+restaurant and issuing keys each wait for the owner's explicit yes.
 
 US61 bot gateway (#201): the first way into Mesa that is not a session. New
 `integrations` app; contract in `docs/integracion-bot.md` (Spanish, shared with
