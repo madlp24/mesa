@@ -129,11 +129,13 @@ via LOCAL commands (not on the web; the master file lives on the owner's Mac). C
 US60 odd people (#197): `DailySummary.bills` keeps every bill of the
 export ([folio, "HH:MM", people, subtotal, items]). `people.odd_bills`
 judges each against `spend_per_person` = MEDIAN per-person spend of the
-bills of 2+ people (the median so odd bills do not move the yardstick):
-1 or 0 people spending >= 3x it ("under"), or 3+ people spending <= 1/4 of
-it ("over"); suggests round(subtotal / median). Items are useless (gram
-cuts count grams). Listed on /people/ and in the alert (yardstick over the
-last 90 days), Excel and PDF. Real 345: 5 (Sep) / 14 (Oct) / 28 (Nov 2026).
+bills of 2+ people: ONLY tables of 3+ people spending <= 1/4 of it each
+(typed people, a courtesy, a void left open). A party of one spending a
+fortune is NOT flagged: owner (2026-12-09) says big single bills are real at
+345 (premium cuts/bottles) and people ARE typed on every bill -- the US59
+"under-recorded" Recording check was wrong and was removed. Items are
+useless (gram cuts count grams). Listed on /people/ and in the alert
+(yardstick over 90 days), Excel and PDF. Real 345: 5 bills Sep-Dec 2026.
 
 US59 people (#195): `/people/` (Ventas -> Personas, `analytics/people.py`):
 people, bills, people per bill, spend per person against the SAME WEEKDAYS a
@@ -142,11 +144,9 @@ sizes; weekday averages; 12-month table (calendar month vs same month last
 year). Period ends on the newest day with turnout (`window_for(latest=)`),
 which runs ahead of the sales reports. `DailySummary.by_hour` /
 `by_party_size` ({"2": [bills, subtotal]}) come only from the bill export.
-`Recording` check: bills "for one" that spend >= 1.5x what a person spends
-at typed-in tables, and >= 20% of bills -> people under-counted (waiters
-leave the POS default of 1); estimate recounts them by spend. Real 345: 1-
-person bills went 13% (Sep) -> 24% (Oct) -> 46% (Nov 2026); bills are the
-safer figure. Alerts: `AlertSettings.people_drop` (15%) and
+Real 345: 1-person bills went 13% (Sep) -> 24% (Oct) -> 46% (Nov 2026)
+and spend per person rose -- real premium single diners, per the owner
+(no under-count warning; see US60). Alerts: `AlertSettings.people_drop` (15%) and
 `Report.turnout` (own span ending on the newest turnout day, always vs a
 year earlier); on the page and in Excel/PDF.
 

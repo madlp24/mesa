@@ -6,7 +6,7 @@ import pytest
 from django.urls import reverse
 
 from alerts.engine import build_report
-from analytics.people import people_report, recording
+from analytics.people import people_report
 from sales.models import DailySummary
 
 pytestmark = pytest.mark.django_db
@@ -48,28 +48,6 @@ def test_spend_per_person_only_counts_days_that_know_their_sales(restaurant):
 
     assert report.compared.now.people == 100
     assert report.compared.now.per_person == Decimal("200000")
-
-
-def test_bills_for_one_that_spend_like_a_table_are_flagged(restaurant):
-    # 10 bills "for one" at 300.000 each, while people at the typed-in tables
-    # spend 100.000: those were tables of about three.
-    days = [_day(restaurant, DAY, 30, 20, sizes={
-        "1": [10, 3000000], "2": [10, 2000000],
-    })]
-
-    check = recording(days)
-
-    assert check.single_share == Decimal("50")
-    assert check.per_single == Decimal("300000")
-    assert check.per_person_at_tables == Decimal("100000")
-    assert check.suspect
-    assert check.estimated == 50  # 20 at the tables of two, 30 recounted
-
-
-def test_real_parties_of_one_are_not_flagged(restaurant):
-    days = [_day(restaurant, DAY, 30, 20, sizes={"1": [10, 1000000], "2": [10, 2000000]})]
-
-    assert not recording(days).suspect
 
 
 def test_the_page_ends_on_the_newest_day_with_people(logged_client, restaurant):
@@ -130,23 +108,21 @@ def _bills_day(restaurant, date, bills):
 
 
 def test_bills_whose_people_do_not_fit_what_they_spent_are_named(restaurant):
-    from analytics.people import OVER, UNDER, odd_bills
+    from analytics.people import odd_bills
 
     day = _bills_day(restaurant, DAY, [
         ["FV1", "14:00", 2, 400000, 10],   # 200.000 a person: the reference
         ["FV2", "14:30", 4, 800000, 20],
-        ["FV3", "21:00", 1, 1000000, 9],   # one person spending what five do
-        ["FV4", "21:10", 1, 450000, 3],    # one with a good bottle: not flagged
+        ["FV3", "21:00", 1, 1800000, 9],   # one guest, a premium cut: a real guest
+        ["FV4", "21:10", 3, 600000, 3],    # three people, normal spend
         ["FV5", "22:00", 6, 120000, 6],    # six people spending 20.000 each
         ["FV6", "22:10", 1, 0, 0],         # a void bill: nothing to judge
     ])
 
     odd = odd_bills([day])
 
-    # Biggest gap first: six typed for about one, then one typed for five.
-    assert [(b.folio, b.kind, b.suggested) for b in odd] == [
-        ("FV5", OVER, 1), ("FV3", UNDER, 5),
-    ]
+    # Only the six people who spent what one person usually does.
+    assert [(b.folio, b.people, b.suggested) for b in odd] == [("FV5", 6, 1)]
 
 
 def test_the_alert_lists_the_bills_to_check(restaurant):
@@ -166,9 +142,9 @@ def test_the_alert_lists_the_bills_to_check(restaurant):
                             unit_price=Decimal("90000"), unit_cost=Decimal("30000"))
     _day(restaurant, LAST_YEAR, 5, 2)
     DailySummary.objects.create(
-        restaurant=restaurant, date=DAY, guests=3, accounts=2,
-        by_party_size={"2": [1, 400000], "1": [1, 1000000]},
-        bills=[["FV1", "14:00", 2, 400000, 8], ["FV9", "21:00", 1, 1000000, 9]],
+        restaurant=restaurant, date=DAY, guests=13, accounts=3,
+        bills=[["FV1", "14:00", 2, 400000, 8], ["FV2", "20:00", 1, 2000000, 9],
+               ["FV9", "21:00", 10, 9, 1]],
     )
 
     report = build_report(restaurant, today=DAY + datetime.timedelta(days=1))

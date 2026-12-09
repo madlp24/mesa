@@ -182,72 +182,6 @@ def _size_counts(days) -> dict[str, int]:
     return counts
 
 
-# A bill "for one" that costs this many times what one person spends at the
-# other tables is a table whose people were never typed in.
-_SUSPECT_FACTOR = Decimal("1.5")
-_SUSPECT_SHARE = Decimal("20")  # % of the bills, before it is worth a warning
-
-
-@dataclass
-class Recording:
-    """Whether the people on the bills look typed in, or left at the default.
-
-    The POS opens every bill for one person; a waiter who does not change it
-    turns a table of four into one. Bills for one that are worth what a whole
-    table spends give it away. ``estimated`` re-counts those bills at what a
-    person spends at the tables that were typed in -- an estimate, said so.
-    """
-
-    bills: int = 0
-    singles: int = 0
-    singles_value: Decimal = Decimal("0")
-    table_people: int = 0
-    table_value: Decimal = Decimal("0")
-    people: int = 0
-
-    @property
-    def single_share(self) -> Decimal:
-        return _share(self.singles, self.bills)
-
-    @property
-    def per_single(self) -> Decimal | None:
-        return self.singles_value / self.singles if self.singles and self.singles_value else None
-
-    @property
-    def per_person_at_tables(self) -> Decimal | None:
-        return self.table_value / self.table_people if self.table_people and self.table_value else None
-
-    @property
-    def suspect(self) -> bool:
-        if self.per_single is None or self.per_person_at_tables is None:
-            return False
-        return (
-            self.single_share >= _SUSPECT_SHARE
-            and self.per_single >= self.per_person_at_tables * _SUSPECT_FACTOR
-        )
-
-    @property
-    def estimated(self) -> int | None:
-        if not self.suspect:
-            return None
-        recounted = self.singles_value / self.per_person_at_tables
-        return self.people - self.singles + max(round(recounted), self.singles)
-
-
-def recording(days) -> Recording:
-    check = Recording()
-    for size, bills, subtotal in _parties(days):
-        check.bills += bills
-        check.people += size * bills
-        if size == 1:
-            check.singles += bills
-            check.singles_value += Decimal(subtotal)
-        elif size > 1:
-            check.table_people += size * bills
-            check.table_value += Decimal(subtotal)
-    return check
-
-
 def _sizes(days, days_before) -> list[Row]:
     now, before = _size_counts(days), _size_counts(days_before)
     whole, whole_before = sum(now.values()), sum(before.values())
@@ -324,9 +258,11 @@ def _series(days, days_before, start, end) -> dict:
 
 # A bill whose people do not fit what it spent, measured against what one
 # person spends at the tables of two or more in the same period (US60).
-_UNDER_FACTOR = 3   # one person (or none) spending what three or more spend
+# Only one direction is judged: a party of one spending a fortune is a real
+# guest at a steakhouse (a premium cut, a great bottle) -- the owner's call --
+# while six people leaving what a quarter of one spends is not a meal.
 _OVER_FACTOR = 4    # three or more people spending what a quarter of one does
-UNDER, OVER = "under", "over"
+_LARGE_TABLE = 3
 
 
 @dataclass(frozen=True)
@@ -336,7 +272,6 @@ class OddBill:
     time: str
     people: int
     subtotal: int
-    kind: str      # UNDER: more people than typed; OVER: fewer
     suggested: int  # the people what it spent suggests
 
     @property
@@ -364,7 +299,8 @@ def odd_bills(days, per_person: Decimal | None = None) -> list[OddBill]:
     """Bills whose number of people looks wrong, biggest gap first.
 
     The POS keeps the number of people a waiter types; the money says how many
-    actually ate. Items are no help: cuts sold by the gram count every gram.
+    actually ate. Only tables of three or more that spent next to nothing are
+    flagged (see ``_OVER_FACTOR``). Items are no help: cuts sold by the gram count every gram.
     """
     bills = [(day.date, b) for day in days for b in (day.bills or [])]
     if per_person is None:
@@ -373,11 +309,9 @@ def odd_bills(days, per_person: Decimal | None = None) -> list[OddBill]:
         return []
     odd = []
     for date, (folio, time, people, subtotal, *_rest) in bills:
-        suggested = max(1, round(Decimal(subtotal) / per_person))
-        if people <= 1 and subtotal and subtotal >= per_person * _UNDER_FACTOR:
-            odd.append(OddBill(date, folio, time, people, subtotal, UNDER, suggested))
-        elif people >= 3 and subtotal / people <= per_person / _OVER_FACTOR:
-            odd.append(OddBill(date, folio, time, people, subtotal, OVER, suggested))
+        if people >= _LARGE_TABLE and subtotal / people <= per_person / _OVER_FACTOR:
+            suggested = max(1, round(Decimal(subtotal) / per_person))
+            odd.append(OddBill(date, folio, time, people, subtotal, suggested))
     odd.sort(key=lambda b: (b.gap, b.subtotal), reverse=True)
     return odd
 
@@ -393,7 +327,6 @@ class PeopleReport:
     months: list[MonthRow] = field(default_factory=list)
     series: dict = field(default_factory=dict)
     detail_days: int = 0  # days carrying hour/party detail
-    recording: Recording = field(default_factory=Recording)
     odd: list[OddBill] = field(default_factory=list)
 
     @property
@@ -424,6 +357,5 @@ def people_report(restaurant, start: datetime.date, end: datetime.date) -> Peopl
         months=_months(restaurant, end),
         series=_series(days, days_before, start, end),
         detail_days=len(detailed),
-        recording=recording(detailed),
         odd=odd_bills(detailed),
     )

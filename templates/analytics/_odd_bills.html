@@ -16,10 +16,10 @@
         <td>{{ b.date|date:"D j M" }} &middot; {{ b.time }}</td>
         <td class="num">{{ b.people|num }}</td>
         <td class="num">{{ b.subtotal|cop }}</td>
-        <td class="num {% if b.kind == 'under' %}down{% else %}flat{% endif %}">{% blocktrans trimmed count n=b.suggested %}about {{ n }} person{% plural %}about {{ n }} people{% endblocktrans %}</td>
+        <td class="num down">{% blocktrans trimmed count n=b.suggested %}about {{ n }} person{% plural %}about {{ n }} people{% endblocktrans %}</td>
     </tr>
     {% endfor %}
     </tbody>
 </table>
 </div>
-<p class="text-muted small mt-2 mb-0">{% trans "Measured against what one person spends at the tables of two or more: one person spending what three or more spend, or a large party spending what a quarter of one does. An event or a take-away billed to one person also shows up here." %}</p>
+<p class="text-muted small mt-2 mb-0">{% trans "Tables of three or more where each person spent less than a quarter of what one person usually spends at the tables of two or more: the people typed, a courtesy or a void left open. A party of one spending a lot is not flagged." %}</p>

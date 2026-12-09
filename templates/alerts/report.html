@@ -75,9 +75,6 @@
         {% endblocktrans %}
         {% if c.now.per_person and c.per_person is not None %}{% blocktrans trimmed with spend=c.now.per_person|cop change=c.per_person|change %}Each person spent {{ spend }} ({{ change }}).{% endblocktrans %}{% endif %}
     </p>
-    {% if t.recording.suspect %}
-    <p class="text-muted small mb-0">{% blocktrans trimmed with share=t.recording.single_share|pct:0 estimated=t.recording.estimated|num %}{{ share }} of the bills say one person but spent like a table: counted by what they spent, about {{ estimated }} people came. The bills are the safer figure.{% endblocktrans %}</p>
-    {% endif %}
 </section>
 {% if t.odd %}
 <section class="panel mb-4" aria-labelledby="odd-title">
