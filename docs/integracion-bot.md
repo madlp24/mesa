@@ -283,11 +283,11 @@ Diseño:
 
 ```http
 POST /api/v1/folios/bloque
-{"cantidad": 20}
+{"cantidad": 50}
 ```
 
 ```json
-{"desde": "CA-1200", "hasta": "CA-1219"}
+{"desde": "CA-1200", "hasta": "CA-1249"}
 ```
 
 - Mesa lleva la única secuencia: un contador por restaurante, con bloqueo de
@@ -303,7 +303,17 @@ POST /api/v1/folios/bloque
 - `GET /api/v1/folios/faltantes`: folios del bot que no llegaron a registrarse,
   separando "apartado y sin usar" de "nunca apartado". Es la forma que tiene el
   bot de detectar una cotización que no se registró.
-- `cantidad` con tope (por ejemplo 50), para que un error no gaste mil folios.
+- Bloques de 50; el bot pide el siguiente cuando le quedan menos de 30.
+  `cantidad` con tope de 100, para que un error no gaste mil folios.
+- Cada bloque empieza por encima de todo lo emitido antes, manual o bot: el
+  contador de Mesa solo sube. El bot igual rechaza un bloque que empiece en o
+  por debajo del último folio que ya entregó, como defensa propia.
+- **Serie de contingencia `CA-C<n>`, como último recurso** (Miguel: "Necesitamos
+  siempre enviar PDF"). Si el bloque se agota con Mesa caída, el Apps Script
+  numera `CA-C1`, `CA-C2`... y el PDF sale igual. El `PUT` acepta esos folios
+  cuando Mesa vuelve; ya los acepta hoy (el formato de folio admite letras) y no
+  chocan con la numeración manual, que solo cuenta folios numéricos. El informe
+  de faltantes no los cuenta: no son consecutivos de Mesa.
 
 ## 6. Cómo se cargan y se cambian los precios
 
