@@ -376,7 +376,8 @@ US31 multi-file upload (#63): `/upload/` accepts several files at once
 (`sales/forms.py MultipleFileField`); `upload_report` imports each (one ImportBatch per
 file), a per-file error is reported without aborting the batch.
 
-DEPLOYED 2026-11-26 (Heroku release v55): everything through US53 is LIVE.
+DEPLOYED 2026-12-09 (Heroku release v58): everything through US60 is LIVE, with
+345 sales Jan-Nov 2026 and turnout through 2026-12-08.
 See [[mesa-heroku-deploy]]. Writing to production DATA needs the owner's
 explicit ask (the auto-mode classifier blocks it otherwise).
 
