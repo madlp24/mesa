@@ -78,7 +78,8 @@ lives only in the bot project's `.secrets/mesa_clave_prueba.txt`). The real
 `tres-cuatro-cinco` has NO packages and NO key yet -- each waits for the owner's
 explicit yes. Owner chose reserved folio blocks for numbering.
 
-US62 one CA- sequence, folio blocks for the bot (#205): `quotes/numbering.py`.
+US62 one CA- sequence, folio blocks for the bot (#205/PR206), DEPLOYED v61, NOT
+started on any restaurant: `quotes/numbering.py`.
 `FolioCounter` (one per restaurant; its existence = the sequence is on) only
 goes up, under `select_for_update`; a manual quote and `POST
 /api/v1/folios/bloque` both draw from it. It is started once, by hand:

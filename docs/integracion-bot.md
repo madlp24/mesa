@@ -278,8 +278,7 @@ CA-119, CA-120... Sin eso, la primera cotización del bot habría mandado la
 siguiente manual a CA-10xx, encima del contador del bot.
 
 **Paso 2: bloque reservado.** Miguel lo eligió el 9-dic ("Bloque reservado").
-**Construido en Mesa** (US62, rama `feat/us62-folio-blocks`), sin desplegar y
-**sin activar**: hasta que se corra `start_folio_sequence` todo sigue como en el
+**En producción desde el release v61** (US62, PR 206) y **sin activar**: hasta que se corra `start_folio_sequence` todo sigue como en el
 paso 1. El lado del bot lo cambia la conversación principal del bot.
 
 ```http
@@ -382,6 +381,9 @@ Pendiente, cada punto con su propio sí de Miguel:
 1. Revisar los precios de `quotes/data/bot_catalog_345.json` y cargarlos en el
    restaurante real (`tres-cuatro-cinco`).
 2. Emitir la clave real de 345 cuando el bot esté probado sobre copias.
-3. Desplegar US62 (bloques e informe de faltantes; migración `quotes 0012`,
-   solo agrega tablas) y, el día que el bot cambie, activar la secuencia con el
-   último folio del bot.
+3. El día que el bot cambie a bloques, activar la secuencia con el último
+   folio del bot: primero en `345-pruebas`, luego en `tres-cuatro-cinco`.
+
+US62 desplegado el 9-dic (release v61, respaldo b011, migración
+`quotes 0012`). Verificado en producción con la clave de ensayo: el bloque
+responde `409` (secuencia sin activar) y el informe de faltantes responde.
