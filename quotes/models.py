@@ -54,6 +54,13 @@ class Course(models.TextChoices):
     OTHER = "other", _("Other")
 
 
+class Source(models.TextChoices):
+    """Who wrote the quote: someone in Mesa, or the WhatsApp bot (US60)."""
+
+    MANUAL = "manual", _("Made in Mesa")
+    BOT = "bot", _("WhatsApp bot")
+
+
 class PricingMode(models.TextChoices):
     CONSUMPTION = "consumption", _("By consumption")
     PER_GUEST = "per_guest", _("Price per guest")
@@ -109,13 +116,29 @@ class MenuItem(models.Model):
         max_length=20, choices=Availability.choices, default=Availability.BOTH
     )
     is_active = models.BooleanField(default=True)
+    #: The name an outside system asks for this item by (US60). A name can be
+    #: reworded; a code cannot, or the bot would stop finding its own flete.
+    #: Only items carrying one are published through the API, so the dining
+    #: room's whole menu does not leave with it.
+    code = models.SlugField(max_length=60, blank=True)
+    #: Named but never priced on the spot: the house quotes it case by case.
+    #: A flag rather than a price of zero, which would read as free.
+    on_request = models.BooleanField(default=False)
+    #: The listed price is a starting point the team may move -- the flete to
+    #: a finca outside the usual zone -- so a different figure is not an error.
+    open_price = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["course", "name"]
         constraints = [
             models.UniqueConstraint(
                 fields=["restaurant", "name"], name="unique_menu_item_per_restaurant"
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["restaurant", "code"],
+                condition=~models.Q(code=""),
+                name="unique_menu_item_code_per_restaurant",
+            ),
         ]
 
     def __str__(self):
@@ -156,11 +179,75 @@ class MenuItem(models.Model):
         )
 
 
+class Package(models.Model):
+    """A closed offer sold per guest: the grill packages the bot quotes (US60).
+
+    Not a menu composed from a budget -- a fixed thing with a name, a price and
+    its own rules. The price lives here and nowhere else: the bot reads it.
+    """
+
+    restaurant = models.ForeignKey(
+        "tenants.Restaurant", on_delete=models.CASCADE, related_name="packages"
+    )
+    code = models.SlugField(max_length=60)
+    name = models.CharField(max_length=200)
+    description = models.TextField(
+        blank=True, help_text=_("What it includes, as the client reads it")
+    )
+    price_per_guest = models.DecimalField(
+        max_digits=12, decimal_places=2, help_text=_("Per adult, tax included")
+    )
+    minimum_guests = models.PositiveIntegerField(
+        default=1, help_text=_("Guests charged at least, whoever turns up")
+    )
+    child_discount = models.DecimalField(
+        max_digits=12, decimal_places=2, default=ZERO,
+        help_text=_("Taken off the adult price for each child"),
+    )
+    venue = models.CharField(max_length=20, choices=Venue.choices, default=Venue.GRILL)
+    is_active = models.BooleanField(default=True)
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "price_per_guest"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["restaurant", "code"], name="unique_package_code_per_restaurant"
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+class QuoteRules(models.Model):
+    """The house's quoting rules an outside system has to respect (US60)."""
+
+    restaurant = models.OneToOneField(
+        "tenants.Restaurant", on_delete=models.CASCADE, related_name="quote_rules"
+    )
+    #: The least an event at the restaurant is quoted at, per guest. Blank
+    #: means there is no floor, not a floor of zero.
+    event_minimum_per_guest = models.DecimalField(
+        max_digits=12, decimal_places=2, null=True, blank=True
+    )
+    payment_terms = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        verbose_name_plural = "quote rules"
+
+    def __str__(self):
+        return f"Quote rules - {self.restaurant}"
+
+
 class Quote(models.Model):
     restaurant = models.ForeignKey(
         "tenants.Restaurant", on_delete=models.CASCADE, related_name="quotes"
     )
     number = models.CharField(max_length=30)
+    #: The bot numbers its own quotes for now, so the manual series has to be
+    #: able to tell the two apart or it would jump onto the bot's range.
+    source = models.CharField(max_length=10, choices=Source.choices, default=Source.MANUAL)
     client_name = models.CharField(max_length=200, blank=True)
     concept = models.CharField(max_length=200, blank=True)
     event_date = models.DateField(null=True, blank=True)

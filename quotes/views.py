@@ -16,7 +16,16 @@ from django.views.decorators.http import require_POST
 from catalog.models import Product
 
 from . import services
-from .models import Availability, Course, MenuItem, PricingMode, Quote, QuoteLine, Venue
+from .models import (
+    Availability,
+    Course,
+    MenuItem,
+    PricingMode,
+    Quote,
+    QuoteLine,
+    Source,
+    Venue,
+)
 from .pdf import render_quote_pdf
 
 #: Margin to judge a quote against, taken from events this restaurant already billed.
@@ -43,7 +52,10 @@ def _decimal(raw, fallback: str = "0") -> Decimal:
 def _next_number(restaurant) -> str:
     """Continue the CA-### series, so two quotes never share a number."""
     numbers = []
-    for value in Quote.objects.filter(restaurant=restaurant).values_list("number", flat=True):
+    # The bot keeps its own counter (CA-1001 on) until numbering is unified;
+    # counting its quotes here would send the next manual one onto its range.
+    manual = Quote.objects.filter(restaurant=restaurant).exclude(source=Source.BOT)
+    for value in manual.values_list("number", flat=True):
         tail = value.rsplit("-", 1)[-1]
         if tail.isdigit():
             numbers.append(int(tail))
@@ -91,6 +103,7 @@ def quote_list(request: HttpRequest) -> HttpResponse:
     minimum = request.restaurant.minimum_quote_margin
     quotes = (
         Quote.objects.filter(restaurant=request.restaurant)
+        .select_related("bot")
         .prefetch_related("lines__menu_item__product__recipe__supply")
     )
     rows = [

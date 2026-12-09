@@ -12,6 +12,29 @@
     <a class="btn btn-primary" href="{% url 'quotes:quote_pdf' quote.pk %}">{% trans "Download PDF" %}</a>
 </div>
 
+{% if quote.source == "bot" %}{% with bot=quote.bot %}
+<div class="notice">
+    <p>
+        {% trans "Sent by the WhatsApp bot." %}
+        {% if bot.client_phone or bot.client_ref %}{% trans "Client on WhatsApp:" %} {{ bot.client_phone|default:bot.client_ref }}.{% endif %}
+        {% if bot.place %}{% trans "Place:" %} {{ bot.place }}.{% endif %}
+        {% if bot.pdf_url %}<a href="{{ bot.pdf_url }}" target="_blank" rel="noopener noreferrer">{% trans "The PDF the client received" %}</a>{% endif %}
+    </p>
+    {% if not bot.matches %}
+    <p>
+        {% blocktrans with declared=bot.declared_total|cop mesa=bot.mesa_total|cop trimmed %}
+        The client was told {{ declared }}; at Mesa's prices this quote comes to {{ mesa }}.
+        {% endblocktrans %}
+    </p>
+    <ul class="mb-0">
+        {% for difference in bot.differences %}
+        <li>{{ difference.campo }}: {{ difference.enviado }} / {{ difference.mesa }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endwith %}{% endif %}
+
 <!-- One form, several buttons. Adding a dish or a charge carries the event
      fields along with it, so nothing typed above is lost on the redirect. -->
 <form method="post" class="row g-4">

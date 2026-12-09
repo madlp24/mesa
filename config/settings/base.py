@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "pages.apps.PagesConfig",
     "quotes.apps.QuotesConfig",
     "alerts.apps.AlertsConfig",
+    "integrations.apps.IntegrationsConfig",
 ]
 
 MIDDLEWARE = [

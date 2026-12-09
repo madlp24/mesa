@@ -1,0 +1,57 @@
+{
+  "_source": "bot_whatsapp/docs/integracion-mesa-requisitos.md, revision del 26-nov-2026 (Apps Script v34, bot v12.14). Datos de carga: Miguel los revisa antes de cargarlos en produccion.",
+  "rules": {
+    "event_minimum_per_guest": 150000,
+    "payment_terms": "A definir"
+  },
+  "packages": [
+    {
+      "code": "clasico",
+      "name": "Asado Clásico",
+      "price_per_guest": 130000,
+      "minimum_guests": 12,
+      "child_discount": 30000,
+      "description": "Una entrada (picada), picaña (aprox. 300 g por persona), ensalada cítrica, maduro y parrillero."
+    },
+    {
+      "code": "premium",
+      "name": "Asado Premium",
+      "price_per_guest": 210000,
+      "minimum_guests": 12,
+      "child_discount": 30000,
+      "description": "Dos entradas, dos cortes (picaña y ribeye o New York, lo escoge el restaurante), parrillero y ayudante."
+    },
+    {
+      "code": "experiencia",
+      "name": "Asado Experiencia",
+      "price_per_guest": 300000,
+      "minimum_guests": 12,
+      "child_discount": 30000,
+      "description": "El Premium más barra de coctel o vino, mesero y bartender."
+    }
+  ],
+  "items": [
+    {"code": "flete", "name": "Traslado de parrilla (Bogotá y municipios vecinos)", "course": "service", "price": 550000, "open_price": true},
+    {"code": "mesero", "name": "Mesero o bartender adicional", "course": "service", "price": 300000},
+    {"code": "club-colombia", "name": "Cerveza Club Colombia", "course": "alcohol", "price": 8000},
+    {"code": "stella-artois", "name": "Cerveza Stella Artois", "course": "alcohol", "price": 9000},
+    {"code": "mojito", "name": "Mojito", "course": "alcohol", "price": 25000},
+    {"code": "gin-tonic", "name": "Gin & Tonic", "course": "alcohol", "price": 25000},
+    {"code": "moscow-mule", "name": "Moscow Mule", "course": "alcohol", "price": 25000},
+    {"code": "aperol-spritz", "name": "Aperol Spritz", "course": "alcohol", "price": 25000},
+    {"code": "margarita", "name": "Margarita", "course": "alcohol", "price": 25000},
+    {"code": "jugo-mandarina", "name": "Jugo de mandarina", "course": "soft", "price": 6000},
+    {"code": "coca-cola", "name": "Coca-Cola", "course": "soft", "price": 6000},
+    {"code": "coca-cola-zero", "name": "Coca-Cola Zero", "course": "soft", "price": 6000},
+    {"code": "sprite", "name": "Sprite", "course": "soft", "price": 6000},
+    {"code": "quatro", "name": "Quatro", "course": "soft", "price": 6000},
+    {"code": "schweppes-soda", "name": "Schweppes soda", "course": "soft", "price": 6000},
+    {"code": "schweppes-tonica", "name": "Schweppes tónica", "course": "soft", "price": 6000},
+    {"code": "schweppes-ginger", "name": "Schweppes ginger", "course": "soft", "price": 6000},
+    {"code": "manantial-con-gas", "name": "Agua Manantial con gas", "course": "soft", "price": 6000},
+    {"code": "manantial-sin-gas", "name": "Agua Manantial sin gas", "course": "soft", "price": 6000},
+    {"code": "brisa-manzana", "name": "Brisa manzana", "course": "soft", "price": 6000},
+    {"code": "san-pellegrino", "name": "San Pellegrino", "course": "soft", "on_request": true},
+    {"code": "acqua-panna", "name": "Acqua Panna", "course": "soft", "on_request": true}
+  ]
+}
