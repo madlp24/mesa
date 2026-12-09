@@ -387,3 +387,12 @@ Pendiente, cada punto con su propio sí de Miguel:
 US62 desplegado el 9-dic (release v61, respaldo b011, migración
 `quotes 0012`). Verificado en producción con la clave de ensayo: el bloque
 responde `409` (secuencia sin activar) y el informe de faltantes responde.
+
+Secuencia **activada en "345 Pruebas"** el 9-dic, con el sí de Miguel, desde
+**CA-9001** (`--bot-last 9000`). Arranca tan arriba a propósito: así los folios
+de ensayo se reconocen a simple vista y ningún bloque de prueba puede quedar
+por debajo del contador real del bot. No toca a 345 real, que sigue sin
+activar. Verificado en producción: bloque de 1 (`CA-9001`), registrado (`201`),
+un folio fuera de bloque rechazado (`422`), `CA-C1` aceptado, y el informe de
+faltantes pasó de 1 a 0. Quedan en "345 Pruebas" las cotizaciones `CA-PRUEBA`
+y `CA-9001`, ambas de ensayo.
