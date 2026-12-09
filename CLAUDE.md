@@ -71,9 +71,9 @@ US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
 US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
 US60 bills whose people look wrong (#197).
 IN REVIEW: US33 event quotes with cost and margin (#78).
-IN REVIEW (not merged, not deployed): US60 API gateway for the WhatsApp bot (#201).
+IN REVIEW (not merged, not deployed): US61 API gateway for the WhatsApp bot (#201).
 
-US60 bot gateway (#201): the first way into Mesa that is not a session. New
+US61 bot gateway (#201): the first way into Mesa that is not a session. New
 `integrations` app; contract in `docs/integracion-bot.md` (Spanish, shared with
 the bot's chat). `ApiKey` is per restaurant and stored as a SHA-256 only --
 `create_api_key --restaurant <slug>` prints it once on stdout -- and

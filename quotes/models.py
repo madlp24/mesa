@@ -55,7 +55,7 @@ class Course(models.TextChoices):
 
 
 class Source(models.TextChoices):
-    """Who wrote the quote: someone in Mesa, or the WhatsApp bot (US60)."""
+    """Who wrote the quote: someone in Mesa, or the WhatsApp bot (US61)."""
 
     MANUAL = "manual", _("Made in Mesa")
     BOT = "bot", _("WhatsApp bot")
@@ -116,7 +116,7 @@ class MenuItem(models.Model):
         max_length=20, choices=Availability.choices, default=Availability.BOTH
     )
     is_active = models.BooleanField(default=True)
-    #: The name an outside system asks for this item by (US60). A name can be
+    #: The name an outside system asks for this item by (US61). A name can be
     #: reworded; a code cannot, or the bot would stop finding its own flete.
     #: Only items carrying one are published through the API, so the dining
     #: room's whole menu does not leave with it.
@@ -180,7 +180,7 @@ class MenuItem(models.Model):
 
 
 class Package(models.Model):
-    """A closed offer sold per guest: the grill packages the bot quotes (US60).
+    """A closed offer sold per guest: the grill packages the bot quotes (US61).
 
     Not a menu composed from a budget -- a fixed thing with a name, a price and
     its own rules. The price lives here and nowhere else: the bot reads it.
@@ -221,7 +221,7 @@ class Package(models.Model):
 
 
 class QuoteRules(models.Model):
-    """The house's quoting rules an outside system has to respect (US60)."""
+    """The house's quoting rules an outside system has to respect (US61)."""
 
     restaurant = models.OneToOneField(
         "tenants.Restaurant", on_delete=models.CASCADE, related_name="quote_rules"

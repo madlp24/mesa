@@ -1,4 +1,4 @@
-"""Load the packages and extras the WhatsApp bot quotes with (US60).
+"""Load the packages and extras the WhatsApp bot quotes with (US61).
 
 The figures come from a reviewed data file, not from this code: prices are the
 owner's to set, and a number typed into a command would be one more place for
