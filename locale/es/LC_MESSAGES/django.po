@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mesa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:26-0500\n"
+"POT-Creation-Date: 2026-12-10 10:51-0500\n"
 "PO-Revision-Date: 2026-06-19 15:30-0500\n"
 "Last-Translator: madlp24\n"
 "Language-Team: Spanish\n"
@@ -28,120 +28,126 @@ msgstr "bajó el precio"
 msgid "margin down"
 msgstr "bajó el margen"
 
-#: alerts/exports.py:27 alerts/exports.py:53
-#: templates/catalog/product_detail.html:58
+#: alerts/exports.py:28
+#
+msgid "Cost in Soft"
+msgstr "Costo en Soft"
+
+#: alerts/exports.py:29 alerts/exports.py:55
+#: templates/catalog/product_detail.html:92
 msgid "POS cost"
 msgstr "Costo POS"
 
-#: alerts/exports.py:27
+#: alerts/exports.py:29
 msgid "Selling price"
 msgstr "Precio de venta"
 
-#: alerts/exports.py:27
+#: alerts/exports.py:29
 msgid "Supplier price"
 msgstr "Precio de proveedor"
 
-#: alerts/exports.py:35
+#: alerts/exports.py:37
 #, python-format
 msgid "Alerts from %(start)s to %(end)s"
 msgstr "Alertas del %(start)s al %(end)s"
 
-#: alerts/exports.py:68 pages/navigation.py:30 templates/alerts/report.html:66
+#: alerts/exports.py:70 pages/navigation.py:30 templates/alerts/report.html:66
 #: templates/analytics/comparisons.html:26 templates/analytics/days.html:56
 #: templates/analytics/people.html:4 templates/analytics/people.html:28
 #: templates/analytics/people.html:59 templates/analytics/people.html:138
 msgid "People"
 msgstr "Personas"
 
-#: alerts/exports.py:69 templates/analytics/comparisons.html:28
+#: alerts/exports.py:71 templates/analytics/comparisons.html:28
 #: templates/analytics/people.html:33 templates/analytics/people.html:59
 #: templates/analytics/people.html:84 templates/analytics/people.html:141
 msgid "Bills"
 msgstr "Cuentas"
 
 #
-#: alerts/exports.py:70 templates/analytics/people.html:43
+#: alerts/exports.py:72 templates/analytics/people.html:43
 #: templates/analytics/people.html:143
 msgid "Spend per person"
 msgstr "Gasto por persona"
 
 #
-#: alerts/exports.py:78
+#: alerts/exports.py:80
 msgid "People against a year earlier"
 msgstr "Personas frente a un año antes"
 
 #
-#: alerts/exports.py:79
+#: alerts/exports.py:81
 msgid "Figure"
 msgstr "Cifra"
 
-#: alerts/exports.py:79 templates/analytics/comparisons.html:25
+#: alerts/exports.py:81 templates/analytics/comparisons.html:25
 #: templates/includes/period.html:7
 msgid "Period"
 msgstr "Período"
 
-#: alerts/exports.py:79 templates/analytics/people.html:84
+#: alerts/exports.py:81 templates/analytics/people.html:84
 #: templates/analytics/people.html:116 templates/analytics/people.html:139
 #: templates/analytics/people.html:186
 msgid "A year earlier"
 msgstr "Un año antes"
 
 #
-#: alerts/exports.py:79
+#: alerts/exports.py:81 templates/catalog/soft_recipes.html:83
 msgid "Now"
 msgstr "Ahora"
 
-#: alerts/exports.py:79 alerts/exports.py:86 templates/analytics/meat.html:66
+#: alerts/exports.py:81 alerts/exports.py:88 templates/analytics/meat.html:66
 #: templates/analytics/people.html:140 templates/analytics/people.html:144
+#: templates/catalog/soft_recipes.html:84
 msgid "Change"
 msgstr "Cambio"
 
-#: alerts/exports.py:80 templates/alerts/report.html:115
+#: alerts/exports.py:82 templates/alerts/report.html:116
 msgid "Products that lost profitability"
 msgstr "Productos que perdieron rentabilidad"
 
-#: alerts/exports.py:81 alerts/exports.py:88 templates/alerts/report.html:123
+#: alerts/exports.py:83 alerts/exports.py:90 templates/alerts/report.html:124
 #: templates/analytics/_margin_rows.html:6
 #: templates/catalog/product_list.html:29 templates/quotes/menu_list.html:34
 msgid "Product"
 msgstr "Producto"
 
-#: alerts/exports.py:81
+#: alerts/exports.py:83
 msgid "Why"
 msgstr "Por qué"
 
-#: alerts/exports.py:81 templates/alerts/report.html:124
+#: alerts/exports.py:83 templates/alerts/report.html:125
 msgid "Cost per portion"
 msgstr "Costo por porción"
 
-#: alerts/exports.py:81 templates/alerts/report.html:125
+#: alerts/exports.py:83 templates/alerts/report.html:126
 msgid "Price per portion"
 msgstr "Precio por porción"
 
-#: alerts/exports.py:81 templates/alerts/report.html:126
+#: alerts/exports.py:83 templates/alerts/report.html:127
 #: templates/analytics/_margin_rows.html:9
-#: templates/quotes/quote_detail.html:245 templates/quotes/quote_list.html:60
+#: templates/quotes/quote_detail.html:268 templates/quotes/quote_list.html:60
 msgid "Margin"
 msgstr "Margen"
 
-#: alerts/exports.py:82 templates/alerts/report.html:127
+#: alerts/exports.py:84 templates/alerts/report.html:128
 msgid "Lost a month"
 msgstr "Pierdes al mes"
 
-#: alerts/exports.py:82
+#: alerts/exports.py:84
 msgid "Cause"
 msgstr "Causa"
 
-#: alerts/exports.py:83 templates/alerts/report.html:82
+#: alerts/exports.py:85 templates/alerts/report.html:82
 msgid "People that look wrong"
 msgstr "Personas que se ven raras"
 
 #
-#: alerts/exports.py:84 templates/analytics/_odd_bills.html:7
+#: alerts/exports.py:86 templates/analytics/_odd_bills.html:7
 msgid "Bill"
 msgstr "Cuenta"
 
-#: alerts/exports.py:84 alerts/exports.py:86
+#: alerts/exports.py:86 alerts/exports.py:88
 #: templates/analytics/_odd_bills.html:8 templates/analytics/days.html:52
 #: templates/analytics/people.html:116
 msgid "Day"
@@ -149,48 +155,49 @@ msgstr "Día"
 
 #
 #
-#: alerts/exports.py:84 templates/analytics/_odd_bills.html:9
+#: alerts/exports.py:86 templates/analytics/_odd_bills.html:9
 msgid "People typed"
 msgstr "Personas marcadas"
 
 #
-#: alerts/exports.py:84 templates/analytics/_odd_bills.html:10
+#: alerts/exports.py:86 templates/analytics/_odd_bills.html:10
 msgid "Subtotal"
 msgstr "Subtotal"
 
-#: alerts/exports.py:84 templates/analytics/_odd_bills.html:11
+#: alerts/exports.py:86 templates/analytics/_odd_bills.html:11
 msgid "What it spent suggests"
 msgstr "Lo que sugiere el consumo"
 
-#: alerts/exports.py:85 templates/alerts/report.html:93
+#: alerts/exports.py:87 templates/alerts/report.html:93
 msgid "Abrupt changes"
 msgstr "Cambios bruscos"
 
-#: alerts/exports.py:86 templates/quotes/menu_list.html:29
+#: alerts/exports.py:88 templates/quotes/menu_list.html:29
 msgid "Item"
 msgstr "Ítem"
 
-#: alerts/exports.py:86
+#: alerts/exports.py:88
 msgid "What"
 msgstr "Qué"
 
-#: alerts/exports.py:86 templates/analytics/meat.html:65
+#: alerts/exports.py:88 templates/analytics/meat.html:65
+#: templates/catalog/soft_recipes.html:82
 msgid "Before"
 msgstr "Antes"
 
-#: alerts/exports.py:86
+#: alerts/exports.py:88
 msgid "After"
 msgstr "Después"
 
-#: alerts/exports.py:86
+#: alerts/exports.py:88
 msgid "Supplier and invoice"
 msgstr "Proveedor y factura"
 
-#: alerts/exports.py:88 templates/alerts/report.html:155
+#: alerts/exports.py:90 templates/alerts/report.html:156
 msgid "Sold without a cost"
 msgstr "Vendidos sin costo"
 
-#: alerts/exports.py:88 pages/navigation.py:27
+#: alerts/exports.py:90 pages/navigation.py:27
 #: templates/analytics/_margin_rows.html:8
 #: templates/analytics/comparisons.html:9 templates/analytics/dashboard.html:36
 #: templates/analytics/days.html:9 templates/analytics/days.html:111
@@ -202,17 +209,17 @@ msgstr "Vendidos sin costo"
 msgid "Sales"
 msgstr "Ventas"
 
-#: alerts/exports.py:95 pages/navigation.py:18 pages/navigation.py:20
+#: alerts/exports.py:97 pages/navigation.py:18 pages/navigation.py:20
 #: templates/alerts/report.html:4 templates/alerts/report.html:8
 #: templates/alerts/report.html:18 templates/alerts/settings.html:9
 msgid "Alerts"
 msgstr "Alertas"
 
-#: alerts/exports.py:105 alerts/exports.py:130
+#: alerts/exports.py:107 alerts/exports.py:132
 msgid "Nothing to report."
 msgstr "Nada que reportar."
 
-#: alerts/exports.py:124
+#: alerts/exports.py:126
 #, python-format
 msgid "Lost a month, all products: %(amount)s"
 msgstr "Pierdes al mes, todos los productos: %(amount)s"
@@ -370,9 +377,10 @@ msgstr "Nombre"
 msgid "Category"
 msgstr "Categoría"
 
-#: analytics/views.py:50 templates/quotes/menu_list.html:125
-#: templates/quotes/quote_detail.html:142
-#: templates/quotes/quote_detail.html:363 templates/quotes/quote_list.html:59
+#: analytics/views.py:50 templates/catalog/product_detail.html:59
+#: templates/catalog/soft_recipes.html:114 templates/quotes/menu_list.html:125
+#: templates/quotes/quote_detail.html:165
+#: templates/quotes/quote_detail.html:386 templates/quotes/quote_list.html:59
 msgid "Cost"
 msgstr "Costo"
 
@@ -487,36 +495,36 @@ msgstr "Bebidas sin alcohol"
 msgid "Other mains"
 msgstr "Otros fuertes"
 
-#: catalog/views.py:86
+#: catalog/views.py:87
 msgid "Select at least two products to merge."
 msgstr "Selecciona al menos dos productos para fusionar."
 
-#: catalog/views.py:102
+#: catalog/views.py:103
 msgid "Choose which product to keep."
 msgstr "Elige qué producto conservar."
 
-#: catalog/views.py:112
+#: catalog/views.py:113
 #, python-format
 msgid "Merged %(count)d product(s) into “%(name)s”."
 msgstr "Se fusionaron %(count)d producto(s) en «%(name)s»."
 
-#: catalog/views.py:134
+#: catalog/views.py:135
 #, python-format
 msgid "Split “%(raw)s” into a new product."
 msgstr "Se separó «%(raw)s» en un producto nuevo."
 
-#: catalog/views.py:144
+#: catalog/views.py:145
 #, python-format
 msgid "Moved “%(raw)s” to “%(name)s”."
 msgstr "Se movió «%(raw)s» a «%(name)s»."
 
-#: catalog/views.py:231
+#: catalog/views.py:236
 #, python-format
 msgid "“%(merged)s” is now part of “%(kept)s”."
 msgstr "“%(merged)s” ahora forma parte de “%(kept)s”."
 
 # python-format
-#: catalog/views.py:275
+#: catalog/views.py:280
 #, python-format
 msgid ""
 "%(seen)d supplies read (%(new)d new), %(recosted)d product(s) re-costed."
@@ -525,7 +533,7 @@ msgstr ""
 "recosteado(s)."
 
 # python-format
-#: catalog/views.py:285
+#: catalog/views.py:290
 #, python-format
 msgid ""
 "%(count)d product(s) kept their old cost: their recipe has a supply "
@@ -534,23 +542,38 @@ msgstr ""
 "%(count)d producto(s) conservaron su costo anterior: su receta tiene un "
 "insumo que AutoFacturas no pudo costear."
 
-#: catalog/views.py:302
+#: catalog/views.py:307
 msgid "Ingredient removed."
 msgstr "Ingrediente eliminado."
 
-#: catalog/views.py:309
+#: catalog/views.py:316
 msgid "Pick a supply and a quantity above zero."
 msgstr "Elige un insumo y una cantidad mayor que cero."
 
-#: catalog/views.py:316
+#: catalog/views.py:323
 msgid "Recipe updated."
 msgstr "Receta actualizada."
 
-#: config/settings/base.py:86
+#: catalog/views.py:350
+msgid "Choose Soft's recipe file (recetas.xls)."
+msgstr "Elige el archivo de recetas de Soft (recetas.xls)."
+
+#: catalog/views.py:352
+msgid "That file is too large to be Soft's recipe export."
+msgstr "Ese archivo es demasiado grande para ser el de recetas de Soft."
+
+#: catalog/views.py:362
+#, python-format
+msgid ""
+"%(recipes)d recipes read, %(matched)d attached to products you sold. "
+"%(supplies)d supplies, %(changed)d price(s) changed."
+msgstr "Se leyeron %(recipes)d recetas; %(matched)d quedaron en productos que has vendido. %(supplies)d insumos, %(changed)d precio(s) cambiaron."
+
+#: config/settings/base.py:87
 msgid "English"
 msgstr "Inglés"
 
-#: config/settings/base.py:87
+#: config/settings/base.py:88
 msgid "Spanish"
 msgstr "Español"
 
@@ -603,29 +626,35 @@ msgstr "Ingeniería de menú"
 msgid "Products"
 msgstr "Productos"
 
-#: pages/navigation.py:52 templates/catalog/supply_list.html:4
+#: pages/navigation.py:52 templates/catalog/soft_recipes.html:4
+#: templates/catalog/soft_recipes.html:9
+#
+msgid "Soft recipes"
+msgstr "Recetas de Soft"
+
+#: pages/navigation.py:53 templates/catalog/supply_list.html:4
 #: templates/catalog/supply_list.html:9
 msgid "Supply costs"
 msgstr "Costos de insumos"
 
-#: pages/navigation.py:53 templates/catalog/duplicates.html:4
+#: pages/navigation.py:54 templates/catalog/duplicates.html:4
 #: templates/catalog/duplicates.html:9
 msgid "Possible duplicates"
 msgstr "Posibles duplicados"
 
-#: pages/navigation.py:59
+#: pages/navigation.py:60
 msgid "Events"
 msgstr "Eventos"
 
-#: pages/navigation.py:61 templates/quotes/quote_list.html:4
+#: pages/navigation.py:62 templates/quotes/quote_list.html:4
 msgid "Quotes"
 msgstr "Cotizaciones"
 
-#: pages/navigation.py:62 templates/quotes/menu_list.html:9
+#: pages/navigation.py:63 templates/quotes/menu_list.html:9
 msgid "Event menu"
 msgstr "Menú de eventos"
 
-#: pages/navigation.py:68 pages/navigation.py:69
+#: pages/navigation.py:69 pages/navigation.py:70
 msgid "My workbook"
 msgstr "Mi Excel"
 
@@ -688,40 +717,64 @@ msgstr "Servicios"
 msgid "Other"
 msgstr "Otros"
 
-#: quotes/models.py:58 templates/quotes/quote_detail.html:67
+#: quotes/models.py:60
+msgid "Made in Mesa"
+msgstr "Hecha en Mesa"
+
+#: quotes/models.py:61 templates/quotes/quote_list.html:69
+msgid "WhatsApp bot"
+msgstr "Bot de WhatsApp"
+
+#: quotes/models.py:65 templates/quotes/quote_detail.html:90
 msgid "By consumption"
 msgstr "Por consumo"
 
-#: quotes/models.py:59 quotes/pdf.py:386 templates/quotes/quote_detail.html:68
-#: templates/quotes/quote_detail.html:72
+#: quotes/models.py:66 quotes/pdf.py:386 templates/quotes/quote_detail.html:91
+#: templates/quotes/quote_detail.html:95
 msgid "Price per guest"
 msgstr "Precio por persona"
 
-#: quotes/models.py:77
+#: quotes/models.py:84
 msgid "Quoted price, tax included"
 msgstr "Precio cotizado, impuesto incluido"
 
-#: quotes/models.py:83
+#: quotes/models.py:90
 msgid "How many guests one unit serves"
 msgstr "A cuántas personas alcanza una unidad"
 
-#: quotes/models.py:96
+#: quotes/models.py:103
 msgid "Product units consumed by one unit of this item"
 msgstr "Unidades del producto que consume una unidad de este ítem"
 
-#: quotes/models.py:106
+#: quotes/models.py:113
 msgid "Cost of one unit, for what the POS does not sell"
 msgstr "Costo de una unidad, para lo que el POS no vende"
 
-#: quotes/models.py:169
+#: quotes/models.py:195
+msgid "What it includes, as the client reads it"
+msgstr "Lo que incluye, como lo lee el cliente"
+
+#: quotes/models.py:198
+msgid "Per adult, tax included"
+msgstr "Por adulto, con impuesto incluido"
+
+#: quotes/models.py:201
+msgid "Guests charged at least, whoever turns up"
+msgstr "Personas que se cobran como mínimo, vengan las que vengan"
+
+#: quotes/models.py:205
+msgid "Taken off the adult price for each child"
+msgstr "Lo que se descuenta del precio de adulto por cada niño"
+
+#: quotes/models.py:256
 msgid "Dates the event runs over, each one served in full"
 msgstr "Fechas que cubre el evento, cada una servida completa"
 
-#: quotes/models.py:190
+#: quotes/models.py:277
 msgid "Prices do not include the consumption tax"
 msgstr "Los precios no incluyen el impuesto al consumo"
 
-#: quotes/models.py:204
+#: quotes/models.py:291
 msgid "No client"
 msgstr "Sin cliente"
 
@@ -747,12 +800,12 @@ msgstr "N.º"
 msgid " x %(n)s days"
 msgstr " x %(n)s días"
 
-#: quotes/pdf.py:231 templates/quotes/quote_detail.html:37
+#: quotes/pdf.py:231 templates/quotes/quote_detail.html:60
 #: templates/quotes/quote_list.html:55
 msgid "Client"
 msgstr "Cliente"
 
-#: quotes/pdf.py:232 templates/quotes/quote_detail.html:41
+#: quotes/pdf.py:232 templates/quotes/quote_detail.html:64
 msgid "Concept"
 msgstr "Concepto"
 
@@ -760,7 +813,7 @@ msgstr "Concepto"
 msgid "Quote date"
 msgstr "Fecha de la cotización"
 
-#: quotes/pdf.py:235 templates/quotes/quote_detail.html:46
+#: quotes/pdf.py:235 templates/quotes/quote_detail.html:69
 msgid "Event date"
 msgstr "Fecha del evento"
 
@@ -768,12 +821,12 @@ msgstr "Fecha del evento"
 msgid "To be defined"
 msgstr "Por definir"
 
-#: quotes/pdf.py:238 quotes/pdf.py:387 templates/quotes/quote_detail.html:51
-#: templates/quotes/quote_detail.html:201 templates/quotes/quote_list.html:57
+#: quotes/pdf.py:238 quotes/pdf.py:387 templates/quotes/quote_detail.html:74
+#: templates/quotes/quote_detail.html:224 templates/quotes/quote_list.html:57
 msgid "Guests"
 msgstr "Personas"
 
-#: quotes/pdf.py:239 templates/quotes/quote_detail.html:60
+#: quotes/pdf.py:239 templates/quotes/quote_detail.html:83
 msgid "Payment terms"
 msgstr "Forma de pago"
 
@@ -804,7 +857,7 @@ msgctxt "column heading"
 msgid "TOTAL"
 msgstr "V / TOTAL"
 
-#: quotes/pdf.py:389 templates/quotes/quote_detail.html:55
+#: quotes/pdf.py:389 templates/quotes/quote_detail.html:78
 msgid "Days"
 msgstr "Días"
 
@@ -850,39 +903,39 @@ msgstr ""
 msgid "Prices already include the consumption tax."
 msgstr "Los precios ya incluyen el impuesto al consumo."
 
-#: quotes/views.py:30
+#: quotes/views.py:39
 msgid "Standing cocktail"
 msgstr "Cóctel de pie"
 
-#: quotes/views.py:31
+#: quotes/views.py:40
 msgid "Seated lunch or dinner"
 msgstr "Almuerzo o cena sentados"
 
-#: quotes/views.py:32
+#: quotes/views.py:41
 msgid "Steak dinner"
 msgstr "Cena de cortes"
 
-#: quotes/views.py:128
+#: quotes/views.py:133
 msgid "50% deposit, 50% on the event"
 msgstr "50% anticipo, 50% en el evento"
 
-#: quotes/views.py:171
+#: quotes/views.py:176
 msgid "Quote saved."
 msgstr "Cotización guardada."
 
-#: quotes/views.py:207
+#: quotes/views.py:212
 msgid "Only for a grill away from the restaurant"
 msgstr "Solo para asado por fuera del restaurante"
 
-#: quotes/views.py:208
+#: quotes/views.py:213
 msgid "Only at the restaurant"
 msgstr "Solo en el restaurante"
 
-#: quotes/views.py:234
+#: quotes/views.py:239
 msgid "Enter a price per guest first."
 msgstr "Primero pon un precio por persona."
 
-#: quotes/views.py:247
+#: quotes/views.py:252
 #, python-format
 msgid ""
 "That budget does not cover this kind of event. The floor is about %(floor)s "
@@ -891,7 +944,7 @@ msgstr ""
 "Ese presupuesto no alcanza para este tipo de evento. El mínimo es de unos "
 "%(floor)s por persona."
 
-#: quotes/views.py:259
+#: quotes/views.py:264
 #, python-format
 msgid ""
 "The closest menu costs %(cost)s per guest. The floor for this event is about "
@@ -900,43 +953,43 @@ msgstr ""
 "El menú más cercano cuesta %(cost)s por persona. El mínimo para este evento "
 "es de unos %(floor)s."
 
-#: quotes/views.py:263
+#: quotes/views.py:268
 msgid "Menu composed."
 msgstr "Menú armado."
 
-#: quotes/views.py:290
+#: quotes/views.py:295
 msgid "A charge needs a name."
 msgstr "Un cargo necesita nombre."
 
-#: quotes/views.py:310 quotes/views.py:335 quotes/views.py:363
-#: quotes/views.py:405
+#: quotes/views.py:315 quotes/views.py:340 quotes/views.py:368
+#: quotes/views.py:410
 #, python-format
 msgid "%(name)s added."
 msgstr "%(name)s agregado."
 
-#: quotes/views.py:381
+#: quotes/views.py:386
 msgid "A dish needs a name."
 msgstr "Un plato necesita nombre."
 
-#: quotes/views.py:461
+#: quotes/views.py:466
 msgid "Quote updated."
 msgstr "Cotización actualizada."
 
-#: quotes/views.py:521
+#: quotes/views.py:526
 #, python-format
 msgid "%(name)s updated."
 msgstr "%(name)s actualizado."
 
-#: quotes/views.py:548
+#: quotes/views.py:553
 #, python-format
 msgid "Costs refreshed on %(count)d line(s)."
 msgstr "Costos actualizados en %(count)d linea(s)."
 
-#: quotes/views.py:551
+#: quotes/views.py:556
 msgid "The costs on this quote are already current."
 msgstr "Los costos de esta cotizacion ya estan al dia."
 
-#: quotes/views.py:569
+#: quotes/views.py:574
 #, python-format
 msgid "%(count)d dish added to the event menu from your products."
 msgid_plural "%(count)d dishes added to the event menu from your products."
@@ -1183,38 +1236,41 @@ msgstr ""
 
 #: templates/alerts/report.html:105
 #, python-format
-msgid ""
-"Bought at %(b)s on %(day)s, after %(a)s the time before. %(supplier)s "
-"%(invoice)s"
-msgstr ""
-"Se compró a %(b)s el %(day)s, después de %(a)s la vez anterior. %(supplier)s "
-"%(invoice)s"
+msgid "Soft costs it at %(b)s per %(measure)s since %(day)s; it was %(a)s."
+msgstr "Soft lo costea a %(b)s por %(measure)s desde el %(day)s; estaba en %(a)s."
 
-#: templates/alerts/report.html:116
+#: templates/alerts/report.html:106
+#, python-format
+msgid ""
+"Bought at %(b)s per %(measure)s on %(day)s, after %(a)s the time before. "
+"%(supplier)s %(invoice)s"
+msgstr "Se compró a %(b)s por %(measure)s el %(day)s, después de %(a)s la vez anterior. %(supplier)s %(invoice)s"
+
+#: templates/alerts/report.html:117
 #, python-format
 msgid "Cost up or price down %(cost)s, or %(points)s margin points lost"
 msgstr ""
 "Costo arriba o precio abajo %(cost)s, o %(points)s puntos de margen perdidos"
 
-#: templates/alerts/report.html:136
+#: templates/alerts/report.html:137
 #, python-format
-msgid "%(name)s: %(a)s to %(b)s (%(supplier)s)"
-msgstr "%(name)s: de %(a)s a %(b)s (%(supplier)s)"
+msgid "%(name)s: %(a)s to %(b)s per %(measure)s (%(supplier)s)"
+msgstr "%(name)s: de %(a)s a %(b)s por %(measure)s (%(supplier)s)"
 
-#: templates/alerts/report.html:136
+#: templates/alerts/report.html:137
 msgid "Cost as the POS reports it"
 msgstr "Costo según el POS"
 
-#: templates/alerts/report.html:141
+#: templates/alerts/report.html:142
 #, python-format
 msgid "%(points)s pts"
 msgstr "%(points)s pts"
 
-#: templates/alerts/report.html:149
+#: templates/alerts/report.html:150
 msgid "None in this period."
 msgstr "Ninguno en este período."
 
-#: templates/alerts/report.html:156
+#: templates/alerts/report.html:157
 msgid ""
 "Their margin cannot be watched until they have a cost: from the POS report, "
 "or a recipe on the product's page."
@@ -1226,7 +1282,7 @@ msgstr ""
 msgid "What Mesa compares, and from what size a change is worth a warning."
 msgstr "Qué compara Mesa, y desde qué tamaño un cambio merece un aviso."
 
-#: templates/alerts/settings.html:39 templates/quotes/quote_detail.html:100
+#: templates/alerts/settings.html:39 templates/quotes/quote_detail.html:123
 #: templates/tenants/settings.html:88
 msgid "Save"
 msgstr "Guardar"
@@ -1276,7 +1332,11 @@ msgid ""
 "Tables of three or more where each person spent less than a quarter of what "
 "one person usually spends at the tables of two or more: the people typed, a "
 "courtesy or a void left open. A party of one spending a lot is not flagged."
-msgstr "Mesas de tres o más donde cada persona gastó menos de un cuarto de lo que suele gastar una persona en las mesas de dos o más: revisa las personas marcadas, una cortesía o una anulación que quedó abierta. Una persona sola que consume mucho no se marca."
+msgstr ""
+"Mesas de tres o más donde cada persona gastó menos de un cuarto de lo que "
+"suele gastar una persona en las mesas de dos o más: revisa las personas "
+"marcadas, una cortesía o una anulación que quedó abierta. Una persona sola "
+"que consume mucho no se marca."
 
 #: templates/analytics/comparisons.html:10
 msgid ""
@@ -1630,7 +1690,9 @@ msgstr ""
 
 #: templates/analytics/margin_analysis.html:33
 #: templates/catalog/product_detail.html:39
-#: templates/catalog/product_detail.html:91
+#: templates/catalog/product_detail.html:70
+#: templates/catalog/product_detail.html:125
+#: templates/catalog/soft_recipes.html:124
 #: templates/catalog/supply_list.html:86
 msgid "No cost"
 msgstr "Sin costo"
@@ -1661,7 +1723,8 @@ msgstr ""
 
 #: templates/analytics/meat.html:23 templates/analytics/people.html:24
 #: templates/catalog/product_detail.html:19
-#: templates/quotes/quote_detail.html:227
+#: templates/catalog/soft_recipes.html:35
+#: templates/quotes/quote_detail.html:250
 msgid "Figures"
 msgstr "Cifras"
 
@@ -1952,7 +2015,7 @@ msgid "Price simulator"
 msgstr "Simulador de precio"
 
 #: templates/analytics/menu_engineering.html:114
-#: templates/quotes/quote_detail.html:341
+#: templates/quotes/quote_detail.html:364
 msgid "Dish"
 msgstr "Plato"
 
@@ -2367,6 +2430,28 @@ msgstr "Cerrar"
 msgid "Pages in this section"
 msgstr "Páginas de esta sección"
 
+#: templates/catalog/_recipe_checks.html:8
+msgid "has no cost in Soft, so these dishes are costed short:"
+msgstr "no tiene costo en Soft, así que estos platos quedan costeados por debajo:"
+
+#: templates/catalog/_recipe_checks.html:12
+#, python-format
+msgid "The recipe takes %(g)s g of %(supply)s; the name says %(named)s g."
+msgstr "La receta lleva %(g)s g de %(supply)s; el nombre dice %(named)s g."
+
+#: templates/catalog/_recipe_checks.html:13
+#, python-format
+msgid ""
+"%(q)s %(m)s of %(supply)s, where %(group)s usually takes %(usual)s %(m)s."
+msgstr "%(q)s %(m)s de %(supply)s, cuando en %(group)s normalmente lleva %(usual)s %(m)s."
+
+#: templates/catalog/_recipe_checks.html:14
+#, python-format
+msgid ""
+"The recipe costs %(cost)s and the dish sells for %(price)s before tax "
+"(%(pct)s%%)."
+msgstr "La receta cuesta %(cost)s y el plato se vende a %(price)s antes de impuesto (%(pct)s%%)."
+
 #: templates/catalog/duplicates.html:11
 msgid ""
 "Pairs where one product stopped selling right as a similarly named one "
@@ -2443,7 +2528,7 @@ msgid "Merge into selected"
 msgstr "Fusionar en el seleccionado"
 
 #: templates/catalog/product_detail.html:11
-#: templates/catalog/product_detail.html:152
+#: templates/catalog/product_detail.html:186
 #: templates/catalog/product_list.html:31
 msgid "POS code"
 msgstr "Código POS"
@@ -2478,11 +2563,42 @@ msgid "Units sold per day. Cuts sold by weight count grams."
 msgstr ""
 "Unidades vendidas por día. Los cortes que se venden por peso cuentan gramos."
 
-#: templates/catalog/product_detail.html:48
+#: templates/catalog/product_detail.html:49
+#
+msgid "Recipe in Soft"
+msgstr "Receta en Soft"
+
+#: templates/catalog/product_detail.html:51
+#, python-format
+msgid ""
+"As Soft builds this dish, from the recipe file uploaded on %(day)s. Soft "
+"costs each sale with it; the cost above is the POS's."
+msgstr "Así arma Soft este plato, según el archivo de recetas subido el %(day)s. Soft costea cada venta con ella; el costo de arriba es el del POS."
+
+#: templates/catalog/product_detail.html:57
+#: templates/catalog/product_detail.html:108
+#: templates/catalog/product_detail.html:151
+#: templates/catalog/soft_recipes.html:81
+#: templates/catalog/soft_recipes.html:113
+#: templates/catalog/supply_list.html:65
+msgid "Supply"
+msgstr "Insumo"
+
+#: templates/catalog/product_detail.html:58
+#
+msgid "Quantity"
+msgstr "Cantidad"
+
+#: templates/catalog/product_detail.html:60
+#: templates/catalog/product_detail.html:111
+msgid "Line cost"
+msgstr "Costo de la línea"
+
+#: templates/catalog/product_detail.html:82
 msgid "Recipe"
 msgstr "Receta"
 
-#: templates/catalog/product_detail.html:50
+#: templates/catalog/product_detail.html:84
 msgid ""
 "What one unit of this product consumes, in the supplies AutoFacturas costs. "
 "One ingredient is enough for a bottle poured by the glass; a cocktail needs "
@@ -2492,67 +2608,57 @@ msgstr ""
 "costea. Con un ingrediente basta para una botella servida por copa; un "
 "coctel necesita varios."
 
-#: templates/catalog/product_detail.html:55
+#: templates/catalog/product_detail.html:89
 msgid "Cost from the recipe"
 msgstr "Costo segun la receta"
 
-#: templates/catalog/product_detail.html:63
+#: templates/catalog/product_detail.html:97
 msgid "This recipe has no cost yet: AutoFacturas has not costed"
 msgstr "Esta receta aun no tiene costo: AutoFacturas no ha costeado"
 
-#: templates/catalog/product_detail.html:65
+#: templates/catalog/product_detail.html:99
 msgid "The product keeps its POS cost until every ingredient is costed."
 msgstr ""
 "El producto conserva el costo del POS hasta que todos los ingredientes "
 "tengan costo."
 
-#: templates/catalog/product_detail.html:74
-#: templates/catalog/product_detail.html:117
-#: templates/catalog/supply_list.html:65
-msgid "Supply"
-msgstr "Insumo"
-
-#: templates/catalog/product_detail.html:75
-#: templates/catalog/product_detail.html:127
+#: templates/catalog/product_detail.html:109
+#: templates/catalog/product_detail.html:161
 msgid "Portion"
 msgstr "Porción"
 
-#: templates/catalog/product_detail.html:76
+#: templates/catalog/product_detail.html:110
 #: templates/catalog/supply_list.html:67
 msgid "Cost per unit"
 msgstr "Costo por unidad"
 
-#: templates/catalog/product_detail.html:77
-msgid "Line cost"
-msgstr "Costo de la línea"
-
-#: templates/catalog/product_detail.html:101
-#: templates/quotes/quote_detail.html:120
-#: templates/quotes/quote_detail.html:432 templates/tenants/settings.html:106
+#: templates/catalog/product_detail.html:135
+#: templates/quotes/quote_detail.html:143
+#: templates/quotes/quote_detail.html:455 templates/tenants/settings.html:106
 msgid "Remove"
 msgstr "Quitar"
 
-#: templates/catalog/product_detail.html:110
+#: templates/catalog/product_detail.html:144
 msgid "No recipe yet. This product is costed by the POS."
 msgstr "Todavia no tiene receta. Este producto se costea con el POS."
 
-#: templates/catalog/product_detail.html:122
+#: templates/catalog/product_detail.html:156
 msgid "No supplies yet"
 msgstr "Aún no hay insumos"
 
-#: templates/catalog/product_detail.html:132
+#: templates/catalog/product_detail.html:166
 msgid "Note"
 msgstr "Nota"
 
-#: templates/catalog/product_detail.html:137
+#: templates/catalog/product_detail.html:171
 msgid "Add ingredient"
 msgstr "Agregar ingrediente"
 
-#: templates/catalog/product_detail.html:143
+#: templates/catalog/product_detail.html:177
 msgid "POS identities (aliases)"
 msgstr "Identidades del POS (alias)"
 
-#: templates/catalog/product_detail.html:145
+#: templates/catalog/product_detail.html:179
 msgid ""
 "Every POS code + name seen for this product. Move one to another product, or "
 "split it off if the POS merged two different items here. Its past sales "
@@ -2562,31 +2668,31 @@ msgstr ""
 "producto, o sepáralo si el POS fusionó aquí dos artículos distintos. Sus "
 "ventas anteriores lo acompañan."
 
-#: templates/catalog/product_detail.html:153
+#: templates/catalog/product_detail.html:187
 msgid "Name on report"
 msgstr "Nombre en el reporte"
 
-#: templates/catalog/product_detail.html:154
+#: templates/catalog/product_detail.html:188
 msgid "Move to"
 msgstr "Mover a"
 
-#: templates/catalog/product_detail.html:167
+#: templates/catalog/product_detail.html:201
 msgid "Target product"
 msgstr "Producto destino"
 
-#: templates/catalog/product_detail.html:171
+#: templates/catalog/product_detail.html:205
 msgid "No other products"
 msgstr "No hay otros productos"
 
-#: templates/catalog/product_detail.html:176
+#: templates/catalog/product_detail.html:210
 msgid "Move"
 msgstr "Mover"
 
-#: templates/catalog/product_detail.html:178
+#: templates/catalog/product_detail.html:212
 msgid "Split into new product"
 msgstr "Separar en producto nuevo"
 
-#: templates/catalog/product_detail.html:187
+#: templates/catalog/product_detail.html:221
 msgid "No POS aliases recorded for this product yet."
 msgstr "Aún no hay alias del POS para este producto."
 
@@ -2660,6 +2766,94 @@ msgstr "1 seleccionado: elige al menos uno más"
 msgid "{n} selected"
 msgstr "{n} seleccionados"
 
+#: templates/catalog/soft_recipes.html:11
+msgid ""
+"What each dish is made of, as Soft has it. Soft already costs every sale "
+"with these recipes, so they do not change your costs: they explain them, and "
+"say which supply moved when a cost moved."
+msgstr "De qué está hecho cada plato, tal como lo tiene Soft. Soft ya costea cada venta con estas recetas, así que no cambian tus costos: los explican y dicen qué insumo se movió cuando un costo se movió."
+
+#: templates/catalog/soft_recipes.html:17
+msgid "Upload the recipe file"
+msgstr "Sube el archivo de recetas"
+
+#: templates/catalog/soft_recipes.html:19
+msgid ""
+"In Soft, export the recipes (recetas.xls) and upload it here. Upload it "
+"again whenever prices change: each upload keeps the supply prices of that "
+"day."
+msgstr "En Soft, exporta las recetas (recetas.xls) y súbelas aquí. Vuelve a subirlas cuando cambien los precios: cada carga guarda los precios de los insumos de ese día."
+
+#: templates/catalog/soft_recipes.html:24
+#
+msgid "Recipe file"
+msgstr "Archivo de recetas"
+
+#: templates/catalog/soft_recipes.html:28
+#
+msgid "Upload recipes"
+msgstr "Subir recetas"
+
+#: templates/catalog/soft_recipes.html:38
+#
+msgid "Last upload"
+msgstr "Última carga"
+
+#: templates/catalog/soft_recipes.html:42
+msgid "Recipes in Soft"
+msgstr "Recetas en Soft"
+
+#: templates/catalog/soft_recipes.html:46
+msgid "Of dishes you sold"
+msgstr "De platos que vendiste"
+
+#: templates/catalog/soft_recipes.html:50 templates/catalog/supply_list.html:36
+msgid "Supplies"
+msgstr "Insumos"
+
+#: templates/catalog/soft_recipes.html:54
+#
+msgid "Prices changed"
+msgstr "Precios que cambiaron"
+
+#: templates/catalog/soft_recipes.html:62
+msgid "Recipes to review in Soft"
+msgstr "Recetas para revisar en Soft"
+
+#: templates/catalog/soft_recipes.html:64
+msgid ""
+"Places where a recipe disagrees with itself. They may be right (a bone-in "
+"cut, a special); they are worth a look in Soft."
+msgstr "Recetas que no cuadran consigo mismas. Pueden estar bien (un corte con hueso, un especial), pero vale la pena mirarlas en Soft."
+
+#: templates/catalog/soft_recipes.html:68
+msgid "Dishes you have not sold"
+msgstr "Platos que no has vendido"
+
+#: templates/catalog/soft_recipes.html:76
+msgid "Supplies whose cost changed in Soft"
+msgstr "Insumos cuyo costo cambió en Soft"
+
+#: templates/catalog/soft_recipes.html:85
+#: templates/catalog/soft_recipes.html:115
+#
+msgid "Dishes"
+msgstr "Platos"
+
+#: templates/catalog/soft_recipes.html:105
+#
+msgid "Supplies in Soft"
+msgstr "Insumos en Soft"
+
+#: templates/catalog/soft_recipes.html:107
+msgid "without a cost in Soft: every dish using them is costed short."
+msgstr "sin costo en Soft: cada plato que los usa queda costeado por debajo."
+
+#: templates/catalog/soft_recipes.html:135
+msgid ""
+"No recipes yet. Upload Soft's recipe file to see what each dish is made of."
+msgstr "Todavía no hay recetas. Sube el archivo de recetas de Soft para ver de qué está hecho cada plato."
+
 #: templates/catalog/supply_list.html:11
 msgid ""
 "What each insumo costs per unit of consumption, read from your purchase "
@@ -2683,10 +2877,6 @@ msgstr ""
 #: templates/catalog/supply_list.html:28
 msgid "Go to settings"
 msgstr "Ir a configuración"
-
-#: templates/catalog/supply_list.html:36
-msgid "Supplies"
-msgstr "Insumos"
 
 #: templates/catalog/supply_list.html:48
 msgid "Not used in any recipe"
@@ -3064,17 +3254,17 @@ msgstr[1] ""
 "    "
 
 #: templates/quotes/menu_list.html:30 templates/quotes/menu_list.html:88
-#: templates/quotes/quote_detail.html:346
+#: templates/quotes/quote_detail.html:369
 msgid "Course"
 msgstr "Tiempo"
 
-#: templates/quotes/menu_list.html:31 templates/quotes/quote_detail.html:26
+#: templates/quotes/menu_list.html:31 templates/quotes/quote_detail.html:49
 msgid "Where"
 msgstr "Dónde"
 
 #: templates/quotes/menu_list.html:32 templates/quotes/menu_list.html:100
-#: templates/quotes/quote_detail.html:137
-#: templates/quotes/quote_detail.html:358
+#: templates/quotes/quote_detail.html:160
+#: templates/quotes/quote_detail.html:381
 msgid "Price"
 msgstr "Precio"
 
@@ -3098,7 +3288,7 @@ msgstr "solo restaurante"
 msgid "not mapped"
 msgstr "sin mapear"
 
-#: templates/quotes/menu_list.html:65 templates/quotes/quote_detail.html:404
+#: templates/quotes/menu_list.html:65 templates/quotes/quote_detail.html:427
 msgid "no cost"
 msgstr "sin costo"
 
@@ -3106,7 +3296,7 @@ msgstr "sin costo"
 msgid "Edit"
 msgstr "Editar"
 
-#: templates/quotes/menu_list.html:84 templates/quotes/quote_detail.html:354
+#: templates/quotes/menu_list.html:84 templates/quotes/quote_detail.html:377
 msgid "Description"
 msgstr "Descripción"
 
@@ -3142,47 +3332,72 @@ msgstr "Guardar ítem"
 msgid "No client yet"
 msgstr "Sin cliente todavía"
 
-#: templates/quotes/quote_detail.html:21 templates/quotes/quote_list.html:56
+#: templates/quotes/quote_detail.html:18
+msgid "Sent by the WhatsApp bot."
+msgstr "Enviada por el bot de WhatsApp."
+
+#: templates/quotes/quote_detail.html:19
+msgid "Client on WhatsApp:"
+msgstr "Cliente en WhatsApp:"
+
+#: templates/quotes/quote_detail.html:20
+msgid "Place:"
+msgstr "Lugar:"
+
+#: templates/quotes/quote_detail.html:21
+msgid "The PDF the client received"
+msgstr "El PDF que recibió el cliente"
+
+#: templates/quotes/quote_detail.html:25
+#, python-format
+msgid ""
+"The client was told %(declared)s; at Mesa's prices this quote comes to "
+"%(mesa)s."
+msgstr ""
+"Al cliente se le dijo %(declared)s; con los precios de Mesa esta cotización "
+"da %(mesa)s."
+
+#: templates/quotes/quote_detail.html:44 templates/quotes/quote_list.html:56
 msgid "Event"
 msgstr "Evento"
 
-#: templates/quotes/quote_detail.html:27
+#: templates/quotes/quote_detail.html:50
 msgid "— changes which dishes are offered"
 msgstr "— cambia qué platos se ofrecen"
 
-#: templates/quotes/quote_detail.html:65
+#: templates/quotes/quote_detail.html:88
 msgid "Pricing"
 msgstr "Modo de precio"
 
-#: templates/quotes/quote_detail.html:78
+#: templates/quotes/quote_detail.html:101
 msgid "Conditions"
 msgstr "Condiciones"
 
-#: templates/quotes/quote_detail.html:80
+#: templates/quotes/quote_detail.html:103
 msgid "What the price includes, what depends on accepting another quote…"
 msgstr "Qué incluye el precio, qué depende de aceptar otra cotización…"
 
-#: templates/quotes/quote_detail.html:85
+#: templates/quotes/quote_detail.html:108
 msgid "Show quantities on the PDF"
 msgstr "Mostrar cantidades en el PDF"
 
-#: templates/quotes/quote_detail.html:90
+#: templates/quotes/quote_detail.html:113
 msgid "Add the suggested tip"
 msgstr "Sumar la propina sugerida"
 
-#: templates/quotes/quote_detail.html:96
+#: templates/quotes/quote_detail.html:119
 msgid "The agreed price does not include the consumption tax"
 msgstr "El precio acordado no incluye el impuesto al consumo"
 
-#: templates/quotes/quote_detail.html:97
+#: templates/quotes/quote_detail.html:120
 msgid "The tax is added on top instead of taken out of it"
 msgstr "El impuesto se suma encima en vez de descontarse de él"
 
-#: templates/quotes/quote_detail.html:106
+#: templates/quotes/quote_detail.html:129
 msgid "Charges on top"
 msgstr "Cargos aparte"
 
-#: templates/quotes/quote_detail.html:109
+#: templates/quotes/quote_detail.html:132
 msgid ""
 "Staff, rentals, transport. Type it with its price; leave the price empty and "
 "it is listed as included. A negative price is a discount."
@@ -3190,132 +3405,132 @@ msgstr ""
 "Personal, alquileres, transporte. Escríbelo con su precio; si dejas el "
 "precio vacío se lista como incluido. Un precio negativo es un descuento."
 
-#: templates/quotes/quote_detail.html:128
+#: templates/quotes/quote_detail.html:151
 msgid "Service or charge"
 msgstr "Servicio o cargo"
 
-#: templates/quotes/quote_detail.html:131
+#: templates/quotes/quote_detail.html:154
 msgid "Waiter, bartender, cook, grill rental…"
 msgstr "Mesero, bartender, cocinero, alquiler de parrilla…"
 
-#: templates/quotes/quote_detail.html:139
+#: templates/quotes/quote_detail.html:162
 msgid "included"
 msgstr "incluido"
 
-#: templates/quotes/quote_detail.html:144
-#: templates/quotes/quote_detail.html:360
-#: templates/quotes/quote_detail.html:365
+#: templates/quotes/quote_detail.html:167
+#: templates/quotes/quote_detail.html:383
+#: templates/quotes/quote_detail.html:388
 msgid "optional"
 msgstr "opcional"
 
-#: templates/quotes/quote_detail.html:147
-#: templates/quotes/quote_detail.html:174
-#: templates/quotes/quote_detail.html:321
-#: templates/quotes/quote_detail.html:368
+#: templates/quotes/quote_detail.html:170
+#: templates/quotes/quote_detail.html:197
+#: templates/quotes/quote_detail.html:344
+#: templates/quotes/quote_detail.html:391
 msgid "Qty"
 msgstr "Cant."
 
-#: templates/quotes/quote_detail.html:154
+#: templates/quotes/quote_detail.html:177
 msgid "Remember it for next time"
 msgstr "Recordarlo para la próxima"
 
-#: templates/quotes/quote_detail.html:159
-#: templates/quotes/quote_detail.html:327
+#: templates/quotes/quote_detail.html:182
+#: templates/quotes/quote_detail.html:350
 msgid "Add"
 msgstr "Agregar"
 
-#: templates/quotes/quote_detail.html:166
+#: templates/quotes/quote_detail.html:189
 msgid "Or reuse one"
 msgstr "O reutiliza uno"
 
-#: templates/quotes/quote_detail.html:180
+#: templates/quotes/quote_detail.html:203
 msgid "Add saved service"
 msgstr "Agregar servicio guardado"
 
-#: templates/quotes/quote_detail.html:188
+#: templates/quotes/quote_detail.html:211
 msgid "Compose from a budget"
 msgstr "Armar por presupuesto"
 
-#: templates/quotes/quote_detail.html:191
+#: templates/quotes/quote_detail.html:214
 msgid ""
 "Tell it what you want to charge per guest and it builds the menu that fits."
 msgstr "Dile cuánto quieres cobrar por persona y arma el menú que cabe."
 
-#: templates/quotes/quote_detail.html:196
+#: templates/quotes/quote_detail.html:219
 msgid "Per guest"
 msgstr "Por persona"
 
-#: templates/quotes/quote_detail.html:207
+#: templates/quotes/quote_detail.html:230
 msgid "Event type"
 msgstr "Tipo de evento"
 
-#: templates/quotes/quote_detail.html:216
+#: templates/quotes/quote_detail.html:239
 msgid "Include alcoholic drinks"
 msgstr "Incluir bebidas con alcohol"
 
-#: templates/quotes/quote_detail.html:220
+#: templates/quotes/quote_detail.html:243
 msgid "Compose menu"
 msgstr "Armar menú"
 
-#: templates/quotes/quote_detail.html:230
-#: templates/quotes/quote_detail.html:470 templates/quotes/quote_list.html:58
+#: templates/quotes/quote_detail.html:253
+#: templates/quotes/quote_detail.html:493 templates/quotes/quote_list.html:58
 msgid "Total"
 msgstr "Total"
 
-#: templates/quotes/quote_detail.html:232
-#: templates/quotes/quote_detail.html:237
+#: templates/quotes/quote_detail.html:255
+#: templates/quotes/quote_detail.html:260
 msgid "per guest"
 msgstr "por persona"
 
-#: templates/quotes/quote_detail.html:232
+#: templates/quotes/quote_detail.html:255
 msgid "days"
 msgstr "días"
 
-#: templates/quotes/quote_detail.html:235
+#: templates/quotes/quote_detail.html:258
 msgid "Event cost"
 msgstr "Costo del evento"
 
-#: templates/quotes/quote_detail.html:237
+#: templates/quotes/quote_detail.html:260
 msgid "at today's supply costs"
 msgstr "con los costos de insumos de hoy"
 
-#: templates/quotes/quote_detail.html:237
+#: templates/quotes/quote_detail.html:260
 msgid "not fully costed"
 msgstr "costeo incompleto"
 
-#: templates/quotes/quote_detail.html:240
+#: templates/quotes/quote_detail.html:263
 msgid "Profit"
 msgstr "Utilidad"
 
-#: templates/quotes/quote_detail.html:242
+#: templates/quotes/quote_detail.html:265
 msgid "after tax and tip"
 msgstr "después de impuesto y propina"
 
-#: templates/quotes/quote_detail.html:247
+#: templates/quotes/quote_detail.html:270
 msgid "minimum"
 msgstr "minimo"
 
-#: templates/quotes/quote_detail.html:247 templates/quotes/quote_list.html:69
+#: templates/quotes/quote_detail.html:270 templates/quotes/quote_list.html:75
 msgid "below minimum"
 msgstr "bajo el minimo"
 
-#: templates/quotes/quote_detail.html:255
+#: templates/quotes/quote_detail.html:278
 #, python-format
 msgid "%(counter)s line was priced on a cost that has since changed."
 msgid_plural "%(counter)s lines were priced on costs that have since changed."
 msgstr[0] "%(counter)s línea se cotizó con un costo que ya cambió."
 msgstr[1] "%(counter)s líneas se cotizaron con costos que ya cambiaron."
 
-#: templates/quotes/quote_detail.html:262
-#: templates/quotes/quote_detail.html:263
+#: templates/quotes/quote_detail.html:285
+#: templates/quotes/quote_detail.html:286
 msgid "The event costs"
 msgstr "El evento cuesta"
 
-#: templates/quotes/quote_detail.html:264
+#: templates/quotes/quote_detail.html:287
 msgid "more than this quote says."
 msgstr "mas de lo que dice esta cotizacion."
 
-#: templates/quotes/quote_detail.html:268
+#: templates/quotes/quote_detail.html:291
 msgid ""
 "The figures above already use today's costs; the quote's own stored costs "
 "are untouched."
@@ -3323,11 +3538,11 @@ msgstr ""
 "Las cifras de arriba ya usan los costos de hoy; los costos guardados en la "
 "cotizacion no se tocaron."
 
-#: templates/quotes/quote_detail.html:274
+#: templates/quotes/quote_detail.html:297
 msgid "Update the quote's costs"
 msgstr "Actualizar los costos de la cotizacion"
 
-#: templates/quotes/quote_detail.html:282
+#: templates/quotes/quote_detail.html:305
 #, python-format
 msgid ""
 "\n"
@@ -3350,42 +3565,42 @@ msgstr[1] ""
 "incompleto.\n"
 "            "
 
-#: templates/quotes/quote_detail.html:287
+#: templates/quotes/quote_detail.html:310
 msgid "Map them to products"
 msgstr "Mapéalos a productos"
 
-#: templates/quotes/quote_detail.html:296
+#: templates/quotes/quote_detail.html:319
 msgid "Add a dish"
 msgstr "Agregar plato"
 
-#: templates/quotes/quote_detail.html:298
+#: templates/quotes/quote_detail.html:321
 msgid "the whole menu"
 msgstr "el menú completo"
 
-#: templates/quotes/quote_detail.html:299
+#: templates/quotes/quote_detail.html:322
 msgid "menu for events away from the restaurant"
 msgstr "menú para eventos por fuera del restaurante"
 
-#: templates/quotes/quote_detail.html:300
+#: templates/quotes/quote_detail.html:323
 msgid "restaurant menu"
 msgstr "menú del restaurante"
 
-#: templates/quotes/quote_detail.html:303
+#: templates/quotes/quote_detail.html:326
 msgid "only this venue"
 msgstr "solo este sitio"
 
-#: templates/quotes/quote_detail.html:306
+#: templates/quotes/quote_detail.html:329
 #, python-format
 msgid "show the %(counter)s hidden dish"
 msgid_plural "show the %(counter)s hidden dishes"
 msgstr[0] "mostrar el %(counter)s plato oculto"
 msgstr[1] "mostrar los %(counter)s platos ocultos"
 
-#: templates/quotes/quote_detail.html:334
+#: templates/quotes/quote_detail.html:357
 msgid "Or write a dish that is not on the menu"
 msgstr "O escribe un plato que no está en el menú"
 
-#: templates/quotes/quote_detail.html:337
+#: templates/quotes/quote_detail.html:360
 msgid ""
 "On a per-guest quote the dish prices do not change the total — leave them "
 "empty if you only want the menu listed."
@@ -3393,59 +3608,59 @@ msgstr ""
 "En una cotización por persona los precios de los platos no cambian el total "
 "— déjalos vacíos si solo quieres listar el menú."
 
-#: templates/quotes/quote_detail.html:343
+#: templates/quotes/quote_detail.html:366
 msgid "Morcilla, chicharrón al barril…"
 msgstr "Morcilla, chicharrón al barril…"
 
-#: templates/quotes/quote_detail.html:376
+#: templates/quotes/quote_detail.html:399
 msgid "Add it to the menu too — otherwise it stays on this quote only"
 msgstr "Agregarlo también al menú — si no, queda solo en esta cotización"
 
-#: templates/quotes/quote_detail.html:382
+#: templates/quotes/quote_detail.html:405
 msgid "Add dish"
 msgstr "Agregar plato"
 
-#: templates/quotes/quote_detail.html:387
+#: templates/quotes/quote_detail.html:410
 msgid "Menu"
 msgstr "Menú"
 
-#: templates/quotes/quote_detail.html:388
+#: templates/quotes/quote_detail.html:411
 msgid "lines"
 msgstr "líneas"
 
-#: templates/quotes/quote_detail.html:407
+#: templates/quotes/quote_detail.html:430
 msgid "Section of"
 msgstr "Sección de"
 
-#: templates/quotes/quote_detail.html:418
+#: templates/quotes/quote_detail.html:441
 msgid "Quantity of"
 msgstr "Cantidad de"
 
-#: templates/quotes/quote_detail.html:425
+#: templates/quotes/quote_detail.html:448
 msgid "cost"
 msgstr "costo"
 
-#: templates/quotes/quote_detail.html:426
+#: templates/quotes/quote_detail.html:449
 msgid "Cost of"
 msgstr "Costo de"
 
-#: templates/quotes/quote_detail.html:442
+#: templates/quotes/quote_detail.html:465
 msgid "Save quantities"
 msgstr "Guardar cantidades"
 
-#: templates/quotes/quote_detail.html:453
+#: templates/quotes/quote_detail.html:476
 msgid "Subtotal (tax included)"
 msgstr "Subtotal (impuesto incluido)"
 
-#: templates/quotes/quote_detail.html:458
+#: templates/quotes/quote_detail.html:481
 msgid "of which tax, already inside"
 msgstr "del cual impuesto, ya incluido"
 
-#: templates/quotes/quote_detail.html:464
+#: templates/quotes/quote_detail.html:487
 msgid "Tip"
 msgstr "Propina"
 
-#: templates/quotes/quote_detail.html:480
+#: templates/quotes/quote_detail.html:503
 msgid "No lines yet. Compose a menu from a budget to get started."
 msgstr "Todavía no hay líneas. Arma un menú por presupuesto para empezar."
 
@@ -3517,15 +3732,19 @@ msgstr "Arreglar el menú"
 msgid "Number"
 msgstr "Número"
 
-#: templates/quotes/quote_list.html:87
+#: templates/quotes/quote_list.html:71
+msgid "total differs"
+msgstr "total distinto"
+
+#: templates/quotes/quote_list.html:93
 msgid "not costed"
 msgstr "sin costear"
 
-#: templates/quotes/quote_list.html:99
+#: templates/quotes/quote_list.html:105
 msgid "No quotes yet."
 msgstr "Todavía no hay cotizaciones."
 
-#: templates/quotes/quote_list.html:100
+#: templates/quotes/quote_list.html:106
 msgid "Build your first quote"
 msgstr "Arma tu primera cotización"
 
@@ -4146,44 +4365,3 @@ msgstr "Ahora estás trabajando en %(name)s."
 
 #~ msgid "target"
 #~ msgstr "objetivo"
-
-msgid "WhatsApp bot"
-msgstr "Bot de WhatsApp"
-
-msgid "Made in Mesa"
-msgstr "Hecha en Mesa"
-
-msgid "total differs"
-msgstr "total distinto"
-
-msgid "Sent by the WhatsApp bot."
-msgstr "Enviada por el bot de WhatsApp."
-
-msgid "Client on WhatsApp:"
-msgstr "Cliente en WhatsApp:"
-
-msgid "Place:"
-msgstr "Lugar:"
-
-msgid "The PDF the client received"
-msgstr "El PDF que recibió el cliente"
-
-#, python-format
-msgid ""
-"The client was told %(declared)s; at Mesa's prices this quote comes to "
-"%(mesa)s."
-msgstr ""
-"Al cliente se le dijo %(declared)s; con los precios de Mesa esta cotización "
-"da %(mesa)s."
-
-msgid "What it includes, as the client reads it"
-msgstr "Lo que incluye, como lo lee el cliente"
-
-msgid "Per adult, tax included"
-msgstr "Por adulto, con impuesto incluido"
-
-msgid "Guests charged at least, whoever turns up"
-msgstr "Personas que se cobran como mínimo, vengan las que vengan"
-
-msgid "Taken off the adult price for each child"
-msgstr "Lo que se descuenta del precio de adulto por cada niño"

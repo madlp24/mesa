@@ -14,7 +14,8 @@ from sales.models import SaleItem
 
 from . import services
 from .duplicates import find_possible_duplicates
-from .models import Product, ProductAlias, RecipeLine, Supply
+from .models import Product, ProductAlias, RecipeLine, Supply, SupplyPrice, SupplySource
+from .soft_recipes import SoftRecipeError, import_recipes, parse_recipes
 from .supplies import SupplyCostError, sync_costs
 
 _REVENUE = ExpressionWrapper(
@@ -174,10 +175,14 @@ def product_detail(request: HttpRequest, pk: int) -> HttpResponse:
         "other_products": Product.objects.filter(restaurant=request.restaurant)
         .exclude(pk=product.pk)
         .order_by("name"),
-        "recipe": product.recipe.select_related("supply"),
+        "recipe": product.costing_recipe,
         "recipe_cost": product.recipe_cost,
         "uncosted_supplies": product.uncosted_supplies,
-        "supplies": Supply.objects.filter(restaurant=request.restaurant).order_by("name"),
+        "soft_recipe": product.soft_recipe,
+        "recipe_import": product.restaurant.recipe_imports.first(),
+        "supplies": Supply.objects.filter(
+            restaurant=request.restaurant, source=SupplySource.AUTOFACTURAS
+        ).order_by("name"),
     }
     return render(request, "catalog/product_detail.html", context)
 
@@ -241,7 +246,7 @@ def merge_pair(request: HttpRequest) -> HttpResponse:
 def supply_list(request: HttpRequest) -> HttpResponse:
     """The insumos AutoFacturas costs, and the button that refreshes them."""
     supplies = (
-        Supply.objects.filter(restaurant=request.restaurant)
+        Supply.objects.filter(restaurant=request.restaurant, source=SupplySource.AUTOFACTURAS)
         .annotate(used_by=Count("recipe_lines"))
         .order_by("group", "name")
     )
@@ -302,7 +307,9 @@ def recipe_edit(request: HttpRequest, pk: int) -> HttpResponse:
         messages.success(request, _("Ingredient removed."))
     else:
         supply = Supply.objects.filter(
-            pk=request.POST.get("supply"), restaurant=request.restaurant
+            pk=request.POST.get("supply"),
+            restaurant=request.restaurant,
+            source=SupplySource.AUTOFACTURAS,
         ).first()
         quantity = _positive_decimal(request.POST.get("quantity"))
         if supply is None or quantity is None:
@@ -326,3 +333,78 @@ def _positive_decimal(raw) -> Decimal | None:
     except (InvalidOperation, AttributeError, TypeError):
         return None
     return value if value > 0 else None
+
+
+# --- recipes uploaded from Soft (US63) -------------------------------------
+
+_MAX_RECIPE_FILE = 20 * 1024 * 1024
+
+
+@login_required
+def soft_recipes(request: HttpRequest) -> HttpResponse:
+    """Upload Soft's recipe export; see what it holds and what to review."""
+    restaurant = request.restaurant
+    if request.method == "POST":
+        upload = request.FILES.get("file")
+        if upload is None:
+            messages.error(request, _("Choose Soft's recipe file (recetas.xls)."))
+        elif upload.size > _MAX_RECIPE_FILE:
+            messages.error(request, _("That file is too large to be Soft's recipe export."))
+        else:
+            try:
+                recipes = parse_recipes(upload.read())
+            except SoftRecipeError as exc:
+                messages.error(request, str(exc))
+            else:
+                result = import_recipes(restaurant, recipes, filename=upload.name)
+                messages.success(
+                    request,
+                    _("%(recipes)d recipes read, %(matched)d attached to products you "
+                      "sold. %(supplies)d supplies, %(changed)d price(s) changed.")
+                    % {
+                        "recipes": result.recipes,
+                        "matched": result.matched,
+                        "supplies": result.supplies,
+                        "changed": result.prices_changed,
+                    },
+                )
+        return redirect("catalog:soft_recipes")
+
+    latest = restaurant.recipe_imports.first()
+    supplies = list(
+        Supply.objects.filter(restaurant=restaurant, source=SupplySource.SOFT)
+        .annotate(used_by=Count("recipe_lines"))
+        .order_by("name")
+    )
+    history: dict[int, list] = {}
+    for price in SupplyPrice.objects.filter(
+        supply__restaurant=restaurant, supply__source=SupplySource.SOFT
+    ).order_by("date", "recorded_at"):
+        history.setdefault(price.supply_id, []).append(price)
+    for supply in supplies:
+        prices = history.get(supply.pk, [])
+        supply.previous = prices[-2] if len(prices) > 1 else None
+        if supply.previous is not None and supply.unit_cost and supply.previous.unit_cost:
+            supply.change = (supply.unit_cost / supply.previous.unit_cost - 1) * 100
+            supply.previous_per_measure = (
+                supply.previous.unit_cost * 1000
+                if supply.unit in ("g", "ml") else supply.previous.unit_cost
+            )
+        else:
+            supply.change = None
+    moved = sorted(
+        (s for s in supplies if s.change), key=lambda s: -abs(s.change)
+    )
+    checks = latest.checks if latest else []
+    return render(
+        request,
+        "catalog/soft_recipes.html",
+        {
+            "latest": latest,
+            "supplies": supplies,
+            "moved": moved,
+            "checks_sold": [c for c in checks if c.get("sold")],
+            "checks_other": [c for c in checks if not c.get("sold")],
+            "uncosted": sum(1 for s in supplies if not s.is_costed),
+        },
+    )

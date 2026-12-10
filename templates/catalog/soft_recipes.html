@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load i18n humanize mesa %}
+
+{% block title %}{% trans "Soft recipes" %} - Mesa{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>{% trans "Soft recipes" %}</h1>
+        <p>
+            {% trans "What each dish is made of, as Soft has it. Soft already costs every sale with these recipes, so they do not change your costs: they explain them, and say which supply moved when a cost moved." %}
+        </p>
+    </div>
+</div>
+
+<section class="panel mb-4" aria-labelledby="upload-recipes">
+    <h2 id="upload-recipes" class="h6 text-muted mb-2">{% trans "Upload the recipe file" %}</h2>
+    <p class="text-muted small">
+        {% trans "In Soft, export the recipes (recetas.xls) and upload it here. Upload it again whenever prices change: each upload keeps the supply prices of that day." %}
+    </p>
+    <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+        {% csrf_token %}
+        <div class="col-12 col-md-8">
+            <label for="file" class="form-label small mb-1">{% trans "Recipe file" %}</label>
+            <input type="file" name="file" id="file" accept=".xls" class="form-control" required>
+        </div>
+        <div class="col-12 col-md-4 d-grid">
+            <button type="submit" class="btn btn-primary">{% trans "Upload recipes" %}</button>
+        </div>
+    </form>
+</section>
+
+{% if latest %}
+<section class="panel mb-4" aria-labelledby="recipes-figures">
+    <h2 id="recipes-figures" class="visually-hidden">{% trans "Figures" %}</h2>
+    <dl class="stats mb-0">
+        <div>
+            <dt>{% trans "Last upload" %}</dt>
+            <dd class="figure">{{ latest.date|date:"j M Y" }}</dd>
+        </div>
+        <div>
+            <dt>{% trans "Recipes in Soft" %}</dt>
+            <dd class="figure">{{ latest.recipes|num }}</dd>
+        </div>
+        <div>
+            <dt>{% trans "Of dishes you sold" %}</dt>
+            <dd class="figure">{{ latest.matched|num }}</dd>
+        </div>
+        <div>
+            <dt>{% trans "Supplies" %}</dt>
+            <dd class="figure">{{ supplies|length|num }}</dd>
+        </div>
+        <div>
+            <dt>{% trans "Prices changed" %}</dt>
+            <dd class="figure">{{ latest.prices_changed|num }}</dd>
+        </div>
+    </dl>
+</section>
+
+{% if checks_sold or checks_other %}
+<section class="panel mb-4" aria-labelledby="recipes-review">
+    <h2 id="recipes-review" class="h6 text-muted mb-1">{% trans "Recipes to review in Soft" %}</h2>
+    <p class="text-muted small">
+        {% trans "Places where a recipe disagrees with itself. They may be right (a bone-in cut, a special); they are worth a look in Soft." %}
+    </p>
+    {% include "catalog/_recipe_checks.html" with checks=checks_sold %}
+    {% if checks_other %}
+    <h3 class="h6 text-muted mt-3 mb-1">{% trans "Dishes you have not sold" %}</h3>
+    {% include "catalog/_recipe_checks.html" with checks=checks_other %}
+    {% endif %}
+</section>
+{% endif %}
+
+{% if moved %}
+<section class="panel mb-4" aria-labelledby="recipes-moved">
+    <h2 id="recipes-moved" class="h6 text-muted mb-2">{% trans "Supplies whose cost changed in Soft" %}</h2>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Supply" %}</th>
+                    <th scope="col" class="text-end">{% trans "Before" %}</th>
+                    <th scope="col" class="text-end">{% trans "Now" %}</th>
+                    <th scope="col" class="text-end">{% trans "Change" %}</th>
+                    <th scope="col" class="text-end">{% trans "Dishes" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in moved %}
+                <tr>
+                    <td>{{ s.name }}</td>
+                    <td class="text-end text-muted">{{ s.previous_per_measure|cop }} / {{ s.measure }}<span class="d-block small">{{ s.previous.date|date:"j M Y" }}</span></td>
+                    <td class="text-end">{{ s.cost_per_measure|cop }} / {{ s.measure }}</td>
+                    <td class="text-end {% if s.change > 0 %}down{% else %}up{% endif %}">{{ s.change|change }}</td>
+                    <td class="text-end">{{ s.used_by }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+<section class="panel" aria-labelledby="recipes-supplies">
+    <h2 id="recipes-supplies" class="h6 text-muted mb-2">{% trans "Supplies in Soft" %}</h2>
+    {% if uncosted %}
+    <p class="small"><span class="badge text-bg-warning">{{ uncosted }}</span> {% trans "without a cost in Soft: every dish using them is costed short." %}</p>
+    {% endif %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Supply" %}</th>
+                    <th scope="col" class="text-end">{% trans "Cost" %}</th>
+                    <th scope="col" class="text-end">{% trans "Dishes" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in supplies %}
+                <tr>
+                    <td>{{ s.name }}<span class="d-block small text-muted">{{ s.clave }}</span></td>
+                    <td class="text-end">
+                        {% if s.is_costed %}{{ s.cost_per_measure|cop }} <span class="text-muted small">/ {{ s.measure }}</span>
+                        {% else %}<span class="badge text-bg-warning">{% trans "No cost" %}</span>{% endif %}
+                    </td>
+                    <td class="text-end">{% if s.used_by %}{{ s.used_by }}{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% else %}
+<div class="card"><div class="card-body text-center py-5">
+    <p class="mb-0 text-muted">{% trans "No recipes yet. Upload Soft's recipe file to see what each dish is made of." %}</p>
+</div></div>
+{% endif %}
+{% endblock %}

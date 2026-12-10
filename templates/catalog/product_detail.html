@@ -44,6 +44,40 @@
     <p class="days-legend">{% trans "Units sold per day. Cuts sold by weight count grams." %}</p>
 </section>
 
+{% if soft_recipe %}
+<section class="panel mb-4" aria-labelledby="soft-recipe">
+    <h2 id="soft-recipe" class="h6 text-muted mb-1">{% trans "Recipe in Soft" %}</h2>
+    <p class="text-muted small">
+        {% blocktrans trimmed with day=recipe_import.date|date:"j M Y" %}As Soft builds this dish, from the recipe file uploaded on {{ day }}. Soft costs each sale with it; the cost above is the POS's.{% endblocktrans %}
+    </p>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Supply" %}</th>
+                    <th scope="col" class="text-end">{% trans "Quantity" %}</th>
+                    <th scope="col" class="text-end">{% trans "Cost" %}</th>
+                    <th scope="col" class="text-end">{% trans "Line cost" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in soft_recipe %}
+                <tr>
+                    <td>{{ line.supply.name }}</td>
+                    <td class="text-end">{{ line.measure_quantity }} {{ line.supply.measure }}</td>
+                    <td class="text-end text-muted">
+                        {% if line.supply.is_costed %}{{ line.supply.cost_per_measure|cop }} / {{ line.supply.measure }}{% else %}
+                        <span class="badge text-bg-warning">{% trans "No cost" %}</span>{% endif %}
+                    </td>
+                    <td class="text-end">{% if line.line_cost is not None %}{{ line.line_cost|cop }}{% else %}-{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
 <div class="card mb-4"><div class="card-body">
     <h2 class="h6 text-muted mb-1">{% trans "Recipe" %}</h2>
     <p class="text-muted small">

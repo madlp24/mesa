@@ -49,6 +49,7 @@ SECTIONS = (
         _("Products"),
         [
             ("catalog:product_list", _("Products")),
+            ("catalog:soft_recipes", _("Soft recipes")),
             ("catalog:supplies", _("Supply costs")),
             ("catalog:duplicates", _("Possible duplicates")),
         ],

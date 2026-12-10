@@ -24,6 +24,8 @@ def _reasons(alert) -> str:
 
 
 def _jump_kind(jump) -> str:
+    if jump.from_soft:
+        return _("Cost in Soft")
     return {"cost": _("POS cost"), "price": _("Selling price"), "supplier": _("Supplier price")}[jump.kind]
 
 
@@ -48,14 +50,14 @@ def _rows(report: Report):
             f"{pct(a.before.margin_pct)} > {pct(a.now.margin_pct)} ({signed(a.margin_change)})",
             cop(a.monthly_loss),
             "; ".join(
-                f"{m.name} {cop(m.before)} > {cop(m.after)} {m.supplier} {m.invoice}".strip()
+                f"{m.name} {cop(m.shown_before)} > {cop(m.shown_after)} / {m.measure} {m.supplier} {m.invoice}".strip()
                 for m in a.causes
             ) or _("POS cost"),
         )
         for a in report.products
     ]
     jumps = [
-        (j.name, str(_jump_kind(j)), _day(j.date), cop(j.before), cop(j.after), change(j.change),
+        (j.name, str(_jump_kind(j)), _day(j.date), cop(j.shown_before), cop(j.shown_after), change(j.change),
          f"{j.supplier} {j.invoice}".strip())
         for j in report.jumps
     ]

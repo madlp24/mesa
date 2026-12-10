@@ -71,7 +71,7 @@ class Product(models.Model):
         would read as a real cost and quietly overstate the margin, which is the
         rule the quotes already follow for an unmapped item.
         """
-        lines = list(self.recipe.all())
+        lines = self.costing_recipe
         if not lines:
             return None
         costs = [line.line_cost for line in lines]
@@ -94,9 +94,25 @@ class Product(models.Model):
         return recipe if recipe is not None else self.cost_price
 
     @property
+    def costing_recipe(self):
+        """The recipe lines that cost the product: those built on AutoFacturas.
+
+        A recipe uploaded from Soft (US63) is left out. Soft already costs every
+        sale with it -- that is the POS cost -- and its units can differ from
+        the sales history (a cut sold by the gram last month, by the piece in
+        today's recipe), so it explains the cost but never replaces it.
+        """
+        return [line for line in self.recipe.all() if line.supply.source != SupplySource.SOFT]
+
+    @property
+    def soft_recipe(self):
+        """The dish as Soft builds it, for the product page and the alerts."""
+        return [line for line in self.recipe.all() if line.supply.source == SupplySource.SOFT]
+
+    @property
     def uncosted_supplies(self):
         """The recipe lines holding the product's cost back, for the UI to name."""
-        return [line for line in self.recipe.all() if line.line_cost is None]
+        return [line for line in self.costing_recipe if line.line_cost is None]
 
     @property
     def is_costed(self) -> bool:
@@ -167,6 +183,13 @@ class SupplyUnit(models.TextChoices):
     G = "g", "g"
 
 
+class SupplySource(models.TextChoices):
+    """Where a supply and its price come from."""
+
+    AUTOFACTURAS = "autofacturas", "AutoFacturas"
+    SOFT = "soft", "Soft Restaurant"
+
+
 class Supply(models.Model):
     """An insumo as AutoFacturas costs it: one purchased input, priced per unit
     of consumption.
@@ -184,6 +207,11 @@ class Supply(models.Model):
 
     restaurant = models.ForeignKey(
         "tenants.Restaurant", on_delete=models.CASCADE, related_name="supplies"
+    )
+    #: Soft's insumo claves and AutoFacturas' are separate numberings: the same
+    #: clave in each names different things, so the source is part of the key.
+    source = models.CharField(
+        max_length=20, choices=SupplySource.choices, default=SupplySource.AUTOFACTURAS
     )
     clave = models.CharField(max_length=60)
     name = models.CharField(max_length=200)
@@ -216,7 +244,8 @@ class Supply(models.Model):
         verbose_name_plural = "supplies"
         constraints = [
             models.UniqueConstraint(
-                fields=["restaurant", "clave"], name="unique_supply_clave_per_restaurant"
+                fields=["restaurant", "source", "clave"],
+                name="unique_supply_clave_per_source",
             )
         ]
 
@@ -226,6 +255,19 @@ class Supply(models.Model):
     @property
     def is_costed(self) -> bool:
         return self.unit_cost is not None
+
+    @property
+    def cost_per_measure(self):
+        """The cost the way a kitchen reads it: per kilo, per litre or per unit."""
+        if self.unit_cost is None:
+            return None
+        if self.unit in (SupplyUnit.G, SupplyUnit.ML):
+            return self.unit_cost * 1000
+        return self.unit_cost
+
+    @property
+    def measure(self) -> str:
+        return {SupplyUnit.G: "kg", SupplyUnit.ML: "L"}.get(self.unit, "und")
 
     def cost_for(self, quantity, prefer_average: bool = False):
         """What ``quantity`` units of consumption of this supply cost.
@@ -303,3 +345,40 @@ class RecipeLine(models.Model):
     def line_cost(self):
         """What this line contributes, or ``None`` when its supply has no cost."""
         return self.supply.cost_for(self.quantity)
+
+    @property
+    def measure_quantity(self):
+        """The quantity in the supply's kitchen measure: kilos, litres or units."""
+        quantity = self.quantity
+        if self.supply.unit in (SupplyUnit.G, SupplyUnit.ML):
+            quantity = quantity / 1000
+        # normalize() drops trailing zeros but writes 10 as 1E+1; keep whole numbers whole.
+        return quantity.to_integral() if quantity == quantity.to_integral() else quantity.normalize()
+
+
+class RecipeImport(models.Model):
+    """One upload of Soft's recipe export (US63).
+
+    The recipes themselves live as :class:`RecipeLine` rows on Soft supplies;
+    this keeps what the upload found, including the checks over every recipe
+    in the file -- the dishes Mesa never sold among them.
+    """
+
+    restaurant = models.ForeignKey(
+        "tenants.Restaurant", on_delete=models.CASCADE, related_name="recipe_imports"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    date = models.DateField(help_text="Day the export was taken; supply prices are dated with it")
+    filename = models.CharField(max_length=255, blank=True)
+    recipes = models.PositiveIntegerField(default=0)
+    matched = models.PositiveIntegerField(default=0)
+    supplies = models.PositiveIntegerField(default=0)
+    supplies_new = models.PositiveIntegerField(default=0)
+    prices_changed = models.PositiveIntegerField(default=0)
+    checks = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        ordering = ["-date", "-created_at"]
+
+    def __str__(self):
+        return f"{self.restaurant} recipes {self.date}"
