@@ -34,7 +34,7 @@ from decimal import Decimal, InvalidOperation
 from django.db import transaction
 from django.utils import timezone
 
-from catalog.models import Product, Supply, SupplyPrice, SupplyUnit
+from catalog.models import Product, Supply, SupplyPrice, SupplySource, SupplyUnit
 
 logger = logging.getLogger(__name__)
 
@@ -170,7 +170,10 @@ def sync_supplies(restaurant, payload: dict) -> SyncSummary:
         days=int(payload.get("dias_promedio") or DEFAULT_DAYS),
     )
     now = timezone.now()
-    existing = {s.clave: s for s in Supply.objects.filter(restaurant=restaurant)}
+    existing = {
+        s.clave: s
+        for s in Supply.objects.filter(restaurant=restaurant, source=SupplySource.AUTOFACTURAS)
+    }
 
     for row in payload["insumos"]:
         clave = str(row.get("clave") or "").strip()
@@ -234,7 +237,9 @@ def _record_price(supply: Supply) -> None:
 def recipe_costs(restaurant) -> dict[int, Decimal | None]:
     """Each recipe product's cost as its recipe stands now (``None``: uncostable)."""
     products = (
-        Product.objects.filter(restaurant=restaurant, recipe__isnull=False)
+        Product.objects.filter(
+            restaurant=restaurant, recipe__supply__source=SupplySource.AUTOFACTURAS
+        )
         .distinct()
         .prefetch_related("recipe__supply")
     )
@@ -262,7 +267,9 @@ def recost_products(
     """
     summary = summary or SyncSummary()
     products = (
-        Product.objects.filter(restaurant=restaurant, recipe__isnull=False)
+        Product.objects.filter(
+            restaurant=restaurant, recipe__supply__source=SupplySource.AUTOFACTURAS
+        )
         .distinct()
         .prefetch_related("recipe__supply")
         .order_by("name")

@@ -1,0 +1,19 @@
+{% load i18n mesa %}
+<ul class="review">
+    {% for c in checks %}
+    <li><div class="review-item">
+        <span class="mark amber" aria-hidden="true"></span>
+        {% if c.kind == "uncosted" %}
+        <strong>{{ c.supply }}</strong>
+        <span class="detail">{% trans "has no cost in Soft, so these dishes are costed short:" %} {{ c.products|join:", " }}</span>
+        {% else %}
+        <strong>{% if c.product_id %}<a href="{% url 'catalog:product_detail' c.product_id %}">{{ c.product }}</a>{% else %}{{ c.product }}{% endif %}</strong>
+        <span class="detail">
+            {% if c.kind == "weight" %}{% blocktrans trimmed with g=c.recipe|floatformat:"0" supply=c.supply named=c.named %}The recipe takes {{ g }} g of {{ supply }}; the name says {{ named }} g.{% endblocktrans %}
+            {% elif c.kind == "quantity" %}{% blocktrans trimmed with q=c.quantity|floatformat:"-4" m=c.measure supply=c.supply usual=c.usual|floatformat:"-4" group=c.group %}{{ q }} {{ m }} of {{ supply }}, where {{ group }} usually takes {{ usual }} {{ m }}.{% endblocktrans %}
+            {% else %}{% blocktrans trimmed with cost=c.cost|cop price=c.price|cop pct=c.pct|floatformat:"0" %}The recipe costs {{ cost }} and the dish sells for {{ price }} before tax ({{ pct }}%).{% endblocktrans %}{% endif %}
+        </span>
+        {% endif %}
+    </div></li>
+    {% endfor %}
+</ul>

@@ -102,7 +102,8 @@
             <span class="detail">
                 {% if j.kind == "cost" %}{% blocktrans trimmed with a=j.before|cop b=j.after|cop day=j.date|date:"j M" %}POS cost went from {{ a }} to {{ b }} on {{ day }}.{% endblocktrans %}
                 {% elif j.kind == "price" %}{% blocktrans trimmed with a=j.before|cop b=j.after|cop day=j.date|date:"j M" %}Sold at {{ b }} on {{ day }}, when it usually sells at {{ a }}: a discount, or a price change.{% endblocktrans %}
-                {% else %}{% blocktrans trimmed with a=j.before|cop b=j.after|cop day=j.date|date:"j M" supplier=j.supplier invoice=j.invoice %}Bought at {{ b }} on {{ day }}, after {{ a }} the time before. {{ supplier }} {{ invoice }}{% endblocktrans %}{% endif %}
+                {% elif j.from_soft %}{% blocktrans trimmed with a=j.shown_before|cop b=j.shown_after|cop day=j.date|date:"j M" measure=j.measure %}Soft costs it at {{ b }} per {{ measure }} since {{ day }}; it was {{ a }}.{% endblocktrans %}
+                {% else %}{% blocktrans trimmed with a=j.shown_before|cop b=j.shown_after|cop day=j.date|date:"j M" measure=j.measure supplier=j.supplier invoice=j.invoice %}Bought at {{ b }} per {{ measure }} on {{ day }}, after {{ a }} the time before. {{ supplier }} {{ invoice }}{% endblocktrans %}{% endif %}
             </span>
         </div></li>
         {% endfor %}
@@ -133,7 +134,7 @@
                     <td>
                         <a href="{% url 'catalog:product_detail' a.product_id %}">{{ a.name }}</a>
                         <span class="d-block small text-muted">
-                            {% for m in a.causes %}{% blocktrans trimmed with name=m.name a=m.before|cop b=m.after|cop supplier=m.supplier %}{{ name }}: {{ a }} to {{ b }} ({{ supplier }}){% endblocktrans %}{% if not forloop.last %}; {% endif %}{% empty %}{% trans "Cost as the POS reports it" %}{% endfor %}
+                            {% for m in a.causes %}{% blocktrans trimmed with name=m.name a=m.shown_before|cop b=m.shown_after|cop measure=m.measure supplier=m.supplier %}{{ name }}: {{ a }} to {{ b }} per {{ measure }} ({{ supplier }}){% endblocktrans %}{% if not forloop.last %}; {% endif %}{% empty %}{% trans "Cost as the POS reports it" %}{% endfor %}
                         </span>
                     </td>
                     <td class="num">{{ a.now.unit_cost|cop }}<span class="d-block small {% if a.cost_change > 0 %}down{% else %}flat{% endif %}">{{ a.cost_change|change }}</span></td>

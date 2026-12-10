@@ -69,7 +69,7 @@ US53 menu engineering decisions (#183/PR184), US54 profitability alerts (#185/PR
 US55 menu engineering by target food cost % (#187/PR188),
 US56 suggested target per family (#189/PR190), US57 meat in kilos (#191/PR192),
 US58 people from the bill export (#193/PR194), US59 people page + turnout alert (#195/PR196),
-US60 bills whose people look wrong (#197).
+US60 bills whose people look wrong (#197), US63 Soft recipes (#208).
 IN REVIEW: US33 event quotes with cost and margin (#78).
 US61 API gateway for the WhatsApp bot (#201/PR202, fix PR203): DEPLOYED
 2026-12-09 (Heroku v59 then v60, backups b009/b010). Production has a trial
@@ -164,6 +164,26 @@ via LOCAL commands (not on the web; the master file lives on the owner's Mac). C
   `sales/importers/pdf_daily.py::parse_daily_totals` (BEBIDAS/ALIMENTOS block). Matches by
   date and fills in place; missing dates are appended with per-row formulas replicated.
   See [[productos-vendidos-update-process]] for the full monthly workflow.
+
+US63 Soft recipes (#208): `catalog/soft_recipes.py` reads Soft's
+`recetas.xls` (BIFF, runtime dep `xlrd`; one block per dish: product row, supply
+rows, total row) and stores Soft supplies as `Supply(source="soft")` per g/ml/unidad
+(kg/L divided by 1000; `cost_per_measure`/`measure` show it per kg/L). The source is
+part of the key: Soft and AutoFacturas claves are different numberings. A price is
+appended to `SupplyPrice` (supplier "Soft", dated the upload day) only when it moved.
+Recipes attach to products Mesa SOLD (by normalized name, clave+name preferred);
+never-sold dishes are counted, not created. Every upload replaces all Soft recipe
+lines. KEY RULE: Soft recipes NEVER cost a product -- `Product.costing_recipe` skips
+them, so `recipe_cost`/`effective_cost` stay on AutoFacturas recipes or the POS cost.
+Soft already costs each sale with them, and units can differ from the sales (a cut
+sold by the gram then, by the piece in today's recipe). They feed alert causes
+(`SupplyMove`/`Jump` now show per kg/L; `Jump.from_soft`). `RecipeImport.checks`
+(questions, not errors): supply with no cost, less meat than the name's weight
+(<90%), quantity >=5x or <=1/5 of the same supply's median in its group (per-gram
+dishes and EVENTO/MENU/MARIDAJE/DEGUSTACION/CATA skipped), recipe cost > price.
+Page `/products/recipes/` (tab "Soft recipes"); command `import_soft_recipes
+--restaurant <slug> --file <xls> [--date] [--dry-run]`. Real 345 (2026-12-09
+export): 996 recipes, 350 of dishes sold, 639 supplies, 14 to review.
 
 US60 odd people (#197): `DailySummary.bills` keeps every bill of the
 export ([folio, "HH:MM", people, subtotal, items]). `people.odd_bills`

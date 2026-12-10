@@ -38,6 +38,7 @@ from analytics.people import (
 )
 from analytics.periods import latest_sale_day
 from catalog.models import RecipeLine, SupplyPrice
+from catalog.soft_recipes import SUPPLIER as SOFT_SUPPLIER
 from catalog.portions import portions
 from sales.models import SaleItem
 
@@ -135,6 +136,15 @@ def _totals(restaurant, span: Span) -> dict[int, Totals]:
     }
 
 
+def _per_measure(value: Decimal, unit: str) -> Decimal:
+    """A supply cost the way a kitchen reads it: per kilo or litre, not per gram."""
+    return value * 1000 if unit in ("g", "ml") else value
+
+
+def _measure(unit: str) -> str:
+    return {"g": "kg", "ml": "L"}.get(unit, "und")
+
+
 @dataclass(frozen=True)
 class SupplyMove:
     """A supply in a product's recipe whose purchase price moved."""
@@ -145,10 +155,23 @@ class SupplyMove:
     supplier: str
     invoice: str
     date: datetime.date | None
+    unit: str = ""
 
     @property
     def change(self) -> Decimal | None:
         return _pct(self.after, self.before)
+
+    @property
+    def shown_before(self) -> Decimal:
+        return _per_measure(self.before, self.unit)
+
+    @property
+    def shown_after(self) -> Decimal:
+        return _per_measure(self.after, self.unit)
+
+    @property
+    def measure(self) -> str:
+        return _measure(self.unit)
 
 
 @dataclass
@@ -188,10 +211,28 @@ class Jump:
     product_id: int | None = None
     supplier: str = ""
     invoice: str = ""
+    unit: str = ""
 
     @property
     def change(self) -> Decimal:
         return _pct(self.after, self.before) or Decimal("0")
+
+    @property
+    def shown_before(self) -> Decimal:
+        return _per_measure(self.before, self.unit)
+
+    @property
+    def shown_after(self) -> Decimal:
+        return _per_measure(self.after, self.unit)
+
+    @property
+    def measure(self) -> str:
+        return _measure(self.unit)
+
+    @property
+    def from_soft(self) -> bool:
+        """A cost Soft changed in its recipes (US63), not a purchase."""
+        return self.kind == "supplier" and self.supplier == SOFT_SUPPLIER
 
     @property
     def is_bad(self) -> bool:
@@ -291,7 +332,7 @@ def _recipe_moves(product_ids, since: datetime.date, until: datetime.date) -> di
             continue
         moves[line.product_id].append(
             SupplyMove(line.supply.name, first.unit_cost, last.unit_cost,
-                       last.supplier, last.invoice, last.date)
+                       last.supplier, last.invoice, last.date, line.supply.unit)
         )
     return moves
 
@@ -370,7 +411,8 @@ def _supplier_jumps(restaurant, current: Span, threshold: Decimal) -> list[Jump]
         if change is not None and abs(change) >= threshold:
             jumps.append(
                 Jump("supplier", price.supply.name, price.date, previous.unit_cost,
-                     price.unit_cost, supplier=price.supplier, invoice=price.invoice)
+                     price.unit_cost, supplier=price.supplier, invoice=price.invoice,
+                     unit=price.supply.unit)
             )
     return jumps
 
